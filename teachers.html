@@ -1947,19 +1947,20 @@ q.addEventListener('input',f);a.addEventListener('change',f);})();
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(201,164,92,.4)}
 @keyframes ctqaHover{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
 .closed-mushaf-img{animation:ctqaHover 4.5s ease-in-out infinite;will-change:transform}
-.ctqa-mote{position:fixed;pointer-events:none;z-index:3;border-radius:50%;
- background:radial-gradient(circle,#fff3cf 0%,rgba(229,202,142,.8) 45%,rgba(201,164,92,0) 72%);
- animation:ctqaFloat linear infinite;opacity:0;will-change:transform,opacity}
-@keyframes ctqaFloat{0%{transform:translate3d(0,18px,0);opacity:0}20%{opacity:.75}80%{opacity:.55}100%{transform:translate3d(0,-90px,0);opacity:0}}
+.ctqa-mote{position:fixed;pointer-events:none;z-index:1;border-radius:50%;
+ background:radial-gradient(circle,#fff8dd 0%,rgba(255,226,150,.95) 35%,rgba(229,202,142,.35) 62%,rgba(201,164,92,0) 78%);
+ box-shadow:0 0 10px 3px rgba(255,226,150,.55),0 0 26px 8px rgba(229,202,142,.22);
+ animation:ctqaFirefly ease-in-out infinite;opacity:0;will-change:transform,opacity}
+@keyframes ctqaFirefly{0%{transform:translate3d(0,14px,0) scale(.8);opacity:0}22%{opacity:.85}38%{transform:translate3d(16px,-18px,0) scale(1);opacity:.35}55%{opacity:.9}72%{transform:translate3d(-12px,-44px,0) scale(.9);opacity:.3}100%{transform:translate3d(8px,-78px,0) scale(.75);opacity:0}}20%{opacity:.75}80%{opacity:.55}100%{transform:translate3d(0,-90px,0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.closed-mushaf-img,.ctqa-mote{animation:none!important}}
 </style>
 <script id="ctqa-pop-js">
 (function(){
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- for(var i=0;i<10;i++){var m=document.createElement('span');m.className='ctqa-mote';
-  var s=4+Math.random()*6;m.style.width=s+'px';m.style.height=s+'px';
+ for(var i=0;i<16;i++){var m=document.createElement('span');m.className='ctqa-mote';
+  var s=2.5+Math.random()*3.5;m.style.width=s+'px';m.style.height=s+'px';
   m.style.left=(6+Math.random()*88)+'vw';m.style.top=(24+Math.random()*66)+'vh';
-  m.style.animationDuration=(10+Math.random()*8)+'s';m.style.animationDelay=(-Math.random()*12)+'s';
+  m.style.animationDuration=(9+Math.random()*8)+'s';m.style.animationDelay=(-Math.random()*12)+'s';
   document.body.appendChild(m);}
 })();
 </script>
