@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#edf1f7" id="metaThemeColor">
+<meta name="theme-color" content="#dfe7f2" id="metaThemeColor">
 <title>CTQA — Canada Talimul Quran Academy</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0a1f44">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,12 +38,12 @@
 
 /* Light Theme (Default) */
 html[data-theme="light"] {
-  --bg: #edf1f7;
+  --bg: #dfe7f2;
   --bg-glow: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92), transparent 46%),
              radial-gradient(circle at 86% 88%, rgba(201, 164, 92, 0.08), transparent 42%);
-  --surface: #f5f7fb;
+  --surface: #ffffff;
   --surface-strong: #ffffff;
-  --surface-inset: #e4eaf3;
+  --surface-inset: #d3deee;
   --border-subtle: rgba(10, 31, 68, 0.06);
   --border-strong: rgba(10, 31, 68, 0.14);
 
@@ -1404,7 +1404,7 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
     document.documentElement.setAttribute('data-theme', t);
     localStorage.setItem(STORAGE.theme, t);
     themeIcon.innerHTML = t === 'dark' ? ICONS.sun : ICONS.moon;
-    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#101114' : '#edf1f7');
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#101114' : '#dfe7f2');
   }
 
   const savedTheme = localStorage.getItem(STORAGE.theme);
