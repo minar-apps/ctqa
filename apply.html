@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CTQA — Canada Talimul Quran Academy. An online Qur'an academy for Canada: Qaida and Basic Tajweed for boys aged 5 to 15, taught by the Murabbian of Canada.">
+<title>Apply — CTQA Canada Talimul Quran Academy</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081226'/%3E%3Crect x='14' y='18' width='36' height='28' rx='4' fill='none' stroke='%23e5ca8e' stroke-width='3'/%3E%3Cline x1='32' y1='18' x2='32' y2='46' stroke='%23e5ca8e' stroke-width='3'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="preload" as="image" type="image/webp" href="assets/mushaf-closed-v.12.24.26.a.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/mushaf-open-v.12.24.26.a.webp">
+
+<style>
+  :root {
+    --navy-950: #050b17;
+    --navy-900: #081226;
+    --navy-800: #0f1f3d;
+    --navy-700: #172e54;
+    --cream: #faf6ed;
+    --cream-2: #f1e8d6;
+    --paper: #fffdf8;
+    --gold: #c9a45c;
+    --gold-light: #e5ca8e;
+    --gold-bright: #f8e7bc;
+    --gold-deep: #8c6c32;
+    --ink: #1d293e;
+    --muted: #54637a;
+    --line: #e4dac5;
+    --radius: 18px;
+    --max: 1120px;
+    --banner-h: 0px;
+    --header-h: 68px;
+    --shadow-soft: 0 12px 34px rgba(8, 18, 38, 0.07);
+    --shadow-hover: 0 20px 44px rgba(8, 18, 38, 0.12);
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font-arabic: 'Noor-e-Huda', 'noorehuda', 'Amiri', 'Traditional Arabic', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background: var(--navy-900);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  img { max-width: 100%; }
+
+  h1, h2, h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--navy-900);
+  }
+
+  a {
+    color: var(--navy-700);
+    text-underline-offset: 3px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .skip {
+    position: fixed;
+    left: -9999px;
+    top: 8px;
+    z-index: 200;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;
+    background: var(--gold-light);
+    color: var(--navy-950);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(5, 11, 23, 0.35);
+  }
+  .skip:focus { left: 16px; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ================= Fixed Preliminary Banner ================= */
+  .prelim-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    height: var(--banner-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0 14px;
+    background: linear-gradient(90deg, #b89249 0%, #dcc080 50%, #b89249 100%);
+    color: var(--navy-950);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-bottom: 1px solid rgba(8, 18, 38, 0.14);
+  }
+
+  /* ================= Fixed Site Header (Docked Logo Target) ================= */
+  /* Position is permanently fixed; only opacity animates so target rects stay exact. */
+  header.site-header {
+    position: fixed;
+    top: var(--banner-h);
+    left: 0;
+    right: 0;
+    z-index: 85;
+    height: var(--header-h);
+    background: rgba(8, 18, 38, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.28);
+    box-shadow: 0 8px 28px rgba(5, 11, 23, 0.24);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  html.has-motion header.site-header {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .header-inner {
+    height: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.78rem;
+    text-decoration: none;
+    color: #fff;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .brand-mark {
+    width: 52px;
+    height: 40px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px rgba(229, 202, 142, 0.36));
+    opacity: 1;
+  }
+
+  html.has-motion .brand-mark img {
+    opacity: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    min-width: 0;
+  }
+
+  .brand-text strong {
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--gold-bright);
+  }
+
+  .brand-text span {
+    font-size: 0.74rem;
+    letter-spacing: 0.03em;
+    color: rgba(235, 240, 248, 0.8);
+    white-space: nowrap;
+  }
+
+  nav.primary ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav.primary a {
+    position: relative;
+    color: rgba(244, 246, 251, 0.9);
+    text-decoration: none;
+    font-size: 0.87rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 0.4rem 0;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  nav.primary a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background: var(--gold-light);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  nav.primary a:hover {
+    color: var(--gold-bright);
+  }
+
+  nav.primary a:hover::after {
+    transform: scaleX(1);
+  }
+
+  nav.primary a.nav-apply {
+    padding: 0.46rem 1.08rem;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 202, 142, 0.65);
+    background: rgba(201, 164, 92, 0.12);
+    color: var(--gold-bright);
+    font-weight: 600;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.32s cubic-bezier(0.34, 1.7, 0.64, 1);
+  }
+
+  nav.primary a.nav-apply::after { display: none; }
+
+  nav.primary a.nav-apply:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: var(--navy-950);
+    transform: translateY(-1px);
+  }
+
+  .menu-btn {
+    display: none;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(229, 202, 142, 0.5);
+    color: var(--gold-bright);
+    border-radius: 999px;
+    padding: 0.44rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .menu-btn:hover {
+    background: rgba(229, 202, 142, 0.16);
+  }
+
+  /* ================= Liquid / Spring Buttons ================= */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    padding: 0.9rem 1.75rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--gold);
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+    isolation: isolate;
+    white-space: nowrap;
+    will-change: transform;
+    transition:
+      transform 0.38s cubic-bezier(0.34, 1.7, 0.64, 1),
+      color 0.26s ease,
+      border-color 0.26s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .btn .btn-fill {
+    position: absolute;
+    left: -18%;
+    right: -18%;
+    top: 102%;
+    height: 235%;
+    border-radius: 46% 54% 0 0;
+    z-index: -1;
+    pointer-events: none;
+    transform: translateY(0) rotate(0deg);
+    transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.56s ease;
+  }
+
+  .btn .btn-label {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    pointer-events: none;
+    transition: transform 0.32s cubic-bezier(0.34, 1.6, 0.64, 1);
+  }
+
+  .btn:hover .btn-fill,
+  .btn:focus-visible .btn-fill {
+    transform: translateY(-60%) rotate(-1.8deg);
+    border-radius: 26% 32% 0 0;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px) scale(1.028);
+  }
+
+  .btn:active {
+    transform: translateY(0) scale(0.955);
+    transition-duration: 0.12s;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #d7b774 0%, #c19a50 100%);
+    color: var(--navy-950);
+    border-color: var(--gold-light);
+    box-shadow: 0 10px 28px rgba(201, 164, 92, 0.24);
+  }
+  .btn-gold .btn-fill {
+    background: linear-gradient(180deg, #fff5dc 0%, #f1dca9 100%);
+  }
+  .btn-gold:hover,
+  .btn-gold:focus-visible {
+    color: var(--navy-950);
+    border-color: #fff2cf;
+    box-shadow: 0 14px 36px rgba(229, 202, 142, 0.38);
+  }
+
+  .btn-ghost {
+    background: rgba(8, 18, 38, 0.45);
+    color: #f6efe0;
+    border-color: rgba(229, 202, 142, 0.55);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost .btn-fill {
+    background: linear-gradient(180deg, #e5ca8e 0%, #c9a45c 100%);
+  }
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    color: var(--navy-950);
+    border-color: var(--gold-light);
+    box-shadow: 0 12px 30px rgba(201, 164, 92, 0.25);
+  }
+
+  /* ================= Pinned Cinematic Hero ================= */
+  .hero-scroll {
+    position: relative;
+    height: auto;
+    background: radial-gradient(ellipse 92% 76% at 50% 42%, #11264a 0%, #081226 56%, #050b17 100%);
+  }
+
+  html.has-motion .hero-scroll {
+    height: 265vh;
+  }
+
+  .hero-stage {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+    padding: calc(var(--banner-h) + var(--header-h) + 2.6rem) 1.25rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.4rem;
+  }
+
+  html.has-motion .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding: 0;
+    display: block;
+  }
+
+  /* Subtle ambient CSS glow (also fallback when WebGL/CDN unavailable) */
+  .hero-css-glow {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    width: min(105vmin, 920px);
+    height: min(105vmin, 920px);
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 240, 200, 0.42) 0%,
+      rgba(229, 202, 142, 0.2) 26%,
+      rgba(201, 164, 92, 0.07) 52%,
+      rgba(8, 18, 38, 0) 74%
+    );
+    transition: opacity 0.5s ease;
+  }
+
+  html.has-webgl .hero-css-glow {
+    opacity: 0;
+  }
+
+  #shaderCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  #shaderCanvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Subtle dark vignette edges to keep deep navy richness */
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse 78% 72% at 50% 48%, rgba(5, 11, 23, 0) 48%, rgba(5, 11, 23, 0.58) 100%);
+  }
+
+  /* --- Closed Hero Layer (flexbox prevents ANY overlap at all viewports) --- */
+  .closed-layer {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.7rem, 2.2vh, 1.4rem);
+    text-align: center;
+  }
+
+  html.has-motion .closed-layer {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    padding: calc(var(--banner-h) + 22px) 1.25rem 62px;
+  }
+
+  /* In static/reduced-motion mode, hide closed mushaf so open mushaf + verse shine cleanly */
+  html:not(.has-motion) .closed-mushaf-outer,
+  html:not(.has-motion) .scroll-cue {
+    display: none;
+  }
+
+  .closed-mushaf-outer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity;
+  }
+
+  .closed-mushaf-parallax {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  .closed-mushaf-img {
+    display: block;
+    height: clamp(185px, 34vh, 330px);
+    width: auto;
+    max-width: min(76vw, 390px);
+    object-fit: contain;
+    filter: drop-shadow(0 28px 46px rgba(2, 6, 16, 0.72));
+    animation: gentleFloat 5.6s ease-in-out infinite;
+    user-select: none;
+  }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .hero-copy-outer {
+    will-change: transform, opacity;
+    max-width: 660px;
+  }
+
+  .hero-copy-parallax {
+    will-change: transform;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+
+  .hero-stage .eyebrow {
+    color: var(--gold-light);
+    text-shadow: 0 1px 12px rgba(5, 11, 23, 0.7);
+  }
+
+  .hero-copy-outer h1 {
+    margin: 0.35rem 0 0;
+    color: #fffdf8;
+    font-family: var(--font-display);
+    font-size: clamp(2.85rem, 6.2vw, 4.7rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: 0.1em;
+    text-shadow: 0 4px 28px rgba(5, 11, 23, 0.75);
+  }
+
+  .hero-copy-outer h1 .hero-sub {
+    display: block;
+    margin-top: 0.42rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.22rem, 2.5vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: rgba(250, 246, 237, 0.92);
+  }
+
+  .hero-lead {
+    margin: 0.75rem auto 0;
+    max-width: 580px;
+    font-size: clamp(0.94rem, 1.4vw, 1.04rem);
+    line-height: 1.58;
+    color: rgba(232, 238, 247, 0.9);
+    text-shadow: 0 1px 14px rgba(5, 11, 23, 0.7);
+  }
+
+  .hero-actions {
+    margin-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* --- Open Mushaf + Flying Logo Stage --- */
+  .flying-mushaf {
+    position: relative;
+    z-index: 4;
+    width: min(560px, 84vw);
+    aspect-ratio: 2203 / 1694;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  html.has-motion .flying-mushaf {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    width: min(640px, 78vw, 66vh);
+    margin: 0;
+    opacity: 0;
+    /* Transform is owned entirely by GSAP (xPercent:-50, yPercent:-50). */
+  }
+
+  .open-mushaf-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Asset solid center is 47.0% X (spine 47.2% X); +3% centers optically. */
+    transform: translateX(3%);
+    filter: drop-shadow(0 28px 54px rgba(2, 6, 16, 0.78));
+    /* Feather only top 0-11% sky zone (book starts at 24.6% Y) so pre-baked rays melt cleanly. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+    user-select: none;
+  }
+
+  html.has-motion .open-mushaf-img {
+    transform: none;
+    will-change: transform;
+  }
+
+  /* --- Arabic Verse (ONLY Arabic text on the entire site) --- */
+  .hero-verse {
+    position: relative;
+    z-index: 6;
+    order: -1;
+    width: 100%;
+    padding: 0 1.25rem;
+    text-align: center;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  html.has-motion .hero-verse {
+    position: absolute;
+    top: clamp(58px, 10vh, 104px);
+    left: 0;
+    right: 0;
+    order: initial;
+    opacity: 0;
+  }
+
+  .verse-arabic {
+    margin: 0;
+    font-family: var(--font-arabic);
+    font-size: clamp(2.05rem, 5.2vw, 3.95rem);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--gold-bright);
+    text-shadow:
+      0 2px 22px rgba(5, 11, 23, 0.92),
+      0 0 38px rgba(229, 202, 142, 0.58);
+  }
+
+  .verse-ref {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(242, 232, 210, 0.88);
+    text-shadow: 0 1px 12px rgba(5, 11, 23, 0.85);
+  }
+
+  /* --- Scroll Cue --- */
+  .scroll-cue {
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    z-index: 5;
+    margin: 0;
+    text-align: center;
+    pointer-events: none;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(235, 224, 198, 0.82);
+    will-change: transform, opacity;
+  }
+
+  .scroll-cue::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 22px;
+    margin: 0.42rem auto 0;
+    background: linear-gradient(180deg, var(--gold-light), transparent);
+    animation: cuePulse 1.9s ease-in-out infinite;
+  }
+
+  @keyframes cuePulse {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.45; }
+    50% { transform: scaleY(1); opacity: 1; }
+  }
+
+  /* ================= Key Facts Bar ================= */
+  .facts-strip {
+    position: relative;
+    z-index: 10;
+    background: var(--navy-900);
+    border-top: 1px solid rgba(201, 164, 92, 0.34);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.4);
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .fact-item {
+    padding: 1.45rem 1rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .fact-item + .fact-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    bottom: 22%;
+    width: 1px;
+    background: rgba(229, 202, 142, 0.26);
+  }
+
+  .fact-item strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.72rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--gold-bright);
+    letter-spacing: 0.01em;
+  }
+
+  .fact-item span {
+    display: block;
+    margin-top: 0.36rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(230, 236, 245, 0.84);
+    line-height: 1.35;
+  }
+
+  /* ================= Content Sections ================= */
+  section {
+    position: relative;
+    padding: clamp(3.6rem, 6.5vw, 5.2rem) 0;
+    background: var(--cream);
+    scroll-margin-top: calc(var(--banner-h) + var(--header-h) + 18px);
+  }
+
+  section.alt {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-head {
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .section-head h2 {
+    margin: 0.45rem 0 0.7rem;
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.12;
+    color: var(--navy-900);
+  }
+
+  .section-head h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    margin: 0.9rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .section-head p {
+    margin: 0;
+    font-size: 1.02rem;
+    color: var(--muted);
+  }
+
+  .prose {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    color: var(--ink);
+  }
+
+  .prose p {
+    margin: 0 0 1.15rem;
+  }
+  .prose p:last-child { margin-bottom: 0; }
+
+  .about-lead {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: clamp(1.6rem, 3.2vw, 2.4rem);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Grids & Cards */
+  .grid { display: grid; gap: 1.35rem; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.75rem 1.65rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  section.alt .card {
+    background: var(--cream);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-top-color: var(--gold-deep);
+  }
+
+  .card-label {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+
+  .card h3 {
+    margin: 0.35rem 0 0.65rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--navy-900);
+  }
+
+  .card p {
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+    font-size: 0.98rem;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  .age-figure {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-display);
+    font-size: 2.55rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--navy-900);
+  }
+
+  .age-figure small {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-left: 0.25rem;
+  }
+
+  ul.tidy {
+    margin: 0.55rem 0 0;
+    padding-left: 1.2rem;
+    font-size: 0.96rem;
+  }
+  ul.tidy li {
+    margin: 0.36rem 0;
+    color: var(--ink);
+  }
+  ul.tidy li::marker {
+    color: var(--gold-deep);
+  }
+
+  /* Info callout grid under How Classes Work */
+  .details-strip {
+    max-width: 960px;
+    margin: 2rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .detail-note {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 1.35rem 1.45rem;
+  }
+
+  .detail-note h3 {
+    font-size: 1.28rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+    color: var(--navy-900);
+  }
+
+  .detail-note p {
+    margin: 0 0 0.65rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .detail-note p:last-child { margin-bottom: 0; }
+
+
+
+  .teacher-tools{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:2rem 0 1.4rem}
+  .teacher-tools label{font-weight:600;color:var(--navy-900);font-size:.92rem}
+  .teacher-tools input,.teacher-tools select{display:block;margin-top:.35rem;padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);min-width:210px}
+  .teacher-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.1rem}
+  .teacher-card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);padding:1.4rem 1.2rem;text-align:center;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+  .teacher-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+  .teacher-avatar{width:72px;height:72px;margin:0 auto .8rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,var(--gold),var(--navy-800));color:var(--cream);font-family:var(--font-display);font-size:1.5rem;font-weight:700;border:2px solid var(--gold)}
+  .teacher-card h3{margin:.2rem 0 .4rem;color:var(--navy-900);font-size:1.12rem}
+  .teacher-card p{margin:0 0 1rem;color:var(--ink);font-size:.93rem}
+  .teacher-card p span{color:var(--muted)}
+  .teacher-profile{padding:.5rem 1rem;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--muted);font-weight:600;cursor:not-allowed}
+
+  /* Resources */
+  .res-links { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+  .res-links a { display:inline-block; padding:.55rem 1rem; border:1px solid var(--gold); border-radius:999px; color:var(--navy-900); text-decoration:none; font-weight:600; font-size:.92rem; background:var(--paper); transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s; }
+  .res-links a:hover,.res-links a:focus-visible { background:var(--navy-900); color:var(--cream); transform:translateY(-2px); }
+  .week-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.8rem; margin-top:1rem; }
+  .week-slot { border:1px solid var(--line); border-top:3px solid var(--gold); border-radius:14px; padding:.9rem; background:var(--paper); font-size:.9rem; }
+  .week-slot strong { color:var(--navy-900); display:block; margin-bottom:.3rem; }
+  .week-slot p { margin:0; color:var(--muted); font-size:.86rem; }
+  .week-slot a { color:var(--gold-deep); font-weight:600; }
+
+  /* ================= Arch Gateway Transition ================= */
+  .gateway-section {
+    padding: 0;
+    background: var(--navy-900);
+    border: 0;
+    border-top: 2px solid var(--gold);
+  }
+
+  .gateway-scroll {
+    position: relative;
+    background: radial-gradient(ellipse 80% 72% at 50% 56%, #132a4f 0%, #081226 68%, #050b17 100%);
+  }
+
+  .gateway-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3.4rem 1.25rem 0;
+    overflow: hidden;
+  }
+
+  .gateway-bg-cream {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--paper);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gateway-inner-glow {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, -50%);
+    width: min(66vw, 560px);
+    height: min(66vw, 560px);
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      circle,
+      rgba(229, 202, 142, 0.24) 0%,
+      rgba(201, 164, 92, 0.08) 42%,
+      rgba(8, 18, 38, 0) 72%
+    );
+  }
+
+  /* Compact non-pinned arch container for mobile/reduced-motion/fallback */
+  .gateway-frame {
+    position: relative;
+    width: min(92vw, 390px);
+    aspect-ratio: 1502 / 2018;
+    margin: 0 auto;
+    z-index: 2;
+  }
+
+  .arch-gateway-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: 50% 62%;
+    pointer-events: none;
+    user-select: none;
+    position: relative;
+    z-index: 3;
+    filter: drop-shadow(0 24px 48px rgba(2, 6, 16, 0.55));
+  }
+
+  .gateway-reveal {
+    position: absolute;
+    left: 50%;
+    top: 61%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 44%;
+    text-align: center;
+    padding: 0.7rem 0.5rem;
+    pointer-events: none;
+  }
+
+  .gw-layer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.28rem;
+  }
+
+  .gw-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin: 0;
+  }
+
+  .gw-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 5vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--gold-bright);
+  }
+
+  .gw-title .gw-arrow {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--gold);
+    margin: 0.12rem 0;
+  }
+
+  .gw-sub {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    line-height: 1.38;
+    color: rgba(235, 240, 248, 0.88);
+  }
+
+  .gw-text-dark {
+    display: none;
+  }
+
+  /* Desktop pinned zoom-through gateway */
+  @media (min-width: 769px) {
+    html.has-motion .gateway-scroll {
+      height: 180vh;
+    }
+
+    html.has-motion .gateway-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      padding: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    html.has-motion .gateway-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    html.has-motion .arch-gateway-img {
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      width: auto;
+      height: min(calc(100vh - var(--banner-h) - var(--header-h) - 18px), 800px);
+      max-width: 96vw;
+      /* JS owns the full transform (single source of truth; no double translateX). */
+      transform: translate3d(-50%, 0, 0);
+      transform-origin: 50% 62%;
+      will-change: transform, opacity;
+      z-index: 3;
+    }
+
+    html.has-motion .gateway-reveal {
+      position: absolute;
+      left: 50%;
+      top: 66%;
+      /* JS owns the full transform (single source of truth; fits cleanly inside ~272px opening). */
+      transform: translate3d(-50%, -50%, 0);
+      width: min(230px, 24vw);
+      padding: 0;
+      z-index: 2;
+      will-change: transform, opacity;
+    }
+
+    html.has-motion .gw-stack {
+      display: grid;
+      place-items: center;
+    }
+
+    html.has-motion .gw-stack > .gw-layer {
+      grid-area: 1 / 1;
+    }
+
+    html.has-motion .gw-eyebrow { font-size: 0.66rem; letter-spacing: 0.16em; }
+    html.has-motion .gw-title { font-size: clamp(1.55rem, 2.25vw, 2.15rem); line-height: 1.08; }
+    html.has-motion .gw-title .gw-arrow {
+      display: block;
+      font-size: 1.05rem;
+      margin: 0.16rem 0;
+    }
+    html.has-motion .gw-sub { font-size: 0.8rem; margin-top: 0.28rem; line-height: 1.38; }
+
+    html.has-motion .gw-text-dark {
+      display: flex;
+      opacity: 0;
+    }
+    html.has-motion .gw-text-dark .gw-eyebrow { color: var(--gold-deep); }
+    html.has-motion .gw-text-dark .gw-title { color: var(--navy-900); }
+    html.has-motion .gw-text-dark .gw-title .gw-arrow { color: var(--gold-deep); }
+    html.has-motion .gw-text-dark .gw-sub { color: var(--muted); }
+  }
+
+  /* ================= School Year Timeline & Lesson Segments ================= */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.15rem;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .term {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.45rem 1.3rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+
+  .term:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .term-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 0.35rem;
+  }
+
+  .term strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    line-height: 1.15;
+  }
+
+  .term p {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.58;
+  }
+
+  .graduation-note {
+    max-width: 820px;
+    margin: 1.75rem auto 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+
+  .segments-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .segments {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .segment {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .segment-time {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    text-align: right;
+    line-height: 1.15;
+  }
+
+  .segment-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .segment-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .segment .bar {
+    height: 14px;
+    border-radius: 999px;
+    background: var(--cream-2);
+    overflow: hidden;
+  }
+
+  .segment .fill {
+    height: 100%;
+    width: var(--w);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--navy-800) 0%, var(--navy-700) 40%, var(--gold) 100%);
+    transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.has-motion .segments:not(.in) .fill {
+    width: 0;
+  }
+
+  .home-practice-pill {
+    margin-top: 1.4rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 0.96rem;
+    color: var(--muted);
+  }
+
+  .home-practice-pill strong {
+    color: var(--navy-900);
+  }
+
+  /* ================= Application Flow Steps ================= */
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  ol.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 1.7rem 4.3rem;
+  }
+
+  ol.steps li:last-child { padding-bottom: 0; }
+
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: 50%;
+    background: var(--navy-900);
+    color: var(--gold-bright);
+    border: 1.5px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(8, 18, 38, 0.14);
+  }
+
+  ol.steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 1.4rem;
+    top: 3.15rem;
+    bottom: 0.25rem;
+    width: 1.5px;
+    background: linear-gradient(180deg, var(--gold), var(--line));
+  }
+
+  ol.steps h3 {
+    margin: 0.2rem 0 0.3rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+
+  ol.steps p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* ================= Apply Box ================= */
+  .apply-box {
+    max-width: 880px;
+    margin: 0 auto;
+    background: radial-gradient(ellipse 90% 90% at 50% 0%, #142b52 0%, #081226 70%, #050b17 100%);
+    color: #f6f1e6;
+    border-radius: 24px;
+    padding: clamp(2.4rem, 5vw, 3.6rem) clamp(1.4rem, 4vw, 2.8rem);
+    text-align: center;
+    border: 1px solid rgba(201, 164, 92, 0.4);
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 24px 60px rgba(5, 11, 23, 0.2);
+  }
+
+  .apply-box .eyebrow { color: var(--gold-light); }
+
+  .apply-box h2 {
+    margin: 0.5rem 0 0.85rem;
+    font-size: clamp(2rem, 4.2vw, 2.8rem);
+    color: #fffdf8;
+  }
+
+  .apply-box p {
+    max-width: 620px;
+    margin: 0 auto 1.15rem;
+    color: rgba(235, 240, 248, 0.9);
+  }
+
+  .apply-box .apply-actions {
+    margin: 1.5rem 0 1.25rem;
+  }
+
+  .apply-note {
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: rgba(212, 222, 236, 0.86);
+    padding: 0.9rem 1.15rem;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(229, 202, 142, 0.25);
+    border-radius: 12px;
+    display: inline-block;
+    max-width: 640px;
+  }
+
+  .apply-status {
+    min-height: 1.4em;
+    margin: 0.75rem auto 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+  }
+
+  /* ================= Safeguarding Box ================= */
+  .note-box {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 3.2vw, 2.2rem);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .note-box h3 {
+    font-size: 1.48rem;
+    font-weight: 700;
+    margin: 0 0 0.9rem;
+    color: var(--navy-900);
+  }
+
+  .note-box ul.tidy li {
+    margin: 0.55rem 0;
+  }
+
+  .note-box > p:last-child {
+    margin: 1.1rem 0 0;
+    padding-top: 0.95rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* ================= FAQ ================= */
+  .faq {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  details {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 0.8rem;
+    padding: 0 1.4rem;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  details[open] {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-soft);
+  }
+
+  summary {
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    padding: 1.12rem 2rem 1.12rem 0;
+    list-style: none;
+    position: relative;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--gold-deep);
+    line-height: 1;
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  details p {
+    margin: 0 0 1.18rem;
+    color: var(--ink);
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+
+  /* ================= Reveal helper (only hidden under html.has-motion) ================= */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  html.has-motion .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  /* ================= Footer ================= */
+  footer {
+    background: var(--navy-950);
+    color: rgba(214, 224, 238, 0.86);
+    padding: 3rem 0 2.6rem;
+    text-align: center;
+    font-size: 0.92rem;
+    border-top: 1px solid rgba(201, 164, 92, 0.35);
+  }
+
+  footer .gold-rule {
+    width: 64px;
+    height: 2px;
+    margin: 0 auto 1.25rem;
+    border: 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  footer strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    color: var(--gold-bright);
+  }
+
+  footer p { margin: 0.38rem 0; }
+
+  footer .footer-prelim {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: rgba(229, 202, 142, 0.82);
+  }
+
+  /* ================= Responsive Breakpoints ================= */
+  @media (max-width: 900px) {
+    .menu-btn { display: inline-flex; align-items: center; }
+
+    nav.primary {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #081226;
+      border-bottom: 1px solid rgba(201, 164, 92, 0.4);
+      box-shadow: 0 20px 42px rgba(5, 11, 23, 0.58);
+      padding: 0.5rem 24px 1.2rem;
+    }
+
+    nav.primary.open { display: block; }
+
+    nav.primary ul {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    nav.primary li {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    nav.primary li:first-child { border-top: 0; }
+
+    nav.primary a {
+      display: block;
+      padding: 0.82rem 0;
+      font-size: 0.96rem;
+    }
+
+    nav.primary a::after { display: none; }
+
+    nav.primary a.nav-apply {
+      margin-top: 0.65rem;
+      text-align: center;
+      padding: 0.72rem 1.2rem;
+    }
+
+    .grid-2, .grid-3, .details-strip { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    :root { --header-h: 60px; }
+
+    .wrap, .header-inner { padding: 0 16px; }
+
+    .brand-mark { width: 47px; height: 36px; }
+    .brand-text strong { font-size: 1.25rem; }
+
+    .facts-grid { grid-template-columns: repeat(2, 1fr); }
+    .fact-item { padding: 1.15rem 0.6rem; }
+    .fact-item strong { font-size: 1.48rem; }
+    .fact-item:nth-child(3)::before { display: none; }
+    .fact-item:nth-child(1),
+    .fact-item:nth-child(2) {
+      border-bottom: 1px solid rgba(229, 202, 142, 0.2);
+    }
+
+    .closed-mushaf-img {
+      height: clamp(160px, 26vh, 225px);
+      max-width: 72vw;
+    }
+
+    .hero-copy-outer h1 { font-size: clamp(2.5rem, 11vw, 3.2rem); }
+    .hero-copy-outer h1 .hero-sub { font-size: clamp(1.12rem, 5vw, 1.38rem); }
+    .hero-lead { font-size: 0.92rem; line-height: 1.5; }
+    .hero-actions { margin-top: 1rem; gap: 0.65rem; }
+    .btn {
+      padding: 0.82rem 1.25rem;
+      font-size: 0.89rem;
+      white-space: normal;
+      line-height: 1.3;
+    }
+
+    html.has-motion .flying-mushaf {
+      top: 57%;
+      width: min(92vw, 390px, 60vh);
+    }
+
+    html.has-motion .hero-verse {
+      top: clamp(58px, 11vh, 88px);
+    }
+
+    .verse-arabic { font-size: clamp(1.85rem, 8.2vw, 2.5rem); }
+
+    .timeline { grid-template-columns: 1fr; }
+    .segment { grid-template-columns: 92px 1fr; gap: 0.75rem; }
+    .segment-time { font-size: 1.1rem; }
+
+    ol.steps li { padding-left: 3.6rem; }
+    ol.steps li::before { width: 2.4rem; height: 2.4rem; font-size: 1.12rem; }
+    ol.steps li:not(:last-child)::after { left: 1.18rem; top: 2.65rem; }
+
+    nav.primary { padding: 0.5rem 16px 1.2rem; }
+  }
+
+  @media (max-width: 520px) {
+    .prelim-banner {
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      padding: 0 10px;
+    }
+  }
+
+  @media (max-width: 430px) {
+    .brand-text span { display: none; }
+    .hero-actions { flex-direction: column; width: 100%; }
+    .hero-actions .btn { width: 100%; max-width: 290px; }
+  }
+</style>
+<style>.primary a.active{color:var(--gold,#b98a2f);font-weight:700;text-decoration:underline;text-underline-offset:4px}.page-hero{padding:8.5rem 1rem 1rem;text-align:center}.page-hero h1{font-size:clamp(2rem,5vw,3.2rem)}/* Native application form (website style; Google Form is backend only) */
+  .application-form-card{padding:clamp(1.4rem,3.5vw,2.6rem)}
+  .ctqa-form{display:grid;gap:1.6rem}
+  .form-section{border:1px solid var(--line);border-radius:18px;background:var(--cream);padding:1.5rem 1.5rem 1.7rem;margin:0;min-width:0}
+  .form-section-head{display:flex;align-items:center;gap:.75rem;background:var(--cream);border-radius:999px;font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(--navy-900);padding:0 .4rem}
+  .form-section-num{display:inline-grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--navy-900);color:var(--gold-bright);border:1.5px solid var(--gold);font-size:1.05rem;flex:0 0 auto}
+  .form-section-desc{margin:.2rem 0 1rem;color:var(--muted);font-size:.94rem}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.25rem}
+  .field{display:flex;flex-direction:column;gap:.42rem;min-width:0}
+  .field-wide{grid-column:1/-1}
+  .field label,.field-label{font-weight:600;color:var(--navy-900);font-size:.94rem;line-height:1.45}
+  .req{color:var(--gold-deep)}
+  .field input[type=text],.field input[type=email],.field input[type=tel],.field select,.field textarea{width:100%;padding:.78rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-size:1rem;line-height:1.5;transition:border-color .2s,box-shadow .2s}
+  .field textarea{resize:vertical;min-height:5.2rem}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,164,92,.25)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip input,.option-card input{position:absolute;opacity:0;pointer-events:none}
+  .chip{position:relative;cursor:pointer}
+  .chip span{display:inline-grid;place-items:center;min-width:3rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-weight:600;color:var(--navy-900);transition:all .2s}
+  .chip:hover span{border-color:var(--gold)}
+  .chip input:checked+span{background:var(--navy-900);color:var(--gold-bright);border-color:var(--gold)}
+  .chip input:focus-visible+span,.option-card input:focus-visible+span{outline:3px solid var(--gold-light);outline-offset:2px}
+  .option-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}
+  .option-card{position:relative;cursor:pointer}
+  .option-card span{display:flex;align-items:center;min-height:3.4rem;padding:.8rem 1.05rem;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);font-weight:600;color:var(--navy-900);line-height:1.4;transition:all .2s}
+  .option-card:hover span{border-color:var(--gold)}
+  .option-card input:checked+span{background:var(--navy-900);color:var(--gold-bright);border-color:var(--gold)}
+  .field label.consent-row{font-weight:400}.consent-row{display:flex;gap:.85rem;align-items:flex-start;padding:1rem 1.1rem;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer;font-weight:400}
+  .consent-row:hover{border-color:var(--gold)}
+  .consent-row input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:1.45rem;height:1.45rem;margin-top:.15rem;border:2px solid var(--gold-deep);border-radius:6px;background:var(--cream);cursor:pointer;display:grid;place-items:center;transition:all .18s}
+  .consent-row input:checked{background:var(--navy-900);border-color:var(--gold)}
+  .consent-row input:checked::after{content:"";width:.8rem;height:.45rem;border-left:3px solid var(--gold-bright);border-bottom:3px solid var(--gold-bright);transform:rotate(-45deg) translate(1px,-1px)}
+  .consent-row input:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+  .consent-text{font-size:.96rem;line-height:1.6;color:var(--ink)}
+  .consent-text strong{color:var(--navy-900)}
+  .form-error{margin:0;padding:.9rem 1.1rem;border:1px solid #d9a7a0;border-left:4px solid #b3543f;border-radius:12px;background:#fdf1ee;color:#7c3524;font-size:.95rem}
+  .form-submit{text-align:center}
+  .form-submit .btn{min-width:min(320px,100%)}
+  .form-submit-note{margin:.85rem auto 0;max-width:560px;color:var(--muted);font-size:.9rem}
+  .form-thanks{text-align:center;padding:2.2rem 1.2rem}
+  .form-thanks h3{font-size:2rem;margin:.4rem 0 .7rem}
+  .form-thanks p{max-width:560px;margin:0 auto;color:var(--muted)}
+  @media (max-width:640px){.form-grid{grid-template-columns:1fr}.form-section{padding:1.15rem 1rem 1.35rem}.application-form-card{padding:1rem}}</style><meta property="og:title" content="CTQA — Canada Talimul Quran Academy">
+<meta property="og:description" content="Online Qur'an classes for boys in Canada. Qaida and Basic Tajweed, ages 5 to 15, taught by the Murabbian of Canada.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header" id="siteHeader"><div class="header-inner">
+<a class="brand" href="index.html" aria-label="CTQA — Canada Talimul Quran Academy, home"><span class="brand-mark" id="headerLogoTarget" aria-hidden="true"><img id="headerLogoImg" src="assets/mushaf-open-v.12.24.26.a.webp" alt="" width="2203" height="1694" decoding="async"></span><span class="brand-text"><strong>CTQA</strong><span>Canada Talimul Quran Academy</span></span></a>
+<button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+<nav class="primary" id="primaryNav" aria-label="Primary"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="courses.html">Courses</a></li><li><a href="teachers.html">Teachers</a></li><li><a href="resources.html">Resources</a></li><li><a href="safeguarding.html">Safeguarding</a></li><li><a href="faq.html">FAQ</a></li><li><a href="apply.html" class="active" aria-current="page">Apply</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="page-hero"><h1>Apply</h1><p>Complete the Stage 1 application form below.</p></div><section id="how-to-apply" aria-labelledby="flow-heading">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Application flow</p>
+        <h2 id="flow-heading">From application to first lesson</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <h3>Parent or guardian applies</h3>
+          <p>A parent or guardian completes the application form with the student&rsquo;s details, age, current level (Qaida page or Para, if known), Jama&rsquo;at/Imarat (province and time zone are worked out from that).</p>
+        </li>
+        <li class="reveal">
+          <h3>Placement listening and trial class</h3>
+          <p>Each boy has a short placement listening with a parent present &mdash; letter recognition and joining, or a brief unseen passage &mdash; then joins a trial class at the matching age and level, so he starts where he really is: not rushed ahead, and not held back.</p>
+        </li>
+        <li class="reveal">
+          <h3>A class place is offered</h3>
+          <p>The student is placed in a small group of boys of a similar age and level, in a time-zone band that suits the family.</p>
+        </li>
+        <li class="reveal">
+          <h3>Class details are shared</h3>
+          <p>Parents receive the class days and times, the Google Classroom, and the Google Meet joining details, together with the safeguarding expectations.</p>
+        </li>
+        <li class="reveal">
+          <h3>Lessons begin</h3>
+          <p>The student joins four to five days a week for 25&ndash;30 minutes: review of the last class, teacher revision, then he recites in front of his teacher in every lesson, with homework set at the end &mdash; and practises 30 minutes at home every day with a parent.</p>
+        </li>
+      </ol>
+    </div>
+  </section><section class="alt" id="application-form" aria-labelledby="apply-heading">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Apply</p>
+        <h2 id="apply-heading">Stage 1 application form</h2>
+        <p>A parent or guardian completes this form for each boy. It takes only a few minutes.</p>
+      </div>
+      <div class="application-form-card reveal">
+<form class="ctqa-form" id="ctqaApplicationForm" novalidate>
+<fieldset class="form-section"><legend class="form-section-head"><span class="form-section-num">1</span><span>Parent and student</span></legend>
+<p class="form-section-desc">Time zone and province/area are worked out from your Jama&#x27;at — no need to enter them.</p>
+<div class="form-grid">
+<div class="field"><label for="f2110924715">Parent/guardian full name <span class="req" aria-hidden="true">*</span></label>
+<input id="f2110924715" name="entry.2110924715" type="text" autocomplete="name" required>
+</div>
+<div class="field"><label for="f2115826153">Parent/guardian email address <span class="req" aria-hidden="true">*</span></label>
+<input id="f2115826153" name="entry.2115826153" type="email" autocomplete="email" required>
+</div>
+<div class="field"><label for="f1400157964">Parent/guardian phone number (for class messages) <span class="req" aria-hidden="true">*</span></label>
+<input id="f1400157964" name="entry.1400157964" type="tel" autocomplete="tel" required>
+</div>
+<div class="field field-wide"><label for="f1859859017">Jama&#x27;at / Imarat (select one) <span class="req" aria-hidden="true">*</span></label>
+<select id="f1859859017" name="entry.1859859017" required><option value="" selected>Select your Jama&rsquo;at / Imarat</option>
+<option value="Alberta — Airdrie">Alberta — Airdrie</option>
+<option value="Alberta — Edmonton East">Alberta — Edmonton East</option>
+<option value="Alberta — Edmonton West">Alberta — Edmonton West</option>
+<option value="Alberta — Fort McMurray">Alberta — Fort McMurray</option>
+<option value="Alberta — Yellowknife">Alberta — Yellowknife</option>
+<option value="Atlantic Canada — Halifax">Atlantic Canada — Halifax</option>
+<option value="Atlantic Canada — Moncton">Atlantic Canada — Moncton</option>
+<option value="Atlantic Canada — Newfoundland">Atlantic Canada — Newfoundland</option>
+<option value="Atlantic Canada — Prince Edward Island">Atlantic Canada — Prince Edward Island</option>
+<option value="Atlantic Canada — Sydney">Atlantic Canada — Sydney</option>
+<option value="BC — Abbotsford">BC — Abbotsford</option>
+<option value="BC — Chilliwack">BC — Chilliwack</option>
+<option value="BC — Kelowna">BC — Kelowna</option>
+<option value="BC — Prince George">BC — Prince George</option>
+<option value="BC — Victoria">BC — Victoria</option>
+<option value="Brampton East — Brampton Centre">Brampton East — Brampton Centre</option>
+<option value="Brampton East — Castlemore">Brampton East — Castlemore</option>
+<option value="Brampton East — Clarkway">Brampton East — Clarkway</option>
+<option value="Brampton East — McVean">Brampton East — McVean</option>
+<option value="Brampton East — Mountainash">Brampton East — Mountainash</option>
+<option value="Brampton East — Springdale East">Brampton East — Springdale East</option>
+<option value="Brampton East — Springdale West">Brampton East — Springdale West</option>
+<option value="Brampton West — Caledon">Brampton West — Caledon</option>
+<option value="Brampton West — Eldorado Park">Brampton West — Eldorado Park</option>
+<option value="Brampton West — Flower Town">Brampton West — Flower Town</option>
+<option value="Brampton West — Heartlake">Brampton West — Heartlake</option>
+<option value="Brampton West — Lakeview">Brampton West — Lakeview</option>
+<option value="Brampton West — Mount Pleasant">Brampton West — Mount Pleasant</option>
+<option value="Brampton West — Mubarak Mosque">Brampton West — Mubarak Mosque</option>
+<option value="Brampton West — Peel Village">Brampton West — Peel Village</option>
+<option value="Brampton West — Spring Valley">Brampton West — Spring Valley</option>
+<option value="Calgary — Baitun Nur">Calgary — Baitun Nur</option>
+<option value="Calgary — Calgary Martin-Taradale">Calgary — Calgary Martin-Taradale</option>
+<option value="Calgary — Calgary North East">Calgary — Calgary North East</option>
+<option value="Calgary — Calgary North West">Calgary — Calgary North West</option>
+<option value="Calgary — Calgary South">Calgary — Calgary South</option>
+<option value="Calgary — Calgary West">Calgary — Calgary West</option>
+<option value="Calgary — McKnight">Calgary — McKnight</option>
+<option value="Calgary — Saddleridge">Calgary — Saddleridge</option>
+<option value="Central East ON — Bay of Quinte">Central East ON — Bay of Quinte</option>
+<option value="Central East ON — Durham East">Central East ON — Durham East</option>
+<option value="Central East ON — Durham West">Central East ON — Durham West</option>
+<option value="Central East ON — Markham">Central East ON — Markham</option>
+<option value="Central East ON — Newmarket">Central East ON — Newmarket</option>
+<option value="Central East ON — Peterborough">Central East ON — Peterborough</option>
+<option value="Central East ON — Richmond Hill">Central East ON — Richmond Hill</option>
+<option value="Eastern ON — Cornwall">Eastern ON — Cornwall</option>
+<option value="Eastern ON — Kingston">Eastern ON — Kingston</option>
+<option value="Eastern ON — Ottawa East">Eastern ON — Ottawa East</option>
+<option value="Eastern ON — Ottawa West">Eastern ON — Ottawa West</option>
+<option value="Halton-Niagara — Burlington">Halton-Niagara — Burlington</option>
+<option value="Halton-Niagara — Hamilton">Halton-Niagara — Hamilton</option>
+<option value="Halton-Niagara — Hamilton Mountain">Halton-Niagara — Hamilton Mountain</option>
+<option value="Halton-Niagara — Milton East">Halton-Niagara — Milton East</option>
+<option value="Halton-Niagara — Milton West">Halton-Niagara — Milton West</option>
+<option value="Halton-Niagara — Oakville">Halton-Niagara — Oakville</option>
+<option value="Halton-Niagara — St. Catharines">Halton-Niagara — St. Catharines</option>
+<option value="Mississauga — Malton">Mississauga — Malton</option>
+<option value="Mississauga — Mississauga East">Mississauga — Mississauga East</option>
+<option value="Mississauga — Mississauga North">Mississauga — Mississauga North</option>
+<option value="Mississauga — Mississauga South">Mississauga — Mississauga South</option>
+<option value="Mississauga — Mississauga West">Mississauga — Mississauga West</option>
+<option value="Northern ON — Barrie Holly">Northern ON — Barrie Holly</option>
+<option value="Northern ON — Barrie North">Northern ON — Barrie North</option>
+<option value="Northern ON — Barrie Painswick">Northern ON — Barrie Painswick</option>
+<option value="Northern ON — Bradford East">Northern ON — Bradford East</option>
+<option value="Northern ON — Bradford West">Northern ON — Bradford West</option>
+<option value="Northern ON — Hadiqa Ahmad">Northern ON — Hadiqa Ahmad</option>
+<option value="Northern ON — Innisfil">Northern ON — Innisfil</option>
+<option value="Northern ON — Sault Ste. Marie">Northern ON — Sault Ste. Marie</option>
+<option value="Northern ON — Sudbury">Northern ON — Sudbury</option>
+<option value="Northern ON — Thunder Bay">Northern ON — Thunder Bay</option>
+<option value="Other Jama&#x27;ats — Caledon East">Other Jama&#x27;ats — Caledon East</option>
+<option value="Other Jama&#x27;ats — Cambridge">Other Jama&#x27;ats — Cambridge</option>
+<option value="Other Jama&#x27;ats — Vaudreuil">Other Jama&#x27;ats — Vaudreuil</option>
+<option value="Peace Village — Peace Village Centre East">Peace Village — Peace Village Centre East</option>
+<option value="Peace Village — Peace Village Centre West">Peace Village — Peace Village Centre West</option>
+<option value="Peace Village — Peace Village East">Peace Village — Peace Village East</option>
+<option value="Peace Village — Peace Village South East">Peace Village — Peace Village South East</option>
+<option value="Peace Village — Peace Village South West">Peace Village — Peace Village South West</option>
+<option value="Peace Village — Peace Village West">Peace Village — Peace Village West</option>
+<option value="Prairie — Baitul Afiyat (Saskatoon North)">Prairie — Baitul Afiyat (Saskatoon North)</option>
+<option value="Prairie — Baitur Rahmat">Prairie — Baitur Rahmat</option>
+<option value="Prairie — Lloydminster">Prairie — Lloydminster</option>
+<option value="Prairie — Regina">Prairie — Regina</option>
+<option value="Prairie — Saskatoon South West">Prairie — Saskatoon South West</option>
+<option value="Prairie — Winnipeg">Prairie — Winnipeg</option>
+<option value="Quebec — Montreal Centre">Quebec — Montreal Centre</option>
+<option value="Quebec — Montreal East">Quebec — Montreal East</option>
+<option value="Quebec — Montreal West">Quebec — Montreal West</option>
+<option value="Quebec — Quebec City">Quebec — Quebec City</option>
+<option value="Toronto — North York">Toronto — North York</option>
+<option value="Toronto — Scarborough North">Toronto — Scarborough North</option>
+<option value="Toronto — Scarborough South">Toronto — Scarborough South</option>
+<option value="Toronto — Toronto Central">Toronto — Toronto Central</option>
+<option value="Toronto — Toronto East">Toronto — Toronto East</option>
+<option value="Toronto West — Abode of Peace">Toronto West — Abode of Peace</option>
+<option value="Toronto West — Emery Village">Toronto West — Emery Village</option>
+<option value="Toronto West — Rexdale North">Toronto West — Rexdale North</option>
+<option value="Toronto West — Rexdale South">Toronto West — Rexdale South</option>
+<option value="Toronto West — Weston Islington">Toronto West — Weston Islington</option>
+<option value="Toronto West — Weston North East">Toronto West — Weston North East</option>
+<option value="Toronto West — Weston North West">Toronto West — Weston North West</option>
+<option value="Toronto West — Weston South">Toronto West — Weston South</option>
+<option value="Vancouver — Baitur Rahman">Vancouver — Baitur Rahman</option>
+<option value="Vancouver — Cloverdale-Langley">Vancouver — Cloverdale-Langley</option>
+<option value="Vancouver — Guildford">Vancouver — Guildford</option>
+<option value="Vancouver — North Delta">Vancouver — North Delta</option>
+<option value="Vancouver — Panorama Heights">Vancouver — Panorama Heights</option>
+<option value="Vancouver — Surrey Central">Vancouver — Surrey Central</option>
+<option value="Vaughan — King-Kirby">Vaughan — King-Kirby</option>
+<option value="Vaughan — Kleinburg North">Vaughan — Kleinburg North</option>
+<option value="Vaughan — Kleinburg South">Vaughan — Kleinburg South</option>
+<option value="Vaughan — Maple">Vaughan — Maple</option>
+<option value="Vaughan — Melville">Vaughan — Melville</option>
+<option value="Vaughan — Springside">Vaughan — Springside</option>
+<option value="Vaughan — Vaughan North">Vaughan — Vaughan North</option>
+<option value="Vaughan — Vaughan South">Vaughan — Vaughan South</option>
+<option value="Vaughan — Woodbridge East">Vaughan — Woodbridge East</option>
+<option value="Vaughan — Woodbridge South">Vaughan — Woodbridge South</option>
+<option value="Vaughan — Woodbridge West">Vaughan — Woodbridge West</option>
+<option value="Western ON — Baitul Ehsan">Western ON — Baitul Ehsan</option>
+<option value="Western ON — Brantford-Cambridge">Western ON — Brantford-Cambridge</option>
+<option value="Western ON — Guelph">Western ON — Guelph</option>
+<option value="Western ON — Kitchener">Western ON — Kitchener</option>
+<option value="Western ON — London North">Western ON — London North</option>
+<option value="Western ON — London South">Western ON — London South</option>
+<option value="Western ON — Orangeville">Western ON — Orangeville</option>
+<option value="Western ON — Waterloo">Western ON — Waterloo</option>
+<option value="Western ON — Windsor">Western ON — Windsor</option>
+<option value="Western ON — Woodstock">Western ON — Woodstock</option>
+<option value="Other / not listed">Other / not listed</option>
+</select></div>
+<div class="field"><label for="f2140728303">Student full name <span class="req" aria-hidden="true">*</span></label>
+<input id="f2140728303" name="entry.2140728303" type="text" required>
+</div>
+<div class="field field-wide"><span class="field-label" id="f1862239021-label">Student age <span class="req" aria-hidden="true">*</span></span><div class="chip-row" role="radiogroup" aria-labelledby="f1862239021-label">
+<label class="chip"><input type="radio" name="entry.1862239021" value="5" required><span>5</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="6" required><span>6</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="7" required><span>7</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="8" required><span>8</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="9" required><span>9</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="10" required><span>10</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="11" required><span>11</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="12" required><span>12</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="13" required><span>13</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="14" required><span>14</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="15" required><span>15</span></label>
+<label class="chip"><input type="radio" name="entry.1862239021" value="Other (coordinator to review — Stage 1 is 5–15)" required><span>Other (coordinator to review — Stage 1 is 5–15)</span></label>
+</div></div>
+</div></fieldset>
+<fieldset class="form-section"><legend class="form-section-head"><span class="form-section-num">2</span><span>Level and availability</span></legend>
+<div class="form-grid">
+<div class="field field-wide"><span class="field-label" id="f1732308425-label">Level applying for <span class="req" aria-hidden="true">*</span></span><div class="option-row" role="radiogroup" aria-labelledby="f1732308425-label">
+<label class="option-card"><input type="radio" name="entry.1732308425" value="Qaida" required><span>Qaida</span></label>
+<label class="option-card"><input type="radio" name="entry.1732308425" value="Basic Tajweed — finishing the Qur&#x27;an" required><span>Basic Tajweed — finishing the Qur&#x27;an</span></label>
+<label class="option-card"><input type="radio" name="entry.1732308425" value="Not sure — please assess" required><span>Not sure — please assess</span></label>
+</div></div>
+<div class="field"><label for="f139934087">Current reading point (Qaida page/lesson, or Para reached)</label>
+<input id="f139934087" name="entry.139934087" type="text">
+</div>
+<div class="field field-wide"><label for="f1095396905">Anything the teacher should know? (optional)</label>
+<textarea id="f1095396905" name="entry.1095396905" rows="3"></textarea>
+</div>
+<div class="field field-wide"><label for="f93075789">Preferred class days and times (your local time) <span class="req" aria-hidden="true">*</span></label>
+<textarea id="f93075789" name="entry.93075789" rows="3" required></textarea>
+</div>
+<div class="field field-wide"><span class="field-label" id="f1969310084-label">Language for parent communication <span class="req" aria-hidden="true">*</span></span><div class="option-row" role="radiogroup" aria-labelledby="f1969310084-label">
+<label class="option-card"><input type="radio" name="entry.1969310084" value="English" required><span>English</span></label>
+<label class="option-card"><input type="radio" name="entry.1969310084" value="Urdu" required><span>Urdu</span></label>
+<label class="option-card"><input type="radio" name="entry.1969310084" value="Other" required><span>Other</span></label>
+</div></div>
+</div></fieldset>
+<fieldset class="form-section"><legend class="form-section-head"><span class="form-section-num">3</span><span>Consents</span></legend>
+<div class="form-grid">
+<div class="field field-wide consent"><label class="consent-row"><input type="checkbox" name="entry.2098120978" value="I am the parent/guardian and I consent to my child joining CTQA Stage 1 online classes." required><span class="consent-text"><strong>Parental consent.</strong> I am the parent/guardian and I consent to my child joining CTQA Stage 1 online classes.</span></label></div>
+<div class="field field-wide consent"><label class="consent-row"><input type="checkbox" name="entry.234762629" value="I understand classes are four to five days a week (minimum four) for 25–30 minutes a lesson across the September-to-June school year, that I will supervise 30 minutes of practice at home every day, and I will ensure regular, punctual attendance and inform the teacher/coordinator in advance of any absence." required><span class="consent-text"><strong>Attendance and home-practice commitment.</strong> I understand classes are four to five days a week (minimum four) for 25–30 minutes a lesson across the September-to-June school year, that I will supervise 30 minutes of practice at home every day, and I will ensure regular, punctual attendance and inform the teacher/coordinator in advance of any absence.</span></label></div>
+<div class="field field-wide consent"><label class="consent-row"><input type="checkbox" name="entry.412489981" value="I understand classes are supervised group sessions joined from an open room at home (shared family space) with camera on, a parent/guardian nearby for younger children, and no one-to-one closed sessions." required><span class="consent-text"><strong>Camera-on, open-room class.</strong> I understand classes are supervised group sessions joined from an open room at home (shared family space) with camera on, a parent/guardian nearby for younger children, and no one-to-one closed sessions.</span></label></div>
+<div class="field field-wide consent"><label class="consent-row"><input type="checkbox" name="entry.420822116" value="I understand there is no private teacher–student messaging; all communication goes through the parent/guardian and the official class channel." required><span class="consent-text"><strong>No private messaging.</strong> I understand there is no private teacher–student messaging; all communication goes through the parent/guardian and the official class channel.</span></label></div>
+<div class="field field-wide consent"><label class="consent-row"><input type="checkbox" name="entry.129894845" value="I confirm the information in this form is correct and I will update the coordinator if contact details change." required><span class="consent-text"><strong>Accuracy.</strong> I confirm the information in this form is correct and I will update the coordinator if contact details change.</span></label></div>
+</div></fieldset>
+<p class="form-error" id="ctqaFormError" role="alert" hidden></p>
+<div class="form-submit"><button type="submit" class="btn btn-gold" id="ctqaSubmitBtn"><span class="btn-fill" aria-hidden="true"></span><span class="btn-label">Submit application</span></button>
+<p class="form-submit-note">One form per student. Submitting does not guarantee a place; boys are allocated by age, level and time-zone band.</p></div>
+</form>
+<div class="form-thanks" id="ctqaFormThanks" hidden>
+<p class="eyebrow">Application received</p>
+<h3>Jazakumullah for applying</h3>
+<p>Your application has been received. We will contact the parent or guardian once a class place is offered, with the class days and times and joining details.</p>
+</div>
+</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <hr class="gold-rule" aria-hidden="true">
+    <p><strong>CTQA &mdash; Canada Talimul Quran Academy</strong></p>
+    <p>Online Qur&rsquo;an classes for boys in Canada &middot; Qaida and Basic Tajweed &middot; Ages 5&ndash;15</p>
+    <p class="footer-links"><a href="courses.html">Courses</a> &middot; <a href="teachers.html">Teachers</a> &middot; <a href="resources.html">Resources</a> &middot; <a href="safeguarding.html">Safeguarding</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="apply.html#application-form">Apply</a></p>
+    <p>Classes are supervised group sessions from an open room at home, camera on, with no private teacher&ndash;student messaging.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('primaryNav');
+  function closeNav() {
+    if (!btn || !nav) return;
+    nav.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) closeNav();
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !e.target.closest('.site-header')) {
+        closeNav();
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+  }
+
+})();
+</script>
+
+<script>
+(function () {
+  var form = document.getElementById('ctqaApplicationForm');
+  if (!form) return;
+  var errorBox = document.getElementById('ctqaFormError');
+  var thanks = document.getElementById('ctqaFormThanks');
+  var submitBtn = document.getElementById('ctqaSubmitBtn');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorBox.hidden = true;
+    if (!form.checkValidity()) {
+      errorBox.textContent = 'Please complete the required fields marked with *, including all five consents.';
+      errorBox.hidden = false;
+      var firstInvalid = form.querySelector(':invalid');
+      if (firstInvalid) { firstInvalid.focus(); firstInvalid.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.querySelector('.btn-label').textContent = 'Submitting\u2026';
+    var data = new URLSearchParams(new FormData(form));
+    data.append('fvv', '1');
+    data.append('pageHistory', '0');
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLScwOc2XKYlycTmsNbxf0ZZyo7rIcPsRPiFlCd_6oiS9LQTclw/formResponse', {
+      method: 'POST', mode: 'no-cors',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: data.toString()
+    }).then(function () {
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.scrollIntoView({behavior:'smooth', block:'center'});
+    }).catch(function () {
+      submitBtn.disabled = false;
+      submitBtn.querySelector('.btn-label').textContent = 'Submit application';
+      errorBox.textContent = 'Something went wrong sending your application. Please check your connection and try again.';
+      errorBox.hidden = false;
+    });
+  });
+})();
+</script>
+</body></html>
