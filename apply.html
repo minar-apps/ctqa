@@ -2104,4 +2104,20 @@
   document.body.appendChild(m);}
 })();
 </script>
+
+<style id="ctqa-reveal">
+.ctqa-rise{opacity:0;transform:translateY(26px)}
+.ctqa-rise.in{opacity:1;transform:translateY(0);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:reduce){.ctqa-rise{opacity:1;transform:none}}
+</style>
+<script id="ctqa-reveal-js">
+(function(){
+ var els=document.querySelectorAll('.card,.fact-item,.segment,.teacher-card,.resource-card,.faq-item,.level-card,.step,.feature-card');
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ els.forEach(function(el,i){el.classList.add('ctqa-rise');el.style.transitionDelay=((i%4)*70)+'ms';});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+ els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body></html>
