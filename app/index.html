@@ -1530,6 +1530,7 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
 
     if (!isDash) {
       if (state.view === 'otp') return renderOtpView();
+      if (state.view === 'set_password') return renderSetPasswordView();
       if (state.view === 'signup') return renderSignupView();
       if (state.view === 'signup_done') return renderSignupDoneView();
       return renderEmailView();
@@ -1579,7 +1580,7 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
     appEl.innerHTML = `
       <section class="auth-wrap rise">
         <div class="neu-card auth-card">
-          ${authHeaderHtml('book', 'Welcome back', 'Sign in to <strong>CTQA</strong> with a one-time verification code.')}
+          ${authHeaderHtml('book', 'Welcome back', 'Sign in with your password. First time, or after an admin reset, use the email code once and set your password.')}
           <div class="seg-switch" role="tablist" aria-label="Access options">
             <button type="button" class="seg-btn active" role="tab" aria-selected="true" id="segLogin">Sign in</button>
             <button type="button" class="seg-btn" role="tab" aria-selected="false" id="segSignup">Parent sign-up</button>
@@ -1593,10 +1594,20 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
                   placeholder="name@example.com" value="${esc(state.email)}" required>
               </div>
             </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('key')}</span>
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+              </div>
+            </div>
             <div id="authStatus" class="status-msg ${state.statusKind ? 'is-' + state.statusKind : ''}" role="alert">${esc(state.statusText)}</div>
-            <button type="submit" class="btn btn-primary" id="sendCodeBtn">
-              <span>Send verification code</span>
+            <button type="submit" class="btn btn-primary" id="passwordBtn">
+              <span>Sign in</span>
               ${svg('arrowRight')}
+            </button>
+            <button type="button" class="btn btn-ghost" id="sendCodeBtn" style="margin-top:12px;width:100%">
+              <span>First time / forgot password — email me a code</span>
             </button>
           </form>
           ${wakeRowHtml()}
@@ -1608,7 +1619,8 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
       state.statusText = ''; state.statusKind = '';
       state.view = 'signup'; render();
     });
-    $('#emailForm').addEventListener('submit', handleSendCode);
+    $('#emailForm').addEventListener('submit', handlePasswordLogin);
+    $('#sendCodeBtn').addEventListener('click', handleSendCode);
   }
 
   async function handleSendCode(e) {
@@ -1816,9 +1828,9 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
         setTimeout(() => {
           state.busy = false;
           state.statusText = ''; state.statusKind = '';
-          state.view = 'dashboard';
+          state.view = res.hasPassword ? 'dashboard' : 'set_password';
           render();
-          if (state.role === 'main_board') loadAdminData();
+          if (state.view === 'dashboard' && state.role === 'main_board') loadAdminData();
         }, 1180);
       } catch (err) {
         state.busy = false;
