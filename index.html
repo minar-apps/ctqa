@@ -2474,20 +2474,6 @@ renderGatewayDesktop();
 })();
 </script>
 
-<div id="flashlight" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:55;opacity:0;transition:opacity .4s ease;background:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),rgba(255,248,228,.38) 0%,rgba(255,242,205,.22) 38%,rgba(8,18,38,0) 62%,rgba(5,11,23,.55) 100%)"></div>
-<script>
-(function(){
- if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- var el=document.getElementById('flashlight'),tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0;
- function loop(){x+=(tx-x)*.22;y+=(ty-y)*.22;
-  el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');
-  if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)raf=requestAnimationFrame(loop);else raf=0;}
- function move(e){var t=e.touches?e.touches[0]:e;if(!t)return;tx=t.clientX;ty=t.clientY;el.style.opacity='1';if(!raf)raf=requestAnimationFrame(loop);}
- addEventListener('pointermove',move,{passive:true});
- addEventListener('touchmove',move,{passive:true});
- document.addEventListener('mouseleave',function(){el.style.opacity='0';});
-})();
-</script>
 
 
 <style id="ctqa-pop">
