@@ -2118,7 +2118,7 @@
     try {
       var THREE = window.THREE;
       var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth<=768?1:1.5));
       renderer.setClearColor(0x000000, 0);
       shaderMount.appendChild(renderer.domElement);
 
@@ -2268,7 +2268,7 @@
       trigger: '.hero-scroll',
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 0.55,
+      scrub: 0.35,
       invalidateOnRefresh: true,
       onLeave: function () {
         gsap.set(siteHeader, { opacity: 1, pointerEvents: 'auto' });
