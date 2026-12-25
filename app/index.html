@@ -46,6 +46,18 @@ html[data-theme=dark] .toast{background:#24252b;color:var(--ink)}
 .hidden{display:none!important}.code{letter-spacing:6px;font-size:24px;text-align:center;font-weight:800}
 @media(max-width:560px){.hero h2{font-size:32px}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.otp{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+.otp input{width:52px;height:64px;text-align:center;font-size:28px;font-weight:800;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:inset 4px 4px 10px rgba(10,31,68,.10),inset -4px -4px 10px rgba(255,255,255,.9),0 10px 22px rgba(10,31,68,.08);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s;padding:0}
+html[data-theme=dark] .otp input{box-shadow:inset 4px 4px 10px rgba(0,0,0,.55),inset -4px -4px 10px rgba(255,255,255,.06),0 10px 22px rgba(0,0,0,.4)}
+.otp input:focus{transform:translateY(-4px) scale(1.04);border-color:var(--gold);box-shadow:0 18px 34px rgba(201,164,92,.28)}
+.otp input.filled{border-color:var(--gold);background:linear-gradient(160deg,var(--surface),var(--surface2))}
+.otp.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+.otp.success input{animation:flow .9s cubic-bezier(.22,1,.36,1) both;border-color:var(--gold)}
+.otp.success input:nth-child(2){animation-delay:.07s}.otp.success input:nth-child(3){animation-delay:.14s}.otp.success input:nth-child(4){animation-delay:.21s}.otp.success input:nth-child(5){animation-delay:.28s}.otp.success input:nth-child(6){animation-delay:.35s}
+@keyframes flow{0%{transform:none;opacity:1}45%{transform:translateY(-18px) scale(1.08);opacity:1}100%{transform:translateY(-34px) scale(.92);opacity:0}}
+@media(max-width:420px){.otp{gap:7px}.otp input{width:46px;height:58px;font-size:24px}}
 </style></head>
 <body>
 <header class="top"><img src="mushaf.webp" alt=""><div><h1>CTQA</h1><p>Canada Talimul Quran Academy</p></div><div class="spacer"></div><button class="iconbtn" id="themeBtn">Dark</button></header>
@@ -57,7 +69,7 @@ html[data-theme=dark] .toast{background:#24252b;color:var(--ink)}
 <h3>Log in</h3><p class="muted">Teachers use the email on Gondal Sahib’s list. Parents sign up with their member code; after Main Board approval, a code arrives by email to complete sign-up.</p>
 <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
 <div class="row"><button class="btn btn-navy" id="loginCodeBtn">Email me a login code</button></div>
-<label>6-digit code<input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" placeholder="------"></label>
+<label style="text-align:center">Enter the 6-digit code</label><div class="otp" id="otp"><input maxlength="1" inputmode="numeric" autocomplete="one-time-code"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
 <div class="row"><button class="btn btn-gold" id="verifyBtn">Log in</button></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
 <h3>New parent sign-up</h3>
@@ -84,9 +96,9 @@ setTheme(localStorage.getItem('ctqa-theme')||'light');
 $('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('loginCodeBtn').onclick=async()=>{const r=await call('loginCode',{email:$('email').value.trim()});toast(r.message||r.error||'Done');};
 $('signupBtn').onclick=async()=>{const r=await call('requestAccess',{email:$('email').value.trim(),name:$('suName').value.trim(),memberCode:$('suMember').value.trim(),studentName:$('suStudent').value.trim(),role:'parent'});toast(r.message||r.error||'Done');};
-$('verifyBtn').onclick=async()=>{const r=await call('verifyCode',{email:$('email').value.trim(),code:$('code').value.trim()});
- if(r.ok){localStorage.setItem('ctqa-token',r.token);localStorage.setItem('ctqa-role',r.role);localStorage.setItem('ctqa-name',r.name||'');toast('Assalamo alaikum, '+(r.name||'')+'.');showDash();}
- else toast(r.error||'Code failed');};
+$('verifyBtn').onclick=async()=>{const r=await call('verifyCode',{email:$('email').value.trim(),code:[...document.querySelectorAll('#otp input')].map(i=>i.value).join('')});
+ if(r.ok){localStorage.setItem('ctqa-token',r.token);localStorage.setItem('ctqa-role',r.role);localStorage.setItem('ctqa-name',r.name||'');document.getElementById('otp').classList.add('success');setTimeout(()=>{toast('Assalamo alaikum, '+(r.name||'')+'.');showDash();},850);}
+ else{const o=$('otp');o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake');toast(r.error||'Wrong code. Try again.');}};
 $('logoutBtn').onclick=()=>{localStorage.removeItem('ctqa-token');localStorage.removeItem('ctqa-role');localStorage.removeItem('ctqa-name');location.reload();};
 let DATA=null;
 async function loadData(){try{const r=await fetch(API+'?token='+encodeURIComponent(localStorage.getItem('ctqa-token')||''));DATA=await r.json();}catch(e){DATA=null;}}
@@ -128,6 +140,12 @@ async function panel(tab){
   $('cuBtn').onclick=async()=>{const r=await call('createUser',{name:$('cuName').value.trim(),email:$('cuEmail').value.trim(),role:$('cuRole').value});toast(r.message||r.error);};
  }
 }
+const otpInputs=[...document.querySelectorAll('#otp input')];
+otpInputs.forEach((inp,i)=>{
+ inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);inp.classList.toggle('filled',!!inp.value);if(inp.value&&i<5)otpInputs[i+1].focus();if(otpInputs.every(x=>x.value))$('verifyBtn').click();});
+ inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i>0){otpInputs[i-1].focus();otpInputs[i-1].value='';otpInputs[i-1].classList.remove('filled');}});
+ inp.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);t.split('').forEach((d,j)=>{otpInputs[j].value=d;otpInputs[j].classList.add('filled');});if(t.length===6)$('verifyBtn').click();else if(t.length)otpInputs[t.length].focus();});
+});
 showDash();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
