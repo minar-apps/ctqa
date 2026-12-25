@@ -1765,4 +1765,50 @@
 
 })();
 </script>
+
+<style id="ctqa-pop">
+/* Pop-out cards + gentle motion */
+.card,.fact-item,.segment,.teacher-card,.resource-card,.faq-item,.level-card,.step,.feature-card{
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease,border-color .45s ease;
+  box-shadow:0 10px 30px rgba(8,18,38,.10),0 2px 8px rgba(8,18,38,.06);
+}
+.card:hover,.fact-item:hover,.segment:hover,.teacher-card:hover,.resource-card:hover,.faq-item:hover,.level-card:hover,.step:hover,.feature-card:hover{
+  transform:translateY(-8px) scale(1.015);
+  box-shadow:0 28px 60px rgba(8,18,38,.20),0 0 0 1px rgba(201,164,92,.55),0 0 42px rgba(229,202,142,.35);
+}
+.btn{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 42px rgba(201,164,92,.45)}
+/* Clear idle hover for the mushaf */
+@keyframes ctqaHover{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-22px) rotate(.6deg)}}
+@keyframes ctqaShadow{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.45}50%{transform:translateX(-50%) scaleX(.72);opacity:.25}}
+.closed-mushaf-img{animation:ctqaHover 3.6s ease-in-out infinite;filter:drop-shadow(0 34px 34px rgba(2,6,16,.55))}
+.open-mushaf-img{animation:ctqaHover 4.2s ease-in-out infinite}
+/* Floating gold motes */
+.ctqa-mote{position:fixed;pointer-events:none;z-index:3;border-radius:50%;
+ background:radial-gradient(circle,#fff3cf 0%,rgba(229,202,142,.85) 45%,rgba(201,164,92,0) 72%);
+ animation:ctqaFloat linear infinite;opacity:0}
+@keyframes ctqaFloat{0%{transform:translateY(24px) scale(.7);opacity:0}18%{opacity:.9}82%{opacity:.7}100%{transform:translateY(-120px) scale(1.15);opacity:0}}
+/* Gold divider shimmer */
+.gold-rule{background:linear-gradient(90deg,transparent,#c9a45c,#f3dfae,#c9a45c,transparent);background-size:200% 100%;animation:ctqaShimmer 5s linear infinite}
+@keyframes ctqaShimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.closed-mushaf-img,.open-mushaf-img,.ctqa-mote,.gold-rule{animation:none!important}}
+</style>
+<script id="ctqa-pop-js">
+(function(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(var i=0;i<26;i++){var m=document.createElement('span');m.className='ctqa-mote';
+  var s=4+Math.random()*9;m.style.width=s+'px';m.style.height=s+'px';
+  m.style.left=(Math.random()*100)+'vw';m.style.top=(18+Math.random()*78)+'vh';
+  m.style.animationDuration=(7+Math.random()*9)+'s';m.style.animationDelay=(-Math.random()*10)+'s';
+  document.body.appendChild(m);}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){e.target.animate([
+     {opacity:0,transform:'translateY(34px) scale(.97)'},
+     {opacity:1,transform:'translateY(-4px) scale(1.01)',offset:.72},
+     {opacity:1,transform:'translateY(0) scale(1)'}],
+     {duration:820,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    io.unobserve(e.target);}});},{threshold:.14});
+ document.querySelectorAll('.card,.fact-item,.segment,.teacher-card,.resource-card,.faq-item,.level-card,.step,.feature-card').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body></html>
