@@ -1645,6 +1645,61 @@ body{padding-top:env(safe-area-inset-top)}
     $('#sendCodeBtn').addEventListener('click', handleSendCode);
   }
 
+  async function handlePasswordLogin(e) {
+    e.preventDefault();
+    const email = ($('#loginEmail')?.value || '').trim().toLowerCase();
+    const password = $('#loginPassword')?.value || '';
+    const status = $('#authStatus'); const btn = $('#passwordBtn');
+    if (!email || !password) { status.className='status-msg is-err'; status.textContent='Enter your email and password, or use the email code.'; return; }
+    state.email = email; localStorage.setItem(STORAGE.email, email);
+    btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Signing in…</span>';
+    try {
+      const res = await apiCall('loginPassword', { email, password });
+      const token = res.token || res.sessionToken || '';
+      if (!token) throw new Error('Sign-in failed.');
+      localStorage.setItem(STORAGE.token, token);
+      localStorage.setItem(STORAGE.role, normalizeRole(res.role || 'parent'));
+      localStorage.setItem(STORAGE.name, res.name || email.split('@')[0]);
+      state.token = token; state.role = normalizeRole(res.role || 'parent'); state.name = res.name || '';
+      state.tab = 'Overview'; state.view = 'dashboard'; render();
+      if (state.role === 'main_board') loadAdminData(); loadDashboard();
+    } catch (err) {
+      btn.disabled = false; btn.innerHTML = `<span>Sign in</span>${svg('arrowRight')}`;
+      status.className = 'status-msg is-err'; status.textContent = err.message || 'Sign-in failed.';
+    }
+  }
+
+  function renderSetPasswordView() {
+    appEl.innerHTML = `
+      <section class="auth-wrap rise"><div class="neu-card auth-card">
+        ${authHeaderHtml('key', 'Set your password', 'You will sign in with email + password from now on. The code is only needed again if an admin revokes or resets your access.')}
+        <form id="setPasswordForm" novalidate>
+          <div class="field"><label for="newPassword">New password (at least 8 characters)</label>
+            <div class="input-well"><span class="input-icon">${svg('key')}</span>
+            <input id="newPassword" type="password" autocomplete="new-password" placeholder="Choose a password"></div></div>
+          <div class="field"><label for="confirmPassword">Confirm password</label>
+            <div class="input-well"><span class="input-icon">${svg('key')}</span>
+            <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Repeat password"></div></div>
+          <div id="pwStatus" class="status-msg" role="alert"></div>
+          <button type="submit" class="btn btn-primary" id="setPwBtn"><span>Save password &amp; continue</span>${svg('arrowRight')}</button>
+        </form>
+        ${wakeRowHtml()}
+      </div></section>`;
+    bindWakeRow();
+    $('#setPasswordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = $('#newPassword').value, cf = $('#confirmPassword').value, status = $('#pwStatus'), btn = $('#setPwBtn');
+      if (pw.length < 8) { status.className='status-msg is-err'; status.textContent='Password must be at least 8 characters.'; return; }
+      if (pw !== cf) { status.className='status-msg is-err'; status.textContent='Passwords do not match.'; return; }
+      btn.disabled = true;
+      try {
+        await apiCall('setPassword', { token: state.token, password: pw });
+        state.view = 'dashboard'; state.tab = 'Overview'; render();
+        if (state.role === 'main_board') loadAdminData(); loadDashboard();
+      } catch (err) { btn.disabled = false; status.className='status-msg is-err'; status.textContent = err.message || 'Could not save password.'; }
+    });
+  }
+
   async function handleSendCode(e) {
     e.preventDefault();
     const input = $('#loginEmail');
