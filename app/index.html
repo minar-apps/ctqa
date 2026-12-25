@@ -134,4 +134,73 @@ document.getElementById('installApp').addEventListener('click',async()=>{
 });
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
+
+<div id="authBox" style="max-width:520px;margin:18px auto;padding:22px;background:#fff;border:1px solid #e5ca8e;border-radius:20px;box-shadow:0 18px 44px rgba(8,18,38,.14);font-family:inherit">
+ <h2 style="margin:0 0 6px;color:#081226">CTQA App Login</h2>
+ <p id="authMsg" style="color:#5a6577;margin:0 0 14px">Teachers: use your Jama'at email from Gondal Sahib's list. Parents: sign up with your member code, get approved, then your code arrives by email.</p>
+ <div id="authForms">
+  <label style="display:block;margin:10px 0">Email<input id="authEmail" type="email" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px" placeholder="you@example.com"></label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+   <button id="btnLoginCode" style="background:#081226;color:#f7f1e3;border:0;border-radius:999px;padding:12px 20px;font-weight:700">Email me a login code</button>
+  </div>
+  <hr style="border:0;border-top:1px solid #eee3c8;margin:18px 0">
+  <strong>New parent sign-up</strong>
+  <label style="display:block;margin:10px 0">Your name<input id="suName" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
+  <label style="display:block;margin:10px 0">Member code<input id="suMember" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
+  <label style="display:block;margin:10px 0">Student name<input id="suStudent" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
+  <button id="btnSignup" style="background:#c9a45c;color:#081226;border:0;border-radius:999px;padding:12px 20px;font-weight:700">Request access</button>
+  <hr style="border:0;border-top:1px solid #eee3c8;margin:18px 0">
+  <label style="display:block;margin:10px 0">6-digit code from email<input id="authCode" inputmode="numeric" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px;letter-spacing:4px;font-size:20px;text-align:center"></label>
+  <button id="btnVerify" style="background:#081226;color:#e5ca8e;border:0;border-radius:999px;padding:12px 24px;font-weight:700">Log in</button>
+ </div>
+ <div id="adminBox" style="display:none;margin-top:18px">
+  <hr style="border:0;border-top:1px solid #eee3c8;margin:18px 0">
+  <strong>Main Board management</strong>
+  <div id="pendingList" style="margin:12px 0"></div>
+  <button id="btnPending" style="background:#081226;color:#f7f1e3;border:0;border-radius:999px;padding:10px 18px;font-weight:700">Load pending approvals</button>
+  <button id="btnUsers" style="background:#fff;color:#081226;border:1px solid #c9a45c;border-radius:999px;padding:10px 18px;font-weight:700">List users</button>
+  <div id="userList" style="margin:12px 0;font-size:14px"></div>
+  <strong>Create user</strong>
+  <label style="display:block;margin:10px 0">Name<input id="cuName" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
+  <label style="display:block;margin:10px 0">Email<input id="cuEmail" type="email" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
+  <label style="display:block;margin:10px 0">Role<select id="cuRole" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="main_board">Main Board</option></select></label>
+  <button id="btnCreateUser" style="background:#c9a45c;color:#081226;border:0;border-radius:999px;padding:12px 20px;font-weight:700">Create user + email code</button>
+ </div>
+ <p style="margin:16px 0 0"><button id="btnLogout" style="display:none;background:none;border:0;color:#8a6d2f;font-weight:700">Log out</button></p>
+</div>
+<script>
+(function(){
+ var API=localStorage.getItem('ctqa-script-url')||'https://script.google.com/macros/s/AKfycbx3nuJ3K-TTWO5spgsbKQ_a6srJGDPeo7wClbFlYVee_HMIg9N2RhduJGrQG6GppajT/exec';
+ var msg=document.getElementById('authMsg');
+ function say(t){msg.textContent=t;}
+ function call(action,payload){
+   if(!API){say('Backend is being connected. Try again in a minute.');return Promise.reject();}
+   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:action,payload:payload||{},token:localStorage.getItem('ctqa-token')||''})}).then(function(r){return r.json();});
+ }
+ function email(){return document.getElementById('authEmail').value.trim();}
+ document.getElementById('btnLoginCode').onclick=function(){say('Sending code...');call('loginCode',{email:email()}).then(function(r){say(r.message||r.error||'Done');});};
+ document.getElementById('btnSignup').onclick=function(){say('Sending request...');call('requestAccess',{email:email(),name:document.getElementById('suName').value,memberCode:document.getElementById('suMember').value,studentName:document.getElementById('suStudent').value,role:'parent'}).then(function(r){say(r.message||r.error||'Done');});};
+ document.getElementById('btnVerify').onclick=function(){say('Checking code...');call('verifyCode',{email:email(),code:document.getElementById('authCode').value.trim()}).then(function(r){
+   if(r.ok){localStorage.setItem('ctqa-token',r.token);localStorage.setItem('ctqa-role',r.role);say('Assalamo alaikum, '+(r.name||'')+'. Logged in as '+r.role+'.');showAdmin();}
+   else say(r.error||'Code failed');});};
+ function showAdmin(){
+   var role=localStorage.getItem('ctqa-role');
+   document.getElementById('btnLogout').style.display=localStorage.getItem('ctqa-token')?'inline':'none';
+   document.getElementById('adminBox').style.display=(role==='main_board')?'block':'none';
+ }
+ document.getElementById('btnLogout').onclick=function(){localStorage.removeItem('ctqa-token');localStorage.removeItem('ctqa-role');say('Logged out.');showAdmin();};
+ document.getElementById('btnPending').onclick=function(){call('listSignups').then(function(r){
+   var box=document.getElementById('pendingList');
+   if(!r.ok){box.textContent=r.error;return;}
+   if(!r.signups.length){box.textContent='No pending approvals.';return;}
+   box.innerHTML=r.signups.map(function(s){return '<div style="border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:8px 0"><strong>'+s.display_name+'</strong> ('+s.role+')<br>'+s.email+'<br>Member code: '+s.member_code+' · Student: '+s.student_name+'<br><button data-approve="'+s.request_id+'" style="background:#081226;color:#e5ca8e;border:0;border-radius:999px;padding:8px 16px;margin:8px 6px 0 0;font-weight:700">Approve + email code</button><button data-reject="'+s.request_id+'" style="background:#fff;border:1px solid #c9a45c;border-radius:999px;padding:8px 16px;font-weight:700">Reject</button></div>';}).join('');
+   box.querySelectorAll('[data-approve]').forEach(function(b){b.onclick=function(){call('approveSignup',{requestId:b.getAttribute('data-approve')}).then(function(r){say(r.message||r.error);document.getElementById('btnPending').click();});};});
+   box.querySelectorAll('[data-reject]').forEach(function(b){b.onclick=function(){call('rejectSignup',{requestId:b.getAttribute('data-reject')}).then(function(r){say(r.message||r.error);document.getElementById('btnPending').click();});};});
+ });};
+ document.getElementById('btnUsers').onclick=function(){call('listUsers').then(function(r){
+   document.getElementById('userList').innerHTML=r.ok?r.users.map(function(u){return '<div>'+u.role+' · '+u.name+' · '+u.status+'</div>';}).join(''):r.error;});};
+ document.getElementById('btnCreateUser').onclick=function(){call('createUser',{name:document.getElementById('cuName').value,email:document.getElementById('cuEmail').value,role:document.getElementById('cuRole').value}).then(function(r){say(r.message||r.error);});};
+ showAdmin();
+})();
+</script>
 </body></html>
