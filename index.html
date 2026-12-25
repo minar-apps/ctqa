@@ -1116,8 +1116,8 @@
     display: none;
   }
 
-  /* Desktop pinned zoom-through gateway */
-  @media (min-width: 769px) {
+  /* Pinned zoom-through gateway (desktop and mobile) */
+  @media (min-width: 0px) {
     html.has-motion .gateway-scroll {
       height: 180vh;
     }
@@ -1692,6 +1692,13 @@
     .brand-text span { display: none; }
     .hero-actions { flex-direction: column; width: 100%; }
     .hero-actions .btn { width: 100%; max-width: 290px; }
+  }
+  /* Mobile gateway sizing */
+  @media (max-width: 768px) {
+    html.has-motion .gateway-scroll { height: 170svh; }
+    html.has-motion .arch-gateway-img { height: min(76svh, 640px); max-width: 94vw; }
+    html.has-motion .gateway-reveal { top: 63%; width: min(200px, 52vw); }
+    html.has-motion .gw-title { font-size: clamp(1.25rem, 6vw, 1.7rem); }
   }
 </style>
 <style>.primary a.active{color:var(--gold,#b98a2f);font-weight:700;text-decoration:underline;text-underline-offset:4px}.page-hero{padding:8.5rem 1rem 1rem;text-align:center}.page-hero h1{font-size:clamp(2rem,5vw,3.2rem)}</style><meta property="og:title" content="CTQA — Canada Talimul Quran Academy">
@@ -2348,7 +2355,7 @@
 
   function renderGatewayDesktop() {
     gwRaf = 0;
-    if (!desktopMQ.matches || !gatewayScroll || !archImg) return;
+    if (!gatewayScroll || !archImg) return;
     var rect = gatewayScroll.getBoundingClientRect();
     var scrollable = Math.max(rect.height - window.innerHeight, 1);
     var p = clamp01(-rect.top / scrollable);
@@ -2383,7 +2390,7 @@
   }
 
   function scheduleGateway() {
-    if (!gwRaf && desktopMQ.matches) {
+    if (!gwRaf) {
       gwRaf = requestAnimationFrame(renderGatewayDesktop);
     }
   }
@@ -2399,8 +2406,7 @@
 
   window.addEventListener('scroll', scheduleGateway, { passive: true });
   window.addEventListener('resize', function () {
-    if (desktopMQ.matches) renderGatewayDesktop();
-    else clearGatewayInline();
+renderGatewayDesktop();
   }, { passive: true });
 
   var mm = gsap.matchMedia();
@@ -2412,27 +2418,8 @@
 
   mm.add('(max-width: 768px)', function () {
     clearGatewayInline();
-    var t1 = gsap.fromTo(archImg,
-      { scale: 0.94, opacity: 0.6 },
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '#gatewayScroll', start: 'top 82%', once: true }
-      }
-    );
-    var t2 = gsap.fromTo(gatewayReveal,
-      { opacity: 0, y: 12 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.85,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '#gatewayScroll', start: 'top 76%', once: true }
-      }
-    );
-    return function () { t1.kill(); t2.kill(); };
+    renderGatewayDesktop();
+    return function () { clearGatewayInline(); };
   });
 
   // --- Section & card reveals ---
