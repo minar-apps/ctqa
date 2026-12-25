@@ -30,7 +30,10 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 .note{background:#fff8e1;border:1px solid var(--gold);border-radius:14px;padding:.9rem 1rem;line-height:1.5}
 .row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}.sp{flex:1}
 @media(max-width:640px){header h1{font-size:1.2rem}table{font-size:.84rem}.card{padding:1rem}}
-</style></head><body>
+</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#081226">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head><body>
 <header><img src="mushaf.webp" alt="Mushaf"><div><h1>CTQA App</h1><p>Canada Talimul Quran Academy — dashboard · classroom · communication</p></div><span class="sp"></span><span class="badge" id="modeBadge">DEMO MODE</span><span id="who"></span><nav style="display:flex;gap:14px;justify-content:center;padding:10px"><a href="../">CTQA Website</a><a href="../apply.html#application-form">Apply</a><a href="../courses.html">Courses</a><a href="../safeguarding.html">Safeguarding</a></nav></header>
 <main id="app"></main>
 <script>
@@ -116,4 +119,19 @@ function parent(){const s=stu(studentSel),c=s.classId?cls(s.classId):null;
  $('#app').innerHTML=h}
 const q=new URLSearchParams(location.search);if(q.get('role')){role={'admin':'Main Board','teacher':'Teacher','parent':'Parent'}[q.get('role')]||null;tab=q.get('tab')||'home'}
 render();
-</script></body></html>
+</script><div id="installBar" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:99;background:#081226;color:#f7f1e3;border:1px solid #e5ca8e;border-radius:16px;padding:16px;text-align:center"><strong>Install the CTQA App</strong><p id="installHelp" style="margin:8px 0"></p><button id="installApp" style="background:#e5ca8e;color:#081226;border:0;border-radius:999px;padding:12px 22px;font-weight:700">Download App</button></div>
+<script>
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstall('Add CTQA to your home screen for one-tap access.');});
+function showInstall(msg){document.getElementById('installHelp').textContent=msg;document.getElementById('installBar').style.display='block';}
+if(new URLSearchParams(location.search).has('install')){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  showInstall(ios?'Tap Share, then Add to Home Screen.':'Tap Download App to add CTQA to your home screen.');
+}
+document.getElementById('installApp').addEventListener('click',async()=>{
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBar').style.display='none';}
+  else{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);document.getElementById('installHelp').textContent=ios?'Tap the Share button, then Add to Home Screen.':'Open your browser menu and choose Install app / Add to Home Screen.';}
+});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body></html>
