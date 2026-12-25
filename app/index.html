@@ -1,208 +1,134 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CTQA App — Canada Talimul Quran Academy</title>
+<meta name="theme-color" content="#0a1f44">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1e3a;--navy2:#122c52;--cream:#f7f1e3;--paper:#fffdf7;--gold:#c9a227;--gold2:#e6c65c;--ink:#1d2738;--muted:#667085;--line:#e5dcc4;--ok:#177245;--warn:#b54708;--bad:#b42318;--r:18px}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,var(--navy) 0,#0e2748 340px,var(--cream) 341px);color:var(--ink);min-height:100vh}
-button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:.65rem 1.15rem;font-weight:700;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s}
-button:hover{transform:translateY(-2px)}button:active{transform:scale(.97)}
-.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 8px 20px rgba(201,162,39,.35)}
-.btn2{background:#fff;border:1px solid var(--line);color:var(--navy)} .btnN{background:var(--navy);color:var(--cream)}
-input,select,textarea{font:inherit;width:100%;padding:.65rem .8rem;border:1px solid var(--line);border-radius:12px;background:#fff;margin:.25rem 0 .7rem}
-label{font-weight:650;font-size:.9rem;color:var(--navy)}
-header{color:var(--cream);padding:1.1rem 1.2rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;max-width:1240px;margin:auto}
-header img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
-header h1{font-family:Georgia,serif;margin:0;font-size:1.45rem;letter-spacing:.02em}header p{margin:.15rem 0 0;color:#d8e0ef;font-size:.9rem}
-.badge{background:rgba(230,198,92,.18);border:1px solid var(--gold);color:var(--gold2);padding:.3rem .7rem;border-radius:999px;font-size:.78rem;font-weight:800}
-main{max-width:1240px;margin:auto;padding:0 1.2rem 3rem}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1rem 0}
-.role{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r);padding:1.4rem;box-shadow:0 14px 34px rgba(11,30,58,.13)}
-.role h2{font-family:Georgia,serif;color:var(--navy);margin:.2rem 0}.role p{color:var(--muted);line-height:1.5}
-nav.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}nav.tabs button{background:#fff;border:1px solid var(--line);color:var(--navy)}nav.tabs button.on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;box-shadow:0 10px 26px rgba(11,30,58,.09);margin-bottom:1rem}
-.card h2,.card h3{font-family:Georgia,serif;color:var(--navy);margin:.1rem 0 .7rem}
-.stat{font-size:2.1rem;font-weight:850;color:var(--navy)} .sub{color:var(--muted);font-size:.9rem}
-table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.55rem .45rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}
-.pill{display:inline-block;padding:.18rem .6rem;border-radius:999px;font-size:.78rem;font-weight:750;background:#eef2ff;color:var(--navy2)}
-.pill.ok{background:#e6f4ea;color:var(--ok)}.pill.warn{background:#fef0e0;color:var(--warn)}.pill.bad{background:#fdecea;color:var(--bad)}
-.bar{height:10px;background:#eee5cf;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
-.msg{border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.6rem 0;background:#fff}.msg b{color:var(--navy)}.msg small{color:var(--muted)}
-.note{background:#fff8e1;border:1px solid var(--gold);border-radius:14px;padding:.9rem 1rem;line-height:1.5}
-.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}.sp{flex:1}
-@media(max-width:640px){header h1{font-size:1.2rem}table{font-size:.84rem}.card{padding:1rem}}
-</style><link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#081226">
-<link rel="apple-touch-icon" href="icon-192.png">
-</head><body>
-<header><img src="mushaf.webp" alt="Mushaf"><div><h1>CTQA App</h1><p>Canada Talimul Quran Academy — dashboard · classroom · communication</p></div><span class="sp"></span><span class="badge" id="modeBadge">DEMO MODE</span><span id="who"></span><nav style="display:flex;gap:14px;justify-content:center;padding:10px"><a href="../">CTQA Website</a><a href="../apply.html#application-form">Apply</a><a href="../courses.html">Courses</a><a href="../safeguarding.html">Safeguarding</a></nav></header>
-<main id="app"></main>
-<script>
-const TEACHERS=[["Mustjab Qasim Sahib","Vaughan","Qaida + Basic Tajweed"],["Aizaz Khan Sahib","Toronto West","Qaida + Basic Tajweed"],["Atta-ul-Mussawir Bari Sahib","Mississauga","Qaida + Basic Tajweed"],["Hassan Minhas Sahib","Oakville","Qaida + Basic Tajweed"],["Mohammad Umar Akbar Sahib","Durham","Qaida"],["Sadiq Ahmed Sahib","Vaughan","Qaida"],["Hanan Ahmer Sobhi Sahib","Edmonton","Qaida"],["Zahid Abid Sahib","Atlantic Canada","Qaida"]];
-const TEACHER_TOTAL=33,CAPACITY=330;
-let DB=JSON.parse(localStorage.getItem('ctqa-app-v1')||'null')||{
- classes:[
-  {id:'C1',name:'Qaida A — Ages 7–10',teacher:'Mustjab Qasim Sahib',level:'Qaida',days:'Mon · Tue · Thu · Fri',time:'6:00–6:30 pm ET',term:'Term 1'},
-  {id:'C2',name:'Qaida B — Ages 5–7',teacher:'Sadiq Ahmed Sahib',level:'Qaida',days:'Mon · Wed · Thu · Sat',time:'5:30–6:00 pm ET',term:'Term 1'},
-  {id:'C3',name:'Basic Tajweed A — Ages 10–15',teacher:'Aizaz Khan Sahib',level:'Basic Tajweed',days:'Tue · Wed · Fri · Sat',time:'7:00–7:30 pm ET',term:'Term 1'},
-  {id:'C4',name:'Qaida C — Ages 7–10',teacher:'Hanan Ahmer Sobhi Sahib',level:'Qaida',days:'Mon · Tue · Thu · Fri',time:'5:00–5:30 pm MT',term:'Term 1'}],
- students:[
-  ['S1','DEMO Student One',8,'C1','Lesson 18 / 40',92,'Good — joining letters improving','Lesson 19: tanween'],
-  ['S2','DEMO Student Two',9,'C1','Lesson 16 / 40',88,'Steady','Lesson 17 review'],
-  ['S3','DEMO Student Three',7,'C1','Lesson 20 / 40',96,'Excellent','Lesson 21: harakat'],
-  ['S4','DEMO Student Four',6,'C2','Lesson 9 / 40',84,'Needs home practice','Lesson 10'],
-  ['S5','DEMO Student Five',5,'C2','Lesson 7 / 40',90,'Good','Lesson 8'],
-  ['S6','DEMO Student Six',12,'C3','Para 8 / 30',94,'Makharij strong','Para 9 + noon rules'],
-  ['S7','DEMO Student Seven',13,'C3','Para 6 / 30',81,'Watch attendance','Para 7'],
-  ['S8','DEMO Student Eight',10,'C4','Lesson 22 / 40',89,'Good','Lesson 23'],
-  ['S9','DEMO Student Nine',8,'','Placement pending',0,'Unassigned — needs allocation','Placement listening']
- ].map(a=>({id:a[0],name:a[1],age:a[2],classId:a[3],point:a[4],att:a[5],comment:a[6],next:a[7],homework:'Daily 30-min home practice'})),
- attendance:[],progress:[],announcements:[{from:'Main Board',title:'Welcome to CTQA',body:'Assalamo alaikum. Classes run Monday to Thursday, four days a week, 25–30 minutes. Please keep daily 30-minute home practice.',when:'Demo'}],
- messages:[
-  {from:'DEMO Parent (Student One)',to:'Mustjab Qasim Sahib',body:'Assalamo alaikum, how is he doing with joining letters?',when:'Demo'},
-  {from:'Mustjab Qasim Sahib',to:'DEMO Parent (Student One)',body:'Wa alaikum assalam. Much better this week — please practise Lesson 18 at home.',when:'Demo'},
-  {from:'Sadiq Ahmed Sahib',to:'Main Board',body:'Qaida B needs one cover teacher for Saturday.',when:'Demo'}],
- audit:[{when:'Demo',what:'Demo data loaded'}]
-};
-let role=null,tab='home',teacherSel=TEACHERS[0][0],studentSel='S1';
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function save(){localStorage.setItem('ctqa-app-v1',JSON.stringify(DB))}
-function cls(id){return DB.classes.find(c=>c.id===id)} function stu(id){return DB.students.find(s=>s.id===id)}
-function audit(w){DB.audit.unshift({when:new Date().toLocaleString(),what:w});save()}
-function sheetSync(action,payload){const u=localStorage.getItem('ctqa-script-url');if(!u)return Promise.resolve('demo');return fetch(u,{method:'POST',body:JSON.stringify({action,payload})}).then(r=>r.text()).catch(e=>'sync failed: '+e)}
-function head(){ $('#who').innerHTML=role?`<button class="btn2" onclick="role=null;render()">Switch role (${esc(role)})</button>`:'' }
-function render(){head(); if(!role)return login(); if(role==='Main Board')return admin(); if(role==='Teacher')return teacher(); return parent();}
-function login(){$('#app').innerHTML=`<div class="note"><b>Demo build — private, not published.</b> Choose a role to test. Demo students are fictional and labelled DEMO. Real login (Google sign-in) and Sheet connection are set at deployment with Musty's approval — see App Guide.</div>
-<div class="roles">
-<div class="role"><h2>Main Board / Admin</h2><p>See every class, student, teacher, capacity, attendance, progress, messages and alerts across the academy.</p><button class="btn" onclick="role='Main Board';tab='home';render()">Enter as Main Board</button></div>
-<div class="role"><h2>Teacher</h2><p>My cohorts, mark attendance, lesson covered, homework, progress reports, message parents and the Main Board.</p><button class="btn" onclick="role='Teacher';tab='home';render()">Enter as Teacher</button></div>
-<div class="role"><h2>Parent / Student</h2><p>My class and teacher, timetable, progress report, attendance, homework, resources, message teacher or Main Board.</p><button class="btn" onclick="role='Parent';tab='home';render()">Enter as Parent</button></div></div>
-<div class="card"><h3>Backend connection</h3><p class="sub">Master Sheet: CTQA Organizer Dashboard (private). Paste the Apps Script Web App URL here after deployment to connect live; leave blank for offline demo.</p><input id="scriptUrl" placeholder="Apps Script Web App URL" value="${esc(localStorage.getItem('ctqa-script-url')||'')}"><button class="btnN" onclick="localStorage.setItem('ctqa-script-url',document.getElementById('scriptUrl').value);alert('Saved on this device')">Save connection</button></div>`}
-function tabs(list){return `<nav class="tabs">${list.map(t=>`<button class="${tab===t?'on':''}" onclick="tab='${t}';render()">${t}</button>`).join('')}</nav>`}
-function stats(){const assigned=DB.students.filter(s=>s.classId).length;return `<div class="grid">
-<div class="card"><div class="stat">${TEACHER_TOTAL}</div><div class="sub">Classified Murabbian · ${CAPACITY} places ceiling</div></div>
-<div class="card"><div class="stat">${DB.classes.length}</div><div class="sub">Demo classes running</div></div>
-<div class="card"><div class="stat">${assigned}/${DB.students.length}</div><div class="sub">Demo students assigned</div></div>
-<div class="card"><div class="stat">${DB.messages.length}</div><div class="sub">Messages (all visible to Main Board)</div></div></div>`}
-function classTable(list){return `<table><tr><th>Class</th><th>Teacher</th><th>Days / time</th><th>Students</th></tr>${list.map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="sub">${esc(c.term)}</span></td><td>${esc(c.teacher)}</td><td>${esc(c.days)}<br>${esc(c.time)}</td><td>${DB.students.filter(s=>s.classId===c.id).length} / 10</td></tr>`).join('')}</table>`}
-function studentTable(list){return `<table><tr><th>Student</th><th>Class</th><th>Progress</th><th>Attendance</th><th>Next target</th></tr>${list.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="sub">Age ${s.age}</span></td><td>${s.classId?esc(cls(s.classId).name):'<span class="pill bad">Unassigned</span>'}</td><td>${esc(s.point)}<br><span class="sub">${esc(s.comment)}</span></td><td>${s.att?s.att+'%':'—'}</td><td>${esc(s.next)}</td></tr>`).join('')}</table>`}
-function msgList(list){return list.length?list.map(m=>`<div class="msg"><b>${esc(m.from)}</b> → ${esc(m.to)} <small>${esc(m.when)}</small><br>${esc(m.body)}</div>`).join(''):'<p class="sub">No messages yet.</p>'}
-function announceList(){return DB.announcements.map(a=>`<div class="msg"><b>${esc(a.title)}</b> <small>${esc(a.from)} · ${esc(a.when)}</small><br>${esc(a.body)}</div>`).join('')}
-function admin(){let h=tabs(['home','classes','students','teachers','messages','announce','audit']);
- if(tab==='home'){const un=DB.students.filter(s=>!s.classId),low=DB.students.filter(s=>s.att&&s.att<85);
-  h+=stats()+`<div class="grid2"><div class="card"><h2>Alerts</h2>${un.map(s=>`<p><span class="pill bad">Unassigned</span> ${esc(s.name)} — allocate after placement</p>`).join('')}${low.map(s=>`<p><span class="pill warn">Attendance ${s.att}%</span> ${esc(s.name)}</p>`).join('')||'<p class="sub">No attendance alerts.</p>'}</div>
-  <div class="card"><h2>Announcements</h2>${announceList()}</div></div><div class="card"><h2>All classes</h2>${classTable(DB.classes)}</div>`}
- if(tab==='classes')h+=`<div class="card"><h2>Every class in the academy</h2>${classTable(DB.classes)}</div>`;
- if(tab==='students')h+=`<div class="card"><h2>Every student</h2>${studentTable(DB.students)}</div>`;
- if(tab==='teachers')h+=`<div class="card"><h2>Teachers & capacity</h2><p class="sub">Showing demo subset; full master list has 33 classified Murabbian, 330-place ceiling, 60 pending classification. No emails shown in app.</p><table><tr><th>Teacher</th><th>Area</th><th>Level</th><th>Demo load</th></tr>${TEACHERS.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td>${DB.students.filter(s=>s.classId&&cls(s.classId).teacher===t[0]).length} / 10</td></tr>`).join('')}</table></div>`;
- if(tab==='messages')h+=`<div class="card"><h2>All communication</h2><div class="note">Safeguarding: parents hold the account — no private teacher–student messaging. Every thread is visible to the Main Board.</div>${msgList(DB.messages)}</div>`;
- if(tab==='announce')h+=`<div class="card"><h2>Post announcement</h2><label>Title</label><input id="at"><label>Message</label><textarea id="ab" rows="4"></textarea><button class="btn" onclick="postAnnounce()">Post to all</button></div>`;
- if(tab==='audit')h+=`<div class="card"><h2>Audit log</h2>${DB.audit.map(a=>`<p><b>${esc(a.when)}</b> — ${esc(a.what)}</p>`).join('')}</div>`;
- $('#app').innerHTML=h}
-function postAnnounce(){const t=$('#at').value.trim(),b=$('#ab').value.trim();if(!t||!b)return alert('Add title and message');DB.announcements.unshift({from:'Main Board',title:t,body:b,when:new Date().toLocaleString()});audit('Announcement posted: '+t);sheetSync('announcement',{title:t,body:b});save();tab='home';render()}
-function teacher(){const mine=DB.classes.filter(c=>c.teacher===teacherSel),kids=DB.students.filter(s=>mine.some(c=>c.id===s.classId));
- let h=`<div class="card"><label>I am (demo teacher identity)</label><select onchange="teacherSel=this.value;render()">${TEACHERS.map(t=>`<option ${t[0]===teacherSel?'selected':''}>${esc(t[0])}</option>`).join('')}</select></div>`+tabs(['home','attendance','progress','messages']);
- if(tab==='home')h+=`<div class="card"><h2>My classes</h2>${mine.length?classTable(mine):'<p class="sub">No demo class for this teacher yet.</p>'}</div><div class="card"><h2>My students</h2>${kids.length?studentTable(kids):'<p class="sub">None assigned in demo.</p>'}</div><div class="card"><h2>Announcements</h2>${announceList()}</div>`;
- if(tab==='attendance')h+=`<div class="card"><h2>Mark attendance & lesson covered</h2><label>Class</label><select id="ac">${mine.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>Lesson covered today</label><input id="al" placeholder="e.g. Qaida Lesson 18 — joining letters"><label>Homework set</label><input id="ah" placeholder="e.g. Practise Lesson 18, 30 minutes with parent">${kids.map(s=>`<p><label><input type="checkbox" class="present" value="${s.id}" checked style="width:auto"> ${esc(s.name)} present</label></p>`).join('')}<button class="btn" onclick="saveAttendance()">Save attendance</button></div>`;
- if(tab==='progress')h+=`<div class="card"><h2>Student progress report</h2><label>Student</label><select id="ps">${kids.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select><label>Current point (Qaida lesson / Para)</label><input id="pp"><label>Teacher comment for parents</label><textarea id="pc" rows="3"></textarea><label>Next target</label><input id="pn"><button class="btn" onclick="saveProgress()">Save report</button></div>`;
- if(tab==='messages')h+=`<div class="card"><h2>Messages</h2>${msgList(DB.messages.filter(m=>m.from===teacherSel||m.to===teacherSel||m.to==='Main Board'))}<h3>Send message</h3><label>To</label><select id="mt"><option>Main Board</option>${kids.map(s=>`<option>Parent of ${esc(s.name)}</option>`).join('')}</select><label>Message</label><textarea id="mb" rows="3"></textarea><button class="btn" onclick="sendMsg('${esc(teacherSel)}')">Send</button></div>`;
- $('#app').innerHTML=h}
-function saveAttendance(){const c=$('#ac').value,l=$('#al').value,hw=$('#ah').value;document.querySelectorAll('.present').forEach(x=>{DB.attendance.unshift({date:new Date().toLocaleDateString(),classId:c,studentId:x.value,present:x.checked,lesson:l,homework:hw,teacher:teacherSel})});audit('Attendance saved for '+cls(c).name+': '+l);sheetSync('attendance',{classId:c,lesson:l,homework:hw});save();alert('Attendance saved (demo). Main Board can see it.');tab='home';render()}
-function saveProgress(){const s=stu($('#ps').value);if($('#pp').value)s.point=$('#pp').value;if($('#pc').value)s.comment=$('#pc').value;if($('#pn').value)s.next=$('#pn').value;DB.progress.unshift({student:s.name,point:s.point,comment:s.comment,next:s.next,when:new Date().toLocaleString()});audit('Progress report: '+s.name);sheetSync('progress',{student:s.name,point:s.point,comment:s.comment,next:s.next});save();alert('Report saved — parent and Main Board can see it.');tab='home';render()}
-function sendMsg(from){const to=$('#mt').value,b=$('#mb').value.trim();if(!b)return alert('Write a message');DB.messages.unshift({from,to,body:b,when:new Date().toLocaleString()});audit('Message '+from+' → '+to);sheetSync('message',{from,to,body:b});save();render()}
-function parent(){const s=stu(studentSel),c=s.classId?cls(s.classId):null;
- let h=`<div class="card"><label>My child (demo)</label><select onchange="studentSel=this.value;render()">${DB.students.filter(x=>x.classId).map(x=>`<option value="${x.id}" ${x.id===studentSel?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div>`+tabs(['home','progress','messages','resources']);
- if(tab==='home')h+=`<div class="grid2"><div class="card"><h2>${esc(s.name)}</h2><p><span class="pill ok">${esc(c.level)}</span></p><p><b>Class:</b> ${esc(c.name)}<br><b>Teacher:</b> ${esc(c.teacher)}<br><b>When:</b> ${esc(c.days)}, ${esc(c.time)}<br><b>Homework:</b> ${esc(s.homework)}</p></div>
- <div class="card"><h2>How he is doing</h2><p class="stat">${esc(s.point)}</p><div class="bar"><i style="width:${s.att}%"></i></div><p class="sub">Attendance ${s.att}%</p><p>${esc(s.comment)}</p><p><b>Next target:</b> ${esc(s.next)}</p></div></div><div class="card"><h2>Announcements</h2>${announceList()}</div>`;
- if(tab==='progress')h+=`<div class="card"><h2>Progress report</h2>${studentTable([s])}<p class="sub">Term graduation is by unseen-text gate. Late joiners catch up through the Resource Centre; graduation is not guaranteed until the gate is met.</p></div>`;
- if(tab==='messages')h+=`<div class="card"><h2>Contact</h2><div class="note">Messages go through the parent account and are visible to the Main Board for safeguarding.</div>${msgList(DB.messages.filter(m=>m.body&& (m.to.includes(s.name)||m.from.includes(s.name)||m.to===c.teacher)))}<label>To</label><select id="mt"><option>${esc(c.teacher)}</option><option>Main Board</option></select><label>Message</label><textarea id="mb" rows="3"></textarea><button class="btn" onclick="sendMsg('Parent of ${esc(s.name)}')">Send</button></div>`;
- if(tab==='resources')h+=`<div class="card"><h2>Resource Centre</h2><p><a href="https://files.alislam.cloud/pdf/Yassarnal-Quran-EN-2025.pdf" target="_blank">Qā‘idah Yassarnal-Qur’ān PDF</a></p><p><a href="https://new.alislam.org/library/books/quran-english/info" target="_blank">Holy Qur’an — Arabic/English (Maulawi Sher Ali)</a></p><p><a href="https://new.alislam.org/library/books/talim-ul-quran?page=4" target="_blank">Talim-ul-Quran (Tajweed)</a></p><p class="sub">Daily lesson plans and weekly class material live in the website Resource Centre; missed material for late joiners is caught up there with parents.</p></div>`;
- $('#app').innerHTML=h}
-const q=new URLSearchParams(location.search);if(q.get('role')){role={'admin':'Main Board','teacher':'Teacher','parent':'Parent'}[q.get('role')]||null;tab=q.get('tab')||'home'}
-render();
-</script><div id="installBar" style="display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:99;max-width:420px;margin:0 auto;background:#081226;color:#f7f1e3;border:1px solid #e5ca8e;border-radius:16px;padding:16px;text-align:center"><button id="installClose" aria-label="Close" style="float:right;background:none;border:0;color:#e5ca8e;font-size:22px;line-height:1;cursor:pointer">&times;</button><strong>Install the CTQA App</strong><p id="installHelp" style="margin:8px 0"></p><button id="installApp" style="background:#e5ca8e;color:#081226;border:0;border-radius:999px;padding:12px 22px;font-weight:700">Download App</button></div>
-<script>
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;showInstall('Add CTQA to your home screen for one-tap access.');});
-function showInstall(msg){if(localStorage.getItem('ctqa-install-dismissed'))return;document.getElementById('installHelp').textContent=msg;document.getElementById('installBar').style.display='block';}
-if(new URLSearchParams(location.search).has('install')){
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  showInstall(ios?'Tap Share, then Add to Home Screen.':'Tap Download App to add CTQA to your home screen.');
-}
-document.getElementById('installClose').addEventListener('click',function(){document.getElementById('installBar').style.display='none';localStorage.setItem('ctqa-install-dismissed','1');});
-setTimeout(function(){document.getElementById('installBar').style.display='none';},14000);
-document.getElementById('installApp').addEventListener('click',async()=>{
-  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBar').style.display='none';}
-  else{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);document.getElementById('installHelp').textContent=ios?'Tap the Share button, then Add to Home Screen.':'Open your browser menu and choose Install app / Add to Home Screen.';}
-});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
-</script>
+:root{--bg:#f6f8fc;--surface:#fff;--surface2:#eef3fb;--ink:#0a1f44;--muted:#5b6b86;--navy:#0a1f44;--navy2:#123064;--gold:#c9a45c;--gold2:#e5ca8e;--line:#dbe4f2;--shadow:0 18px 44px rgba(10,31,68,.12)}
+html[data-theme=dark]{--bg:#101114;--surface:#1b1c20;--surface2:#24252b;--ink:#f3ead2;--muted:#b8b0a0;--navy:#050607;--navy2:#1b1c20;--line:#34353d;--shadow:0 18px 44px rgba(0,0,0,.5)}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.top img{width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid var(--gold2)}
+.top h1{font-family:"Cormorant Garamond",serif;font-size:26px;margin:0;line-height:1}.top p{margin:2px 0 0;color:var(--gold2);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.spacer{flex:1}.iconbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(229,202,142,.55);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 90px}
+.hero{background:linear-gradient(140deg,var(--navy),var(--navy2) 62%,#1d4486);color:#fff;border-radius:28px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+html[data-theme=dark] .hero{background:linear-gradient(140deg,#050607,#1b1c20 60%,#2a2416)}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(229,202,142,.5),transparent 68%)}
+.hero h2{font-family:"Cormorant Garamond",serif;font-size:38px;margin:0 0 6px;position:relative;z-index:1}
+.hero p{margin:0;color:#e9eef8;max-width:560px;position:relative;z-index:1;line-height:1.55}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.pill{border:1px solid rgba(229,202,142,.7);color:var(--gold2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:var(--shadow);animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card h3{margin:0 0 6px;font-size:20px}.muted{color:var(--muted);line-height:1.55}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.22)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn-navy{background:var(--navy);color:#fff}html[data-theme=dark] .btn-navy{background:var(--gold);color:#111}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;box-shadow:0 14px 32px rgba(201,164,92,.35)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer}
+.tab.on{background:var(--navy);color:#fff}html[data-theme=dark] .tab.on{background:var(--gold);color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:18px}.stat b{font-size:30px;display:block}.stat span{color:var(--muted);font-weight:700;font-size:13px}
+.item{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;background:var(--surface2)}
+.toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:0 auto;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);z-index:60;display:none;line-height:1.45}
+html[data-theme=dark] .toast{background:#24252b;color:var(--ink)}
+.navlinks{display:flex;gap:14px;justify-content:center;padding:18px;flex-wrap:wrap}.navlinks a{color:var(--muted);font-weight:700;text-decoration:none}
+.hidden{display:none!important}.code{letter-spacing:6px;font-size:24px;text-align:center;font-weight:800}
+@media(max-width:560px){.hero h2{font-size:32px}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="top"><img src="mushaf.webp" alt=""><div><h1>CTQA</h1><p>Canada Talimul Quran Academy</p></div><div class="spacer"></div><button class="iconbtn" id="themeBtn">Dark</button></header>
+<main class="wrap">
+<section class="hero"><h2 id="heroTitle">Assalamo alaikum</h2><p id="heroText">Online Qur’an classes for boys in Canada. Qaida first, then Basic Tajweed, taught by the Murabbian of Canada.</p>
+<div class="pills"><span class="pill">Monday to Thursday</span><span class="pill">25–30 minutes</span><span class="pill">Max 10 boys</span><span class="pill">Ages 5–15</span></div></section>
 
-<div id="authBox" style="max-width:520px;margin:18px auto;padding:22px;background:#fff;border:1px solid #e5ca8e;border-radius:20px;box-shadow:0 18px 44px rgba(8,18,38,.14);font-family:inherit">
- <h2 style="margin:0 0 6px;color:#081226">CTQA App Login</h2>
- <p id="authMsg" style="color:#5a6577;margin:0 0 14px">Teachers: use your Jama'at email from Gondal Sahib's list. Parents: sign up with your member code, get approved, then your code arrives by email.</p>
- <div id="authForms">
-  <label style="display:block;margin:10px 0">Email<input id="authEmail" type="email" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px" placeholder="you@example.com"></label>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
-   <button id="btnLoginCode" style="background:#081226;color:#f7f1e3;border:0;border-radius:999px;padding:12px 20px;font-weight:700">Email me a login code</button>
-  </div>
-  <hr style="border:0;border-top:1px solid #eee3c8;margin:18px 0">
-  <strong>New parent sign-up</strong>
-  <label style="display:block;margin:10px 0">Your name<input id="suName" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
-  <label style="display:block;margin:10px 0">Member code<input id="suMember" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
-  <label style="display:block;margin:10px 0">Student name<input id="suStudent" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
-  <button id="btnSignup" style="background:#c9a45c;color:#081226;border:0;border-radius:999px;padding:12px 20px;font-weight:700">Request access</button>
-  <hr style="border:0;border-top:1px solid #eee3c8;margin:18px 0">
-  <label style="display:block;margin:10px 0">6-digit code from email<input id="authCode" inputmode="numeric" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px;letter-spacing:4px;font-size:20px;text-align:center"></label>
-  <button id="btnVerify" style="background:#081226;color:#e5ca8e;border:0;border-radius:999px;padding:12px 24px;font-weight:700">Log in</button>
- </div>
- <div id="adminBox" style="display:none;margin-top:18px">
-  <hr style="border:0;border-top:1px solid #eee3c8;margin:18px 0">
-  <strong>Main Board management</strong>
-  <div id="pendingList" style="margin:12px 0"></div>
-  <button id="btnPending" style="background:#081226;color:#f7f1e3;border:0;border-radius:999px;padding:10px 18px;font-weight:700">Load pending approvals</button>
-  <button id="btnUsers" style="background:#fff;color:#081226;border:1px solid #c9a45c;border-radius:999px;padding:10px 18px;font-weight:700">List users</button>
-  <div id="userList" style="margin:12px 0;font-size:14px"></div>
-  <strong>Create user</strong>
-  <label style="display:block;margin:10px 0">Name<input id="cuName" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
-  <label style="display:block;margin:10px 0">Email<input id="cuEmail" type="email" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"></label>
-  <label style="display:block;margin:10px 0">Role<select id="cuRole" style="width:100%;padding:12px;border:1px solid #d8c690;border-radius:12px;margin-top:5px"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="main_board">Main Board</option></select></label>
-  <button id="btnCreateUser" style="background:#c9a45c;color:#081226;border:0;border-radius:999px;padding:12px 20px;font-weight:700">Create user + email code</button>
- </div>
- <p style="margin:16px 0 0"><button id="btnLogout" style="display:none;background:none;border:0;color:#8a6d2f;font-weight:700">Log out</button></p>
-</div>
+<section class="card" id="authCard">
+<h3>Log in</h3><p class="muted">Teachers use the email on Gondal Sahib’s list. Parents sign up with their member code; after Main Board approval, a code arrives by email to complete sign-up.</p>
+<label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<div class="row"><button class="btn btn-navy" id="loginCodeBtn">Email me a login code</button></div>
+<label>6-digit code<input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" placeholder="------"></label>
+<div class="row"><button class="btn btn-gold" id="verifyBtn">Log in</button></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<h3>New parent sign-up</h3>
+<label>Your name<input id="suName" autocomplete="name"></label>
+<label>Member code<input id="suMember"></label>
+<label>Student name<input id="suStudent"></label>
+<div class="row"><button class="btn btn-ghost" id="signupBtn">Request access</button></div>
+</section>
+
+<section id="dash" class="hidden"><div class="tabs" id="tabs"></div><div id="panel"></div>
+<div class="row"><button class="btn btn-ghost" id="logoutBtn">Log out</button></div></section>
+
+<nav class="navlinks"><a href="../">Website</a><a href="../apply.html#application-form">Apply</a><a href="../courses.html">Courses</a><a href="../teachers.html">Teachers</a><a href="../safeguarding.html">Safeguarding</a></nav>
+</main>
+<div class="toast" id="toast" role="status"></div>
 <script>
-(function(){
- var API=localStorage.getItem('ctqa-script-url')||'https://script.google.com/macros/s/AKfycbx3nuJ3K-TTWO5spgsbKQ_a6srJGDPeo7wClbFlYVee_HMIg9N2RhduJGrQG6GppajT/exec';
- var msg=document.getElementById('authMsg');
- function say(t){msg.textContent=t;}
- function call(action,payload){
-   if(!API){say('Backend is being connected. Try again in a minute.');return Promise.reject();}
-   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:action,payload:payload||{},token:localStorage.getItem('ctqa-token')||''})}).then(function(r){return r.json();});
+const API='https://script.google.com/macros/s/AKfycbx3nuJ3K-TTWO5spgsbKQ_a6srJGDPeo7wClbFlYVee_HMIg9N2RhduJGrQG6GppajT/exec';
+const $=id=>document.getElementById(id);let toastTimer;
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',5200);}
+function call(action,payload={}){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action,payload,token:localStorage.getItem('ctqa-token')||''})}).then(r=>r.json()).catch(()=>({ok:false,error:'Connection problem. Try again.'}));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ctqa-theme',t);$('themeBtn').textContent=t==='dark'?'Light':'Dark';}
+setTheme(localStorage.getItem('ctqa-theme')||'light');
+$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('loginCodeBtn').onclick=async()=>{const r=await call('loginCode',{email:$('email').value.trim()});toast(r.message||r.error||'Done');};
+$('signupBtn').onclick=async()=>{const r=await call('requestAccess',{email:$('email').value.trim(),name:$('suName').value.trim(),memberCode:$('suMember').value.trim(),studentName:$('suStudent').value.trim(),role:'parent'});toast(r.message||r.error||'Done');};
+$('verifyBtn').onclick=async()=>{const r=await call('verifyCode',{email:$('email').value.trim(),code:$('code').value.trim()});
+ if(r.ok){localStorage.setItem('ctqa-token',r.token);localStorage.setItem('ctqa-role',r.role);localStorage.setItem('ctqa-name',r.name||'');toast('Assalamo alaikum, '+(r.name||'')+'.');showDash();}
+ else toast(r.error||'Code failed');};
+$('logoutBtn').onclick=()=>{localStorage.removeItem('ctqa-token');localStorage.removeItem('ctqa-role');localStorage.removeItem('ctqa-name');location.reload();};
+let DATA=null;
+async function loadData(){try{const r=await fetch(API+'?token='+encodeURIComponent(localStorage.getItem('ctqa-token')||''));DATA=await r.json();}catch(e){DATA=null;}}
+function stat(n,label){return `<div class="stat"><b>${esc(n)}</b><span>${esc(label)}</span></div>`;}
+function list(items,render,empty){return items&&items.length?items.map(render).join(''):`<p class="muted">${esc(empty)}</p>`;}
+async function showDash(){
+ const role=localStorage.getItem('ctqa-role'),name=localStorage.getItem('ctqa-name');
+ if(!localStorage.getItem('ctqa-token'))return;
+ $('authCard').classList.add('hidden');$('dash').classList.remove('hidden');
+ $('heroTitle').textContent='Assalamo alaikum'+(name?', '+name:'');
+ $('heroText').textContent=role==='main_board'?'Main Board management: approvals, users, classes and students.':role==='teacher'?'Your classes, students, attendance and progress.':'Your child’s class, progress, attendance and homework.';
+ await loadData();
+ const tabs=role==='main_board'?['Overview','Approvals','Users','Create user','Classes','Students']:['Overview','Classes','Students','Announcements'];
+ $('tabs').innerHTML=tabs.map((t,i)=>`<button class="tab${i===0?' on':''}" data-tab="${t}">${t}</button>`).join('');
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');panel(b.dataset.tab);});
+ panel('Overview');
+}
+async function panel(tab){
+ const role=localStorage.getItem('ctqa-role'),p=$('panel');
+ const classes=DATA?.classes||[],students=DATA?.students||[],ann=DATA?.announcements||[];
+ if(tab==='Overview')p.innerHTML=`<section class="card"><h3>Overview</h3><div class="grid">${stat(classes.length,'Classes')}${stat(students.length,'Students')}${stat(ann.length,'Announcements')}${stat(role.replace('_',' '),'Your role')}</div><p class="muted" style="margin-top:16px">Classes run Monday to Thursday, 25–30 minutes, maximum 10 boys, with 30 minutes of parent-supervised practice at home every day.</p></section>`;
+ if(tab==='Classes')p.innerHTML=`<section class="card"><h3>Classes</h3>${list(classes,c=>`<div class="item"><strong>${esc(c.cohort_name||c.class_name||'Class')}</strong><div class="muted">${esc(c.teacher||'')} ${esc(c.days||'')} ${esc(c.time||'')}</div></div>`,'No classes allocated yet.')}</section>`;
+ if(tab==='Students')p.innerHTML=`<section class="card"><h3>Students</h3>${list(students,s=>`<div class="item"><strong>${esc(s['Student full name']||s.student_name||'Student')}</strong><div class="muted">${esc(s.Level||s.level||'')} · ${esc(s.Cohort||'')} · ${esc(s['Assigned teacher']||'')}</div></div>`,'No students allocated yet.')}</section>`;
+ if(tab==='Announcements')p.innerHTML=`<section class="card"><h3>Announcements</h3>${list(ann,a=>`<div class="item"><strong>${esc(a.title||'Announcement')}</strong><div class="muted">${esc(a.body||'')}</div></div>`,'No announcements yet.')}</section>`;
+ if(tab==='Approvals'){
+  p.innerHTML='<section class="card"><h3>Pending approvals</h3><p class="muted">Loading…</p></section>';
+  const r=await call('listSignups');
+  p.innerHTML=`<section class="card"><h3>Pending approvals</h3>${!r.ok?`<p class="muted">${esc(r.error)}</p>`:list(r.signups,s=>`<div class="item"><strong>${esc(s.display_name||s.name)}</strong> (${esc(s.role)})<div class="muted">${esc(s.email)}<br>Member code: ${esc(s.member_code||'')} · Student: ${esc(s.student_name||'')}</div><div class="row"><button class="btn btn-gold" data-approve="${esc(s.request_id||s.email)}">Approve + email code</button><button class="btn btn-ghost" data-reject="${esc(s.request_id||s.email)}">Reject</button></div></div>`,'No pending approvals.')}</section>`;
+  p.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{const r=await call('approveSignup',{requestId:b.dataset.approve,email:b.dataset.approve});toast(r.message||r.error);panel('Approvals');});
+  p.querySelectorAll('[data-reject]').forEach(b=>b.onclick=async()=>{const r=await call('rejectSignup',{requestId:b.dataset.reject,email:b.dataset.reject});toast(r.message||r.error);panel('Approvals');});
  }
- function email(){return document.getElementById('authEmail').value.trim();}
- document.getElementById('btnLoginCode').onclick=function(){say('Sending code...');call('loginCode',{email:email()}).then(function(r){say(r.message||r.error||'Done');});};
- document.getElementById('btnSignup').onclick=function(){say('Sending request...');call('requestAccess',{email:email(),name:document.getElementById('suName').value,memberCode:document.getElementById('suMember').value,studentName:document.getElementById('suStudent').value,role:'parent'}).then(function(r){say(r.message||r.error||'Done');});};
- document.getElementById('btnVerify').onclick=function(){say('Checking code...');call('verifyCode',{email:email(),code:document.getElementById('authCode').value.trim()}).then(function(r){
-   if(r.ok){localStorage.setItem('ctqa-token',r.token);localStorage.setItem('ctqa-role',r.role);say('Assalamo alaikum, '+(r.name||'')+'. Logged in as '+r.role+'.');showAdmin();}
-   else say(r.error||'Code failed');});};
- function showAdmin(){
-   var role=localStorage.getItem('ctqa-role');
-   document.getElementById('btnLogout').style.display=localStorage.getItem('ctqa-token')?'inline':'none';
-   document.getElementById('adminBox').style.display=(role==='main_board')?'block':'none';
+ if(tab==='Users'){
+  p.innerHTML='<section class="card"><h3>Users</h3><p class="muted">Loading…</p></section>';
+  const r=await call('listUsers');
+  p.innerHTML=`<section class="card"><h3>Users</h3>${!r.ok?`<p class="muted">${esc(r.error)}</p>`:`<div class="grid">${stat(r.users.length,'Total users')}${stat(r.users.filter(u=>u.role==='teacher').length,'Teachers')}${stat(r.users.filter(u=>u.role==='parent').length,'Parents')}</div>`+list(r.users,u=>`<div class="item"><strong>${esc(u.name)}</strong><div class="muted">${esc(u.role)} · ${esc(u.email)} · ${esc(u.status)}</div></div>`,'No users.')}</section>`;
  }
- document.getElementById('btnLogout').onclick=function(){localStorage.removeItem('ctqa-token');localStorage.removeItem('ctqa-role');say('Logged out.');showAdmin();};
- document.getElementById('btnPending').onclick=function(){call('listSignups').then(function(r){
-   var box=document.getElementById('pendingList');
-   if(!r.ok){box.textContent=r.error;return;}
-   if(!r.signups.length){box.textContent='No pending approvals.';return;}
-   box.innerHTML=r.signups.map(function(s){return '<div style="border:1px solid #eee3c8;border-radius:14px;padding:12px;margin:8px 0"><strong>'+s.display_name+'</strong> ('+s.role+')<br>'+s.email+'<br>Member code: '+s.member_code+' · Student: '+s.student_name+'<br><button data-approve="'+s.request_id+'" style="background:#081226;color:#e5ca8e;border:0;border-radius:999px;padding:8px 16px;margin:8px 6px 0 0;font-weight:700">Approve + email code</button><button data-reject="'+s.request_id+'" style="background:#fff;border:1px solid #c9a45c;border-radius:999px;padding:8px 16px;font-weight:700">Reject</button></div>';}).join('');
-   box.querySelectorAll('[data-approve]').forEach(function(b){b.onclick=function(){call('approveSignup',{requestId:b.getAttribute('data-approve')}).then(function(r){say(r.message||r.error);document.getElementById('btnPending').click();});};});
-   box.querySelectorAll('[data-reject]').forEach(function(b){b.onclick=function(){call('rejectSignup',{requestId:b.getAttribute('data-reject')}).then(function(r){say(r.message||r.error);document.getElementById('btnPending').click();});};});
- });};
- document.getElementById('btnUsers').onclick=function(){call('listUsers').then(function(r){
-   document.getElementById('userList').innerHTML=r.ok?r.users.map(function(u){return '<div>'+u.role+' · '+u.name+' · '+u.status+'</div>';}).join(''):r.error;});};
- document.getElementById('btnCreateUser').onclick=function(){call('createUser',{name:document.getElementById('cuName').value,email:document.getElementById('cuEmail').value,role:document.getElementById('cuRole').value}).then(function(r){say(r.message||r.error);});};
- showAdmin();
-})();
+ if(tab==='Create user'){
+  p.innerHTML=`<section class="card"><h3>Create user</h3><p class="muted">The user receives a sign-up code by email.</p><label>Name<input id="cuName"></label><label>Email<input id="cuEmail" type="email"></label><label>Role<select id="cuRole"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="main_board">Main Board</option></select></label><div class="row"><button class="btn btn-gold" id="cuBtn">Create user + email code</button></div></section>`;
+  $('cuBtn').onclick=async()=>{const r=await call('createUser',{name:$('cuName').value.trim(),email:$('cuEmail').value.trim(),role:$('cuRole').value});toast(r.message||r.error);};
+ }
+}
+showDash();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
