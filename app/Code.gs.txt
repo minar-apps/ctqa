@@ -1,0 +1,226 @@
+/**
+ * CTQA App backend — Google Apps Script Web App bound to the master Sheet.
+ * Master Sheet: CTQA Organizer Dashboard (Private)
+ * Fixed 24 Dec 2026 (audit): unauthenticated writes rejected, server-side
+ * role checks on every action, row filtering so teachers see only their
+ * students and parents only their own child(ren). Main Board sees all
+ * (safeguarding: every message thread visible to the Main Board).
+ * Deployment (Musty approval required): Extensions > Apps Script > paste
+ * this file > Deploy > Web app > Execute as: Me > Who has access: Anyone
+ * with a Google account (sign-in required; role checked against
+ * "App Users & Roles" — unknown emails are rejected).
+ */
+const SHEET_ID = '1TnmJZ39x4osk9mDx9eUyE_eyMkLPKnVDArfoPjMR0w4';
+const TABS = {
+  users: 'App Users & Roles', classes: 'App Classes',
+  attendance: 'App Attendance', progress: 'App Progress & Reports',
+  messages: 'App Messages', announcements: 'App Announcements',
+  audit: 'App Audit Log', students: 'Students & Allocation',
+  formResponses: 'Form Responses'
+};
+function ss_() { return SpreadsheetApp.openById(SHEET_ID); }
+function rows_(tab) {
+  const sh = ss_().getSheetByName(tab);
+  const v = sh.getDataRange().getValues();
+  const head = v.shift();
+  return v.filter(r => r.join('') !== '').map(r =>
+    Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+function append_(tab, row) { ss_().getSheetByName(tab).appendRow(row); }
+function audit_(role, name, action, details) {
+  append_(TABS.audit, [new Date(), role, name, action, '', details]);
+}
+function userOf_(email) {
+  if (!email) return null;
+  return rows_(TABS.users).find(r =>
+    String(r['email (login)']).toLowerCase() === String(email).toLowerCase()
+    && String(r['status']).toLowerCase() === 'active') || null;
+}
+function roleOf_(user) {
+  return user ? String(user['role (main_board/teacher/parent)']) : null;
+}
+function visibleStudents_(user, role) {
+  const all = rows_(TABS.students);
+  if (role === 'main_board') return all;
+  if (role === 'teacher') {
+    const t = String(user['linked_teacher'] || '');
+    return all.filter(s => String(s['Assigned teacher']) === t);
+  }
+  if (role === 'parent') {
+    const ids = String(user['linked_student_ids'] || '')
+      .split(',').map(x => x.trim()).filter(Boolean);
+    const email = String(user['email (login)']).toLowerCase();
+    return all.filter(s => ids.includes(String(s['Student full name']))
+      || String(s['Parent email']).toLowerCase() === email);
+  }
+  return [];
+}
+function doGet(e) {
+  const tokenUser = userByToken_(e && e.parameter ? e.parameter.token : '');
+  const email = tokenUser ? tokenUser['email (login)'] : Session.getActiveUser().getEmail();
+  const user = tokenUser || userOf_(email);
+  const role = roleOf_(user);
+  if (!role) return json_({ ok: false, error: 'Not authorised. Ask the Main Board.' });
+  const students = visibleStudents_(user, role);
+  const names = new Set(students.map(s => String(s['Student full name'])));
+  const classes = rows_(TABS.classes).filter(c =>
+    role === 'main_board'
+    || (role === 'teacher' && String(c['teacher']) === String(user['linked_teacher']))
+    || (role === 'parent' && students.some(s => String(s['Cohort']) === String(c['cohort_name']))));
+  const data = { ok: true, role, email, classes, students,
+    announcements: rows_(TABS.announcements) };
+  const att = rows_(TABS.attendance);
+  const prog = rows_(TABS.progress);
+  const msgs = rows_(TABS.messages);
+  if (role === 'main_board') {
+    data.attendance = att; data.progress = prog; data.messages = msgs;
+  } else {
+    data.attendance = att.filter(r => names.has(String(r['student_name'] || r['Student'] || '')));
+    data.progress = prog.filter(r => names.has(String(r['student'] || r['Student'] || '')));
+    data.messages = msgs.filter(r =>
+      String(r['from'] || '').toLowerCase() === email.toLowerCase()
+      || String(r['to'] || '').toLowerCase() === email.toLowerCase());
+  }
+  return json_(data);
+}
+function doPost(e) {
+  const body0 = JSON.parse(e.postData.contents || '{}');
+  const pub = publicAction_(body0);
+  if (pub) return pub;
+  const tokenUser = userByToken_(body0.token);
+  if (tokenUser) {
+    const adm = adminAction_(body0, tokenUser);
+    if (adm) return adm;
+  }
+  const email = tokenUser ? tokenUser['email (login)'] : Session.getActiveUser().getEmail();
+  const user = tokenUser || userOf_(email);
+  const role = roleOf_(user);
+  if (!role) return json_({ ok: false, error: 'Not authorised. Ask the Main Board.' });
+  const body = JSON.parse(e.postData.contents || '{}');
+  const p = body.payload || {};
+  switch (body.action) {
+    case 'attendance':
+      if (role !== 'teacher' && role !== 'main_board')
+        return json_({ ok: false, error: 'Only teachers/Main Board record attendance' });
+      append_(TABS.attendance, [Utilities.getUuid(), new Date(), p.classId,
+        p.studentId || '', p.studentName || '', p.present || '',
+        p.homework || '', p.lesson || '', user['linked_teacher'] || email, new Date()]);
+      break;
+    case 'progress':
+      if (role !== 'teacher' && role !== 'main_board')
+        return json_({ ok: false, error: 'Only teachers/Main Board write progress reports' });
+      append_(TABS.progress, [Utilities.getUuid(), new Date(), p.studentId || '',
+        p.student || '', p.classId || '', p.level || '', p.point || '',
+        p.grade || '', p.focus || '', p.comment || '', p.gate || '',
+        p.next || '', email]);
+      break;
+    case 'message': // always visible to Main Board — safeguarding
+      append_(TABS.messages, [Utilities.getUuid(), p.threadId || Utilities.getUuid(),
+        new Date(), role, email, p.toRole || '',
+        p.to || '', p.classId || '', p.studentId || '', p.body || '', 'YES', 'sent']);
+      break;
+    case 'announcement':
+      if (role !== 'main_board' && role !== 'teacher')
+        return json_({ ok: false, error: 'Only Main Board/teachers announce' });
+      append_(TABS.announcements, [Utilities.getUuid(), new Date(),
+        role, p.audience || 'all', p.classId || '', p.title, p.body, 'live']);
+      break;
+    default:
+      return json_({ ok: false, error: 'Unknown action: ' + body.action });
+  }
+  audit_(role, email, body.action, JSON.stringify(p).slice(0, 300));
+  return json_({ ok: true });
+}
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---- Sign-up, approval codes and login (25 Dec 2026) ----
+// Parents: request with member code -> Main Board approves in app ->
+// 6-digit code emailed -> enter code to finish sign-up / log in.
+// Teachers: only emails pre-approved from Gondal Sahib sheet can sign up;
+// their code is emailed automatically. Main Board same by email.
+function hash_(s){return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,String(s)).map(b=>(b+256)%256).map(b=>('0'+b.toString(16)).slice(-2)).join('');}
+function sheetRows_(tab){const sh=ss_().getSheetByName(tab);const v=sh.getDataRange().getValues();const head=v.shift();return{sh,head,rows:v.map((r,i)=>({i:i+2,o:Object.fromEntries(head.map((h,j)=>[h,r[j]]))}))};}
+function findUser_(email){return rows_(TABS.users).find(r=>String(r['email (login)']).toLowerCase()===String(email||'').toLowerCase())||null;}
+function sendCode_(email){
+  const code=String(Math.floor(100000+Math.random()*900000));
+  const exp=new Date(Date.now()+15*60*1000);
+  const a=sheetRows_('App Auth');const found=a.rows.find(r=>String(r.o.email).toLowerCase()===email.toLowerCase());
+  if(found){a.sh.getRange(found.i,1,1,6).setValues([[email,hash_(code),exp,found.o.session_hash||'',found.o.session_expires||'',new Date()]]);}
+  else append_('App Auth',[email,hash_(code),exp,'','',new Date()]);
+  MailApp.sendEmail(email,'CTQA App sign-in code','Assalamo alaikum,\n\nYour CTQA App code is: '+code+'\n\nIt expires in 15 minutes. If you did not request this, ignore this email.\n\nCTQA Canada Talimul Quran Academy');
+  return true;
+}
+function verifyCode_(email,code){
+  const a=sheetRows_('App Auth');const found=a.rows.find(r=>String(r.o.email).toLowerCase()===String(email).toLowerCase());
+  if(!found||!found.o.code_hash)return null;
+  if(new Date(found.o.code_expires)<new Date())return null;
+  if(hash_(code)!==found.o.code_hash)return null;
+  const token=Utilities.getUuid()+Utilities.getUuid();
+  const exp=new Date(Date.now()+30*24*3600*1000);
+  a.sh.getRange(found.i,1,1,6).setValues([[email,'','',hash_(token),exp,new Date()]]);
+  // activate user on first successful code entry
+  const u=sheetRows_(TABS.users);const ur=u.rows.find(r=>String(r.o['email (login)']).toLowerCase()===String(email).toLowerCase());
+  if(ur&&String(ur.o.status)!=='active'){u.sh.getRange(ur.i,7).setValue('active');}
+  const user=findUser_(email);
+  return {token,role:user?user['role (main_board/teacher/parent)']:null,name:user?user.display_name:''};
+}
+function userByToken_(token){
+  if(!token)return null;
+  const a=sheetRows_('App Auth');const found=a.rows.find(r=>r.o.session_hash===hash_(token)&&new Date(r.o.session_expires)>new Date());
+  return found?findUser_(found.o.email):null;
+}
+function publicAction_(body){
+  const p=body.payload||{};const email=String(p.email||'').trim().toLowerCase();
+  if(body.action==='requestAccess'){
+    if(!email||email.indexOf('@')<0)return json_({ok:false,error:'Valid email required'});
+    const existing=findUser_(email);
+    if(existing&&(existing.status==='preapproved'||existing.status==='active')){
+      sendCode_(email);
+      return json_({ok:true,message:'You are pre-approved. A sign-in code has been emailed to you.'});
+    }
+    if(!p.memberCode)return json_({ok:false,error:'Member code required for parent sign-up'});
+    append_('App Signups',[Utilities.getUuid(),new Date(),p.role||'parent',p.name||'',email,p.memberCode,p.studentName||'','pending','','','']);
+    MailApp.sendEmail('mustjabq15@gmail.com','CTQA App sign-up awaiting approval','A new CTQA App sign-up is awaiting your approval in the app (Main Board > Approvals).\n\nName: '+(p.name||'')+'\nRole: '+(p.role||'parent')+'\nStudent: '+(p.studentName||''));
+    return json_({ok:true,message:'Request received. After Main Board approval, a sign-up code will be emailed to you.'});
+  }
+  if(body.action==='loginCode'){
+    const u=findUser_(email);
+    if(!u||(u.status!=='active'&&u.status!=='preapproved'))return json_({ok:false,error:'This email is not approved yet. Request access first.'});
+    sendCode_(email);return json_({ok:true,message:'Code emailed.'});
+  }
+  if(body.action==='verifyCode'){
+    const r=verifyCode_(email,String(p.code||''));
+    if(!r)return json_({ok:false,error:'Code incorrect or expired. Request a new code.'});
+    return json_({ok:true,token:r.token,role:r.role,name:r.name,email});
+  }
+  return null;
+}
+function adminAction_(body,user){
+  const p=body.payload||{};
+  if(!user||user['role (main_board/teacher/parent)']!=='main_board')return json_({ok:false,error:'Main Board only'});
+  if(body.action==='listSignups')return json_({ok:true,signups:rows_('App Signups').filter(r=>r.status==='pending')});
+  if(body.action==='listUsers')return json_({ok:true,users:rows_(TABS.users).map(r=>({role:r['role (main_board/teacher/parent)'],name:r.display_name,email:r['email (login)'],status:r.status}))});
+  if(body.action==='approveSignup'||body.action==='rejectSignup'){
+    const s=sheetRows_('App Signups');const found=s.rows.find(r=>r.o.request_id===p.requestId);
+    if(!found)return json_({ok:false,error:'Request not found'});
+    const approve=body.action==='approveSignup';
+    s.sh.getRange(found.i,8,1,3).setValues([[approve?'approved':'rejected',user['email (login)'],new Date()]]);
+    if(approve){
+      if(!findUser_(found.o.email))append_(TABS.users,[Utilities.getUuid(),found.o.role||'parent',found.o.display_name,found.o.email,'',found.o.student_name||'','preapproved',new Date(),'Member code '+found.o.member_code]);
+      sendCode_(found.o.email);
+    }
+    audit_('main_board',user['email (login)'],body.action,found.o.email);
+    return json_({ok:true,message:approve?'Approved. Sign-up code emailed.':'Rejected.'});
+  }
+  if(body.action==='createUser'){
+    if(!p.email||!p.role)return json_({ok:false,error:'Email and role required'});
+    if(findUser_(p.email))return json_({ok:false,error:'User already exists'});
+    append_(TABS.users,[Utilities.getUuid(),p.role,p.name||'',String(p.email).toLowerCase(),p.role==='teacher'?(p.name||''):'',p.studentName||'','preapproved',new Date(),'Created by Main Board']);
+    sendCode_(String(p.email).toLowerCase());
+    return json_({ok:true,message:'User created. Sign-up code emailed.'});
+  }
+  return null;
+}
