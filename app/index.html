@@ -462,6 +462,7 @@ html[data-theme="dark"] .input-well:focus-within .input-icon { color: var(--gold
 
 input[type="text"],
 input[type="email"],
+input[type="password"],
 input[type="search"],
 select,
 textarea {
@@ -1266,6 +1267,10 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
 .skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:skel 1.2s infinite}
 @keyframes skel{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media (prefers-reduced-motion: reduce){.rise,.nav-item.active::before,.skeleton::after{animation:none}}
+
+.btn-ghost{background:var(--surface);color:var(--accent);border:1px solid var(--border-subtle);box-shadow:var(--shadow-raised-sm);border-radius:999px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer}
+html[data-theme="dark"] .btn-ghost{color:var(--gold-bright)}
+body{padding-top:env(safe-area-inset-top)}
 </style>
 </head>
 <body>
