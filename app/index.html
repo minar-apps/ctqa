@@ -1458,25 +1458,21 @@ body{padding-top:env(safe-area-inset-top)}
   }
 
   /* Backend API Helper (avoids CORS preflight via text/plain) */
-  async function apiCall(action, payload = {}) {
-    const body = JSON.stringify({ action, ...payload });
-    const res = await fetch(API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body,
-      redirect: 'follow'
+  function apiCall(action, payload = {}) {
+    return new Promise((resolve, reject) => {
+      const cb = 'ctqaCb' + Date.now() + Math.floor(Math.random() * 1e6);
+      const script = document.createElement('script');
+      const timer = setTimeout(() => { cleanup(); reject(new Error('Server took too long. Please try again.')); }, 30000);
+      function cleanup() { clearTimeout(timer); delete window[cb]; script.remove(); }
+      window[cb] = (data) => {
+        cleanup();
+        if (!data || data.ok === false) reject(new Error((data && (data.error || data.message)) || 'Request could not be completed.'));
+        else resolve(data);
+      };
+      script.onerror = () => { cleanup(); reject(new Error('Could not reach the server. Please try again.')); };
+      script.src = API + '?action=' + encodeURIComponent(action) + '&payload=' + encodeURIComponent(JSON.stringify(payload)) + '&callback=' + cb;
+      document.head.appendChild(script);
     });
-    const text = await res.text();
-    let data = {};
-    try {
-      data = JSON.parse(text);
-    } catch (_) {
-      throw new Error('Unexpected response from server. Please try again.');
-    }
-    if (!res.ok || data.ok === false) {
-      throw new Error(data.error || data.message || 'Request could not be completed.');
-    }
-    return data;
   }
 
   /* Resend countdown */
