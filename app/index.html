@@ -1377,7 +1377,12 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
     userFilter: '',
     classes: [],
     students: [],
-    announcements: []
+    announcements: [],
+    attendance: [],
+    messages: [],
+    progress: [],
+    teachers: [],
+    viewTeacher: null
   };
 
   if (state.token && state.role) {
@@ -1830,7 +1835,7 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
           state.statusText = ''; state.statusKind = '';
           state.view = res.hasPassword ? 'dashboard' : 'set_password';
           render();
-          if (state.view === 'dashboard' && state.role === 'main_board') loadAdminData();
+          if (state.view === 'dashboard' && state.role === 'main_board') loadAdminData(); if (state.view === 'dashboard') loadDashboard();
         }, 1180);
       } catch (err) {
         state.busy = false;
@@ -2024,14 +2029,29 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
         { id: 'Approvals', icon: 'checkCircle', label: 'Approvals' },
         { id: 'Users', icon: 'users', label: 'Users' },
         { id: 'Create user', icon: 'userPlus', label: 'Create' },
+        { id: 'Teachers', icon: 'users', label: 'Teachers' },
         { id: 'Classes', icon: 'calendar', label: 'Classes' },
-        { id: 'Students', icon: 'graduation', label: 'Students' }
+        { id: 'Students', icon: 'graduation', label: 'Students' },
+        { id: 'Attendance', icon: 'checkCircle', label: 'Attend.' },
+        { id: 'Messages', icon: 'mail', label: 'Messages' }
+      ];
+    }
+    if (state.role === 'teacher') {
+      return [
+        { id: 'Overview', icon: 'home', label: 'Overview' },
+        { id: 'Classes', icon: 'calendar', label: 'My classes' },
+        { id: 'Students', icon: 'graduation', label: 'My students' },
+        { id: 'Attendance', icon: 'checkCircle', label: 'Attend.' },
+        { id: 'Messages', icon: 'mail', label: 'Messages' },
+        { id: 'Announcements', icon: 'bell', label: 'Updates' }
       ];
     }
     return [
       { id: 'Overview', icon: 'home', label: 'Overview' },
       { id: 'Classes', icon: 'calendar', label: 'Classes' },
-      { id: 'Students', icon: 'graduation', label: 'Students' },
+      { id: 'Students', icon: 'graduation', label: 'My child' },
+      { id: 'Attendance', icon: 'checkCircle', label: 'Attend.' },
+      { id: 'Messages', icon: 'mail', label: 'Messages' },
       { id: 'Announcements', icon: 'bell', label: 'Updates' }
     ];
   }
@@ -2083,12 +2103,17 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
       if (t === 'Approvals') return renderApprovalsTab();
       if (t === 'Users') return renderUsersTab();
       if (t === 'Create user') return renderCreateUserTab();
+      if (t === 'Teachers') return renderTeachersTab();
       if (t === 'Classes') return renderClassesTab();
       if (t === 'Students') return renderStudentsTab();
+      if (t === 'Attendance') return renderAttendanceTab();
+      if (t === 'Messages') return renderMessagesTab();
       return renderAdminOverview();
     }
     if (t === 'Classes') return renderClassesTab();
     if (t === 'Students') return renderStudentsTab();
+    if (t === 'Attendance') return renderAttendanceTab();
+    if (t === 'Messages') return renderMessagesTab();
     if (t === 'Announcements') return renderAnnouncementsTab();
     return renderMemberOverview();
   }
@@ -2420,7 +2445,7 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
         ${renderMonThuRow()}
       </div>
       <div class="neu-card rise rise-d1">
-        ${state.classes.length ? '' : emptyStateHtml('calendar', 'No classes scheduled yet', 'Assigned Monday to Thursday classes will appear here once published by the Main Board.')}
+        ${rowCards(state.classes,'calendar','No classes scheduled yet','Assigned Monday to Thursday classes will appear here once published by the Main Board.')}
       </div>
     `;
   }
@@ -2429,7 +2454,7 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
     appEl.innerHTML = `
       ${dashHeader('Students', state.role === 'parent' ? 'Your linked student records and progress.' : 'Active student roster and placement status.')}
       <div class="neu-card rise">
-        ${state.students.length ? '' : emptyStateHtml('graduation', 'No student records yet', 'Live student records will appear here once connected and assigned.')}
+        ${rowCards(state.students,'graduation','No student records yet','Live student records will appear here once connected and assigned.')}
       </div>
     `;
   }
@@ -2438,11 +2463,45 @@ html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var
     appEl.innerHTML = `
       ${dashHeader('Announcements', 'Official updates and reminders from the Main Board.')}
       <div class="neu-card rise">
-        ${state.announcements.length ? '' : emptyStateHtml('bell', 'No announcements yet', 'Academy notices and important dates will appear here.')}
+        ${rowCards(state.announcements,'bell','No announcements yet','Academy notices and important dates will appear here.')}
       </div>
     `;
   }
 
+  async function loadDashboard(teacherEmail) {
+    try {
+      const res = await apiCall('getDashboard', { token: state.token, teacherEmail: teacherEmail || '' });
+      state.classes = res.classes || []; state.students = res.students || [];
+      state.attendance = res.attendance || []; state.messages = res.messages || [];
+      state.progress = res.progress || []; state.announcements = res.announcements || [];
+      if (res.teachers) state.teachers = res.teachers;
+      state.viewTeacher = res.viewTeacher || null;
+      if (state.view === 'dashboard') renderDashboard();
+    } catch (e) { /* keep empty states */ }
+  }
+  function rowCards(rows, icon, emptyTitle, emptyText) {
+    if (!rows || !rows.length) return emptyStateHtml(icon, emptyTitle, emptyText);
+    return rows.slice(0, 60).map(r => {
+      const vals = Object.entries(r).filter(([k,v]) => v !== '' && v != null && !/hash|token|code/i.test(k)).slice(0,6);
+      const title = vals[0] ? String(vals[0][1]) : 'Record';
+      const rest = vals.slice(1).map(([k,v]) => `<div class="sec-sub"><strong>${esc(k)}:</strong> ${esc(String(v))}</div>`).join('');
+      return `<div class="neu-card-sm rise" style="margin-bottom:12px"><h3 class="sec-title">${esc(title)}</h3>${rest}</div>`;
+    }).join('');
+  }
+  function renderTeachersTab() {
+    const list = state.teachers && state.teachers.length ? state.teachers : (state.users || []).filter(u => u.role === 'teacher');
+    appEl.innerHTML = `${dashHeader('Teachers', 'Open any teacher to see their classes, students, attendance and messages exactly as they see them.')}
+      ${state.viewTeacher ? `<div class="neu-card rise" style="margin-bottom:16px"><h3 class="sec-title">Viewing: ${esc(state.viewTeacher.name || state.viewTeacher.email || '')}</h3><p class="sec-sub">${state.classes.length} classes · ${state.students.length} students · ${state.attendance.length} attendance records · ${state.messages.length} messages</p><button class="btn btn-soft btn-sm" id="exitTeacherView">Back to all teachers</button></div>` : ''}
+      <div class="neu-card rise">${list.length ? list.map(t => `<div class="neu-card-sm" style="margin-bottom:12px"><h3 class="sec-title">${esc(t.name || t.display_name || t.linked_teacher || 'Teacher')}</h3><p class="sec-sub">${esc(t.email || '')} · ${esc(t.status || '')}</p><button class="btn btn-primary btn-sm" data-teacher="${esc(t.email || '')}">View teacher</button></div>`).join('') : emptyStateHtml('users','No teachers loaded yet','Teacher accounts will appear here.')}</div>`;
+    appEl.querySelectorAll('[data-teacher]').forEach(b => b.addEventListener('click', async () => { await loadDashboard(b.getAttribute('data-teacher')); state.tab='Teachers'; renderBottomNav(); renderDashboard(); }));
+    $('#exitTeacherView')?.addEventListener('click', async () => { await loadDashboard(''); renderDashboard(); });
+  }
+  function renderAttendanceTab() {
+    appEl.innerHTML = `${dashHeader('Attendance', state.role === 'teacher' ? 'Attendance for your students, Monday to Thursday.' : 'Attendance records, Monday to Thursday.')}<div class="neu-card rise">${rowCards(state.attendance,'checkCircle','No attendance yet','Attendance marked in class will appear here.')}</div>`;
+  }
+  function renderMessagesTab() {
+    appEl.innerHTML = `${dashHeader('Communication', 'Every thread is visible to the Main Board for safeguarding. No private teacher-student messaging.')}<div class="neu-card rise">${rowCards(state.messages,'mail','No messages yet','Class communication will appear here.')}</div>`;
+  }
   function emptyStateHtml(icon, title, text) {
     return `
       <div class="empty-state">
