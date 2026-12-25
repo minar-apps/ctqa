@@ -1,170 +1,2444 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CTQA App — Canada Talimul Quran Academy</title>
-<meta name="theme-color" content="#0a1f44">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#edf1f7" id="metaThemeColor">
+<title>CTQA — Canada Talimul Quran Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f8fc;--surface:#fff;--surface2:#eef3fb;--ink:#0a1f44;--muted:#5b6b86;--navy:#0a1f44;--navy2:#123064;--gold:#c9a45c;--gold2:#e5ca8e;--line:#dbe4f2;--shadow:0 18px 44px rgba(10,31,68,.12)}
-html[data-theme=dark]{--bg:#101114;--surface:#1b1c20;--surface2:#24252b;--ink:#f3ead2;--muted:#b8b0a0;--navy:#050607;--navy2:#1b1c20;--line:#34353d;--shadow:0 18px 44px rgba(0,0,0,.5)}
-*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .4s,color .4s}
-.top{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
-.top img{width:46px;height:46px;border-radius:14px;object-fit:cover;border:1px solid var(--gold2)}
-.top h1{font-family:"Cormorant Garamond",serif;font-size:26px;margin:0;line-height:1}.top p{margin:2px 0 0;color:var(--gold2);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.spacer{flex:1}.iconbtn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(229,202,142,.55);border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
-.wrap{max-width:980px;margin:0 auto;padding:20px 16px 90px}
-.hero{background:linear-gradient(140deg,var(--navy),var(--navy2) 62%,#1d4486);color:#fff;border-radius:28px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-html[data-theme=dark] .hero{background:linear-gradient(140deg,#050607,#1b1c20 60%,#2a2416)}
-.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(229,202,142,.5),transparent 68%)}
-.hero h2{font-family:"Cormorant Garamond",serif;font-size:38px;margin:0 0 6px;position:relative;z-index:1}
-.hero p{margin:0;color:#e9eef8;max-width:560px;position:relative;z-index:1;line-height:1.55}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
-.pill{border:1px solid rgba(229,202,142,.7);color:var(--gold2);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:var(--shadow);animation:rise .7s cubic-bezier(.22,1,.36,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.card h3{margin:0 0 6px;font-size:20px}.muted{color:var(--muted);line-height:1.55}
-label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-input,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);font:inherit;outline:none}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,164,92,.22)}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
-.btn-navy{background:var(--navy);color:#fff}html[data-theme=dark] .btn-navy{background:var(--gold);color:#111}
-.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;box-shadow:0 14px 32px rgba(201,164,92,.35)}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--gold)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 16px;font-weight:800;cursor:pointer}
-.tab.on{background:var(--navy);color:#fff}html[data-theme=dark] .tab.on{background:var(--gold);color:#111}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
-.stat{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:18px}.stat b{font-size:30px;display:block}.stat span{color:var(--muted);font-weight:700;font-size:13px}
-.item{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;background:var(--surface2)}
-.toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;margin:0 auto;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);z-index:60;display:none;line-height:1.45}
-html[data-theme=dark] .toast{background:#24252b;color:var(--ink)}
-.navlinks{display:flex;gap:14px;justify-content:center;padding:18px;flex-wrap:wrap}.navlinks a{color:var(--muted);font-weight:700;text-decoration:none}
-.hidden{display:none!important}.code{letter-spacing:6px;font-size:24px;text-align:center;font-weight:800}
-@media(max-width:560px){.hero h2{font-size:32px}.btn{width:100%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ==========================================================================
+   CTQA Soft Neumorphic Design System
+   Light: White surfaces · Deep Navy (#0a1f44) · Soft blue-grey shadows · Gold accent
+   Dark:  Black Charcoal (#101114 / #1b1c20) · Gold (#c9a45c / #e5ca8e) · ZERO blue
+   ========================================================================== */
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-.otp{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
-.otp input{width:52px;height:64px;text-align:center;font-size:28px;font-weight:800;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:inset 4px 4px 10px rgba(10,31,68,.10),inset -4px -4px 10px rgba(255,255,255,.9),0 10px 22px rgba(10,31,68,.08);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s;padding:0}
-html[data-theme=dark] .otp input{box-shadow:inset 4px 4px 10px rgba(0,0,0,.55),inset -4px -4px 10px rgba(255,255,255,.06),0 10px 22px rgba(0,0,0,.4)}
-.otp input:focus{transform:translateY(-4px) scale(1.04);border-color:var(--gold);box-shadow:0 18px 34px rgba(201,164,92,.28)}
-.otp input.filled{border-color:var(--gold);background:linear-gradient(160deg,var(--surface),var(--surface2))}
-.otp.shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97)}
-@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
-.otp.success input{animation:flow .9s cubic-bezier(.22,1,.36,1) both;border-color:var(--gold)}
-.otp.success input:nth-child(2){animation-delay:.07s}.otp.success input:nth-child(3){animation-delay:.14s}.otp.success input:nth-child(4){animation-delay:.21s}.otp.success input:nth-child(5){animation-delay:.28s}.otp.success input:nth-child(6){animation-delay:.35s}
-@keyframes flow{0%{transform:none;opacity:1}45%{transform:translateY(-18px) scale(1.08);opacity:1}100%{transform:translateY(-34px) scale(.92);opacity:0}}
-@media(max-width:420px){.otp{gap:7px}.otp input{width:46px;height:58px;font-size:24px}}
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-slow: 520ms;
 
-/* Soft UI overall */
-.card,.stat,.item{box-shadow:10px 10px 26px rgba(10,31,68,.10),-10px -10px 26px rgba(255,255,255,.9);border-color:transparent}
-html[data-theme=dark] .card,html[data-theme=dark] .stat,html[data-theme=dark] .item{box-shadow:10px 10px 26px rgba(0,0,0,.55),-8px -8px 22px rgba(255,255,255,.045);border-color:#2c2d34}
-input,select{box-shadow:inset 5px 5px 12px rgba(10,31,68,.10),inset -5px -5px 12px rgba(255,255,255,.95);border-color:transparent}
-html[data-theme=dark] input,html[data-theme=dark] select{box-shadow:inset 5px 5px 12px rgba(0,0,0,.6),inset -5px -5px 12px rgba(255,255,255,.05)}
-.btn,.tab{box-shadow:7px 7px 18px rgba(10,31,68,.16),-6px -6px 16px rgba(255,255,255,.9)}
-html[data-theme=dark] .btn,html[data-theme=dark] .tab{box-shadow:7px 7px 18px rgba(0,0,0,.55),-6px -6px 16px rgba(255,255,255,.045)}
-.btn:active,.tab:active{transform:scale(.96);box-shadow:inset 5px 5px 12px rgba(0,0,0,.22)}
-.tab{border-color:transparent}
-.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--surface);border-radius:28px;padding:10px;display:flex;justify-content:space-around;box-shadow:12px 12px 30px rgba(10,31,68,.18),-8px -8px 24px rgba(255,255,255,.9);z-index:50}
-html[data-theme=dark] .bottomnav{box-shadow:12px 12px 30px rgba(0,0,0,.6),-8px -8px 24px rgba(255,255,255,.04)}
-.bottomnav a{text-decoration:none;color:var(--muted);font-weight:800;font-size:12px;text-align:center;padding:8px 10px;border-radius:18px;transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s,background .3s}
-.bottomnav a span{display:block;font-size:20px;line-height:1.2}
-.bottomnav a:hover,.bottomnav a:active{transform:translateY(-4px) scale(1.06);color:var(--ink);background:var(--surface2)}
-html[data-theme=dark] .bottomnav a:hover{color:var(--gold2)}
-.wake{animation:wake .8s cubic-bezier(.22,1,.36,1) both}
-@keyframes wake{0%{transform:scale(.8) rotate(-6deg)}55%{transform:scale(1.14) rotate(5deg)}100%{transform:none}}
-</style></head>
+  /* Radii */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+
+  /* Safe area */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Light Theme (Default) */
+html[data-theme="light"] {
+  --bg: #edf1f7;
+  --bg-glow: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92), transparent 46%),
+             radial-gradient(circle at 86% 88%, rgba(201, 164, 92, 0.08), transparent 42%);
+  --surface: #f5f7fb;
+  --surface-strong: #ffffff;
+  --surface-inset: #e4eaf3;
+  --border-subtle: rgba(10, 31, 68, 0.06);
+  --border-strong: rgba(10, 31, 68, 0.14);
+
+  --accent: #0a1f44;
+  --accent-hover: #143266;
+  --accent-soft: rgba(10, 31, 68, 0.08);
+  --accent-ink: #ffffff;
+  --gold: #b89143;
+  --gold-bright: #c9a45c;
+  --gold-soft: rgba(184, 145, 67, 0.14);
+
+  --ink: #0a1f44;
+  --ink-2: #3b4c6b;
+  --ink-muted: #5d6d88;
+
+  --ok: #136f47;
+  --ok-soft: rgba(19, 111, 71, 0.12);
+  --warn: #a05507;
+  --warn-soft: rgba(160, 85, 7, 0.12);
+  --bad: #b42318;
+  --bad-soft: rgba(180, 35, 24, 0.11);
+
+  --shadow-raised: 10px 10px 24px rgba(10, 31, 68, 0.10), -10px -10px 24px rgba(255, 255, 255, 0.95);
+  --shadow-raised-sm: 5px 5px 12px rgba(10, 31, 68, 0.08), -5px -5px 12px rgba(255, 255, 255, 0.94);
+  --shadow-raised-hover: 12px 14px 28px rgba(10, 31, 68, 0.13), -10px -10px 24px rgba(255, 255, 255, 0.98);
+  --shadow-inset: inset 4px 4px 9px rgba(10, 31, 68, 0.10), inset -4px -4px 9px rgba(255, 255, 255, 0.92);
+  --shadow-inset-deep: inset 5px 5px 12px rgba(10, 31, 68, 0.13), inset -5px -5px 12px rgba(255, 255, 255, 0.94);
+  --shadow-btn-primary: 6px 8px 20px rgba(10, 31, 68, 0.28), -3px -3px 10px rgba(255, 255, 255, 0.65);
+  --shadow-dock: 0 14px 36px rgba(10, 31, 68, 0.14), -6px -6px 18px rgba(255, 255, 255, 0.90);
+  --focus-ring: 0 0 0 3px rgba(10, 31, 68, 0.20);
+  --otp-err-shadow: inset 3px 3px 8px rgba(180, 35, 24, 0.18), inset -3px -3px 8px rgba(255, 255, 255, 0.85), 0 0 0 2px rgba(180, 35, 24, 0.45);
+  --otp-ok-shadow: 0 0 0 2px rgba(19, 111, 71, 0.45), 6px 6px 16px rgba(19, 111, 71, 0.16);
+}
+
+/* Dark Theme (Black Charcoal + Gold ONLY — ZERO blue anywhere) */
+html[data-theme="dark"] {
+  --bg: #101114;
+  --bg-glow: radial-gradient(circle at 20% 10%, rgba(201, 164, 92, 0.08), transparent 44%),
+             radial-gradient(circle at 82% 85%, rgba(229, 202, 142, 0.05), transparent 46%);
+  --surface: #1b1c20;
+  --surface-strong: #212328;
+  --surface-inset: #131418;
+  --border-subtle: rgba(229, 202, 142, 0.09);
+  --border-strong: rgba(201, 164, 92, 0.26);
+
+  --accent: #c9a45c;
+  --accent-hover: #e5ca8e;
+  --accent-soft: rgba(201, 164, 92, 0.14);
+  --accent-ink: #101114;
+  --gold: #c9a45c;
+  --gold-bright: #e5ca8e;
+  --gold-soft: rgba(201, 164, 92, 0.14);
+
+  --ink: #f2efe9;
+  --ink-2: #cfc8ba;
+  --ink-muted: #989184;
+
+  --ok: #5bc492;
+  --ok-soft: rgba(91, 196, 146, 0.14);
+  --warn: #e5b567;
+  --warn-soft: rgba(229, 181, 103, 0.15);
+  --bad: #e3746d;
+  --bad-soft: rgba(227, 116, 109, 0.15);
+
+  --shadow-raised: 10px 10px 26px rgba(0, 0, 0, 0.72), -6px -6px 18px rgba(255, 246, 224, 0.042);
+  --shadow-raised-sm: 5px 5px 14px rgba(0, 0, 0, 0.62), -3px -3px 10px rgba(255, 246, 224, 0.036);
+  --shadow-raised-hover: 12px 14px 30px rgba(0, 0, 0, 0.80), -7px -7px 20px rgba(201, 164, 92, 0.065);
+  --shadow-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.78), inset -3px -3px 8px rgba(255, 246, 224, 0.035);
+  --shadow-inset-deep: inset 6px 6px 14px rgba(0, 0, 0, 0.86), inset -4px -4px 10px rgba(255, 246, 224, 0.03);
+  --shadow-btn-primary: 6px 8px 22px rgba(0, 0, 0, 0.65), 0 0 18px rgba(201, 164, 92, 0.18);
+  --shadow-dock: 0 16px 40px rgba(0, 0, 0, 0.82), -1px -1px 0 rgba(229, 202, 142, 0.10);
+  --focus-ring: 0 0 0 3px rgba(201, 164, 92, 0.34);
+  --otp-err-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(227, 116, 109, 0.58);
+  --otp-ok-shadow: 0 0 0 2px rgba(201, 164, 92, 0.58), 0 0 16px rgba(201, 164, 92, 0.22);
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--dur-med) var(--ease-soft), color var(--dur-med) var(--ease-soft);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+/* ==========================================================================
+   Layout Shell
+   ========================================================================== */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-raised-sm);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-soft);
+}
+.brand-mark:hover { transform: translateY(-2px) scale(1.03); }
+.brand-mark svg { width: 26px; height: 26px; }
+html[data-theme="dark"] .brand-mark { color: var(--gold-bright); }
+
+.brand-text { min-width: 0; }
+.brand-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.brand-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.brand-sub {
+  margin: 2px 0 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-raised-sm);
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-fast) var(--ease-soft), box-shadow var(--dur-fast) var(--ease-soft), color var(--dur-fast);
+}
+.icon-btn:hover { transform: translateY(-1px); color: var(--accent); }
+.icon-btn:active { transform: scale(0.94); box-shadow: var(--shadow-inset); }
+.icon-btn svg { width: 20px; height: 20px; transition: transform 360ms var(--ease-spring); }
+.icon-btn.theme-spin svg { transform: rotate(180deg) scale(1.08); }
+
+.logout-btn {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-raised-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: transform var(--dur-fast) var(--ease-soft), box-shadow var(--dur-fast), color var(--dur-fast);
+}
+.logout-btn:hover { transform: translateY(-1px); color: var(--bad); }
+.logout-btn:active { transform: scale(0.96); box-shadow: var(--shadow-inset); }
+.logout-btn svg { width: 16px; height: 16px; }
+
+main.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 20px calc(112px + var(--safe-bottom));
+}
+
+main.main.auth-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 12px;
+  padding-bottom: 44px;
+}
+
+/* ==========================================================================
+   Soft Neumorphic Surfaces & Cards
+   ========================================================================== */
+.neu-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-raised);
+  padding: 24px;
+  transition: transform var(--dur-med) var(--ease-soft), box-shadow var(--dur-med) var(--ease-soft), background-color var(--dur-med);
+}
+
+.neu-card-sm {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-raised-sm);
+  padding: 18px;
+  transition: transform var(--dur-med) var(--ease-soft), box-shadow var(--dur-med) var(--ease-soft);
+}
+.neu-card-sm.interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-raised-hover);
+}
+.neu-card-sm.interactive:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-inset);
+}
+
+.rise {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: riseIn 480ms var(--ease-soft) forwards;
+}
+.rise-d1 { animation-delay: 45ms; }
+.rise-d2 { animation-delay: 90ms; }
+.rise-d3 { animation-delay: 135ms; }
+.rise-d4 { animation-delay: 180ms; }
+
+@keyframes riseIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Auth Card (Login · OTP · Parent Sign-Up)
+   ========================================================================== */
+.auth-wrap {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-card {
+  padding: 32px 26px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-emblem-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-raised);
+  margin: 0 auto 18px;
+  color: var(--accent);
+  position: relative;
+}
+.auth-emblem-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 30px;
+  border: 1.5px solid var(--gold-soft);
+  pointer-events: none;
+  opacity: 0.7;
+}
+.auth-emblem-wrap svg { width: 38px; height: 38px; }
+html[data-theme="dark"] .auth-emblem-wrap { color: var(--gold-bright); }
+
+.auth-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.auth-desc {
+  margin: 8px auto 24px;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: var(--ink-muted);
+  max-width: 34ch;
+}
+.auth-desc strong { color: var(--ink-2); font-weight: 600; }
+
+/* Segmented Switcher (Sign in / Parent sign-up) */
+.seg-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  margin-bottom: 22px;
+}
+.seg-btn {
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.87rem;
+  font-weight: 600;
+  transition: background-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast), transform var(--dur-fast);
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-raised-sm);
+}
+html[data-theme="dark"] .seg-btn.active { color: var(--gold-bright); }
+
+/* Form Elements */
+.field {
+  text-align: left;
+  margin-bottom: 16px;
+}
+.field label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 7px;
+  padding-left: 4px;
+}
+.field label svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
+
+.input-well {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-icon {
+  position: absolute;
+  left: 15px;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: color var(--dur-fast), transform var(--dur-fast) var(--ease-spring);
+}
+.input-icon svg { width: 18px; height: 18px; }
+.input-well:focus-within .input-icon {
+  color: var(--accent);
+  transform: scale(1.1);
+}
+html[data-theme="dark"] .input-well:focus-within .input-icon { color: var(--gold-bright); }
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  color: var(--ink);
+  font-size: 0.95rem;
+  transition: box-shadow var(--dur-fast) var(--ease-soft), border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.input-well input { padding-left: 44px; }
+input::placeholder, textarea::placeholder { color: var(--ink-muted); opacity: 0.78; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-inset-deep), var(--focus-ring);
+}
+textarea { resize: vertical; min-height: 92px; }
+
+/* Buttons */
+.btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 22px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast) var(--ease-soft), background-color var(--dur-fast), color var(--dur-fast), opacity var(--dur-fast);
+}
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-btn-primary);
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+.btn-soft {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-raised-sm);
+}
+.btn-soft:hover:not(:disabled) { color: var(--accent); }
+.btn-soft:active:not(:disabled) { box-shadow: var(--shadow-inset); }
+
+.btn-sm {
+  width: auto;
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: 0.84rem;
+}
+
+.btn-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: transparent;
+  box-shadow: var(--shadow-raised-sm);
+}
+.btn-ok:hover:not(:disabled) { background: var(--ok); color: #fff; }
+html[data-theme="dark"] .btn-ok:hover:not(:disabled) { color: #101114; }
+
+.btn-bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: transparent;
+  box-shadow: var(--shadow-raised-sm);
+}
+.btn-bad:hover:not(:disabled) { background: var(--bad); color: #fff; }
+
+.btn-link {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+.btn-link:hover { background: var(--accent-soft); }
+.btn-link:disabled { color: var(--ink-muted); cursor: default; background: none; }
+
+/* Inline Spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 680ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   Soft 6-Box OTP Experience
+   - Auto-advance, paste, auto-submit on 6th digit
+   - Wrong code: spring shake + crimson inset glow
+   - Right code: staggered digit flow-away cascade + check morph
+   ========================================================================== */
+.otp-stage {
+  position: relative;
+  margin: 10px 0 18px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.otp-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  will-change: transform;
+}
+
+.otp-box {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
+  height: 60px;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 0;
+  caret-color: var(--accent);
+  transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-soft), border-color 220ms, background-color 220ms, opacity 260ms var(--ease-soft);
+  will-change: transform, opacity;
+}
+
+.otp-box:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-raised-sm), var(--focus-ring);
+  transform: translateY(-3px) scale(1.04);
+}
+html[data-theme="dark"] .otp-box:focus {
+  border-color: var(--gold-bright);
+  caret-color: var(--gold-bright);
+}
+
+.otp-box.filled {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: var(--shadow-raised-sm);
+  border-color: var(--border-subtle);
+}
+html[data-theme="dark"] .otp-box.filled {
+  color: var(--gold-bright);
+  border-color: rgba(201, 164, 92, 0.25);
+}
+
+/* Wrong Code Shake */
+.otp-row.is-shaking {
+  animation: otpShake 520ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+.otp-row.is-shaking .otp-box {
+  border-color: var(--bad);
+  box-shadow: var(--otp-err-shadow);
+  color: var(--bad);
+}
+
+@keyframes otpShake {
+  0%, 100% { transform: translateX(0); }
+  12% { transform: translateX(-11px); }
+  28% { transform: translateX(10px); }
+  44% { transform: translateX(-8px); }
+  60% { transform: translateX(6px); }
+  76% { transform: translateX(-3px); }
+  90% { transform: translateX(2px); }
+}
+
+/* Right Code — Staggered Digit Flow-Away Cascade */
+.otp-row.is-flowing .otp-box {
+  border-color: var(--ok);
+  box-shadow: var(--otp-ok-shadow);
+  color: var(--ok);
+  animation: otpDigitFlow 460ms var(--ease-soft) forwards;
+}
+html[data-theme="dark"] .otp-row.is-flowing .otp-box {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+.otp-row.is-flowing .otp-box:nth-child(1) { animation-delay: 0ms; }
+.otp-row.is-flowing .otp-box:nth-child(2) { animation-delay: 55ms; }
+.otp-row.is-flowing .otp-box:nth-child(3) { animation-delay: 110ms; }
+.otp-row.is-flowing .otp-box:nth-child(4) { animation-delay: 165ms; }
+.otp-row.is-flowing .otp-box:nth-child(5) { animation-delay: 220ms; }
+.otp-row.is-flowing .otp-box:nth-child(6) { animation-delay: 275ms; }
+
+@keyframes otpDigitFlow {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  30% { transform: translateY(-8px) scale(1.06); opacity: 1; }
+  100% { transform: translateY(-38px) scale(0.76); opacity: 0; }
+}
+
+/* Success Morph Overlay inside OTP Stage */
+.otp-success-mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 320ms var(--ease-soft), transform 420ms var(--ease-spring);
+}
+.otp-success-mark.show {
+  opacity: 1;
+  transform: scale(1);
+}
+.otp-success-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--ok);
+  box-shadow: var(--shadow-raised-sm), 0 0 22px var(--ok-soft);
+  color: var(--ok);
+  display: grid;
+  place-items: center;
+}
+html[data-theme="dark"] .otp-success-circle {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: var(--shadow-raised-sm), 0 0 24px rgba(201, 164, 92, 0.28);
+}
+.otp-success-circle svg { width: 28px; height: 28px; }
+.otp-success-circle svg path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+}
+.otp-success-mark.show .otp-success-circle svg path {
+  animation: drawCheck 380ms 120ms var(--ease-soft) forwards;
+}
+@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+/* Status Message */
+.status-msg {
+  min-height: 20px;
+  margin: 4px 0 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.45;
+  border-radius: var(--r-sm);
+  padding: 0;
+  transition: opacity var(--dur-fast);
+}
+.status-msg.is-err {
+  color: var(--bad);
+  background: var(--bad-soft);
+  padding: 9px 12px;
+}
+.status-msg.is-ok {
+  color: var(--ok);
+  background: var(--ok-soft);
+  padding: 9px 12px;
+}
+html[data-theme="dark"] .status-msg.is-ok {
+  color: var(--gold-bright);
+  background: var(--gold-soft);
+}
+.status-msg.is-info {
+  color: var(--ink-2);
+  background: var(--accent-soft);
+  padding: 9px 12px;
+}
+
+.otp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Onboarding Micro-Interaction Wake-Up Row */
+.wake-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+.wake-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  padding: 4px 8px;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  min-width: 68px;
+  border-radius: var(--r-sm);
+  transition: color var(--dur-fast);
+}
+.wake-chip:hover { color: var(--ink); }
+.wake-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-raised-sm);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  transition: transform var(--dur-fast) var(--ease-spring), box-shadow var(--dur-fast);
+}
+html[data-theme="dark"] .wake-orb { color: var(--gold-bright); }
+.wake-chip:active .wake-orb { box-shadow: var(--shadow-inset); transform: scale(0.94); }
+.wake-orb svg { width: 19px; height: 19px; }
+
+.wake-bell svg { transform-origin: top center; }
+.wake-chip:hover .wake-bell svg,
+.wake-bell.is-waking svg { animation: bellRing 680ms var(--ease-soft); }
+@keyframes bellRing {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(15deg); }
+  30% { transform: rotate(-13deg); }
+  45% { transform: rotate(10deg); }
+  60% { transform: rotate(-7deg); }
+  78% { transform: rotate(4deg); }
+}
+
+.wake-chip:hover .wake-pin svg,
+.wake-pin.is-waking svg { animation: pinDrop 520ms var(--ease-spring); }
+@keyframes pinDrop {
+  0% { transform: translateY(-9px) scale(0.9); opacity: 0.5; }
+  55% { transform: translateY(2px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.wake-chip:hover .wake-shield svg,
+.wake-shield.is-waking svg { animation: shieldPulse 520ms var(--ease-spring); }
+@keyframes shieldPulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   Dashboard Styles
+   ========================================================================== */
+.dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.greet-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+.greet-eyebrow svg { width: 15px; height: 15px; flex-shrink: 0; }
+.dash-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.72rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.18;
+}
+.dash-sub {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Role & Status Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.pill svg { width: 13px; height: 13px; flex-shrink: 0; }
+html[data-theme="dark"] .pill { color: var(--gold-bright); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.gold { background: var(--gold-soft); color: var(--gold); }
+
+/* Grids */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.kpi-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+html[data-theme="dark"] .kpi-icon { color: var(--gold-bright); }
+.kpi-icon svg { width: 19px; height: 19px; }
+.kpi-val {
+  font-size: 1.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.kpi-label {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* Section Headers */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.sec-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sec-sub {
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* Monday–Thursday Schedule Chips */
+.days-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.day-chip {
+  text-align: center;
+  padding: 12px 6px;
+  border-radius: var(--r-md);
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  color: var(--ink-2);
+  transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.day-chip.is-today {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-btn-primary);
+}
+.day-chip b {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.day-chip span {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  opacity: 0.84;
+}
+
+/* Data Tables & Responsive Rows */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+th {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--accent-soft); }
+
+/* Signup Request Card */
+.req-list { display: grid; gap: 12px; }
+.req-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.req-info { min-width: 200px; flex: 1; }
+.req-name { font-weight: 700; color: var(--ink); font-size: 0.98rem; }
+.req-meta { margin-top: 4px; font-size: 0.82rem; color: var(--ink-muted); line-height: 1.45; }
+.req-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Empty & Loading States */
+.empty-state {
+  text-align: center;
+  padding: 36px 18px;
+  color: var(--ink-muted);
+}
+.empty-orb {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 20px;
+  background: var(--surface-inset);
+  box-shadow: var(--shadow-inset);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+.empty-orb svg { width: 25px; height: 25px; }
+.empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.empty-state p {
+  margin: 0 auto;
+  max-width: 38ch;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.skel {
+  height: 54px;
+  border-radius: var(--r-md);
+  background: var(--surface-inset);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  animation: shimmer 1.25s infinite;
+}
+html[data-theme="dark"] .skel::after {
+  background: linear-gradient(90deg, transparent, rgba(201,164,92,0.08), transparent);
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* Notice Strip */
+.notice-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--gold-soft);
+  border: 1px solid var(--border-strong);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.notice-strip svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+
+/* Create User Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 16px;
+}
+
+/* ==========================================================================
+   Soft Floating Bottom Navigation Dock
+   ========================================================================== */
+.bottom-nav-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(14px + var(--safe-bottom));
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.bottom-nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-dock);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bottom-nav::-webkit-scrollbar { display: none; }
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: var(--r-pill);
+  min-height: 46px;
+  min-width: 56px;
+  padding: 7px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-spring), color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.nav-item svg { width: 19px; height: 19px; transition: transform var(--dur-fast) var(--ease-spring); }
+.nav-item:hover { color: var(--ink); }
+.nav-item:hover svg { transform: translateY(-1px); }
+.nav-item:active { transform: scale(0.93); }
+.nav-item.active {
+  background: var(--surface-inset);
+  color: var(--accent);
+  box-shadow: var(--shadow-inset);
+}
+html[data-theme="dark"] .nav-item.active {
+  color: var(--gold-bright);
+  background: var(--surface-inset);
+}
+
+/* Desktop nav tweaks */
+@media (min-width: 720px) {
+  .nav-item {
+    flex-direction: row;
+    gap: 8px;
+    font-size: 0.84rem;
+    padding: 9px 18px;
+  }
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-18px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 60;
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-raised);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  transition: opacity 240ms var(--ease-soft), transform 280ms var(--ease-spring);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.ok { color: var(--ok); border-color: var(--ok); }
+.toast.err { color: var(--bad); border-color: var(--bad); }
+html[data-theme="dark"] .toast.ok { color: var(--gold-bright); border-color: var(--gold-bright); }
+
+/* Mobile Fine-Tuning (390px) */
+@media (max-width: 520px) {
+  .topbar { padding: 12px 14px; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 14px; }
+  .brand-sub { font-size: 0.72rem; max-width: none; }
+  .logout-btn span { display: none; }
+  .logout-btn { width: 44px; padding: 0; justify-content: center; }
+  main.main { padding: 6px 14px calc(106px + var(--safe-bottom)); }
+  .neu-card { padding: 20px 16px; border-radius: 22px; }
+  .auth-card { padding: 26px 18px 22px; }
+  .otp-row { gap: 7px; }
+  .otp-box { height: 54px; border-radius: 13px; font-size: 1.32rem; }
+  .days-row { gap: 7px; }
+  .day-chip { padding: 10px 4px; }
+  .dash-title { font-size: 1.46rem; }
+  .bottom-nav-wrap { padding: 0 8px; }
+  .bottom-nav { width: 100%; padding: 5px; gap: 2px; justify-content: space-between; overflow-x: visible; }
+  .nav-item { flex: 1 1 0; min-width: 0; padding: 6px 2px; font-size: 0.6rem; gap: 2px; }
+  .nav-item svg { width: 18px; height: 18px; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+  .neu-card-sm { padding: 14px; }
+  .kpi-val { font-size: 1.48rem; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rise { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
 <body>
-<header class="top"><img src="mushaf.webp" alt=""><div><h1>CTQA</h1><p>Canada Talimul Quran Academy</p></div><div class="spacer"></div><button class="iconbtn" id="themeBtn">Dark</button></header>
-<main class="wrap">
-<section class="hero"><h2 id="heroTitle">Assalamo alaikum</h2><p id="heroText">Online Qur’an classes for boys in Canada. Qaida first, then Basic Tajweed, taught by the Murabbian of Canada.</p>
-<div class="pills"><span class="pill">Monday to Thursday</span><span class="pill">25–30 minutes</span><span class="pill">Max 10 boys</span><span class="pill">Ages 5–15</span></div></section>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <!-- Minimal geometric open mushaf emblem (no baked text) -->
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 9.5C13.6 7.4 9.5 6.8 5.5 8v15.5c4-1.2 8.1-.6 10.5 1.5 2.4-2.1 6.5-2.7 10.5-1.5V8c-4-1.2-8.1-.6-10.5 1.5Z"/>
+          <path d="M16 9.5V25"/>
+          <path d="M16 4.5l1.2 1.8L16 8.1l-1.2-1.8L16 4.5Z" fill="var(--gold-bright)" stroke="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-title">CTQA <span class="brand-dot" aria-hidden="true"></span></h1>
+        <p class="brand-sub">Canada Talimul Quran Academy</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle light / dark theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+      <button type="button" class="logout-btn" id="logoutBtn" style="display:none" aria-label="Log out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Log out</span>
+      </button>
+    </div>
+  </header>
 
-<section class="card" id="authCard">
-<h3>Log in</h3><p class="muted">Teachers use the email on Gondal Sahib’s list. Parents sign up with their member code; after Main Board approval, a code arrives by email to complete sign-up.</p>
-<label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-<div class="row"><button class="btn btn-navy" id="loginCodeBtn">Email me a login code</button></div>
-<label style="text-align:center">Enter the 6-digit code</label><div class="otp" id="otp"><input maxlength="1" inputmode="numeric" autocomplete="one-time-code"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
-<div class="row"><button class="btn btn-gold" id="verifyBtn">Log in</button></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
-<h3>New parent sign-up</h3>
-<label>Your name<input id="suName" autocomplete="name"></label>
-<label>Member code<input id="suMember"></label>
-<label>Student name<input id="suStudent"></label>
-<div class="row"><button class="btn btn-ghost" id="signupBtn">Request access</button></div>
-</section>
+  <main class="main auth-mode" id="app" aria-live="polite"></main>
 
-<section id="dash" class="hidden"><div class="tabs" id="tabs"></div><div id="panel"></div>
-<div class="row"><button class="btn btn-ghost" id="logoutBtn">Log out</button></div></section>
+  <div class="bottom-nav-wrap" id="bottomNavWrap" style="display:none">
+    <nav class="bottom-nav" id="bottomNav" aria-label="Primary navigation"></nav>
+  </div>
+</div>
 
-<nav class="navlinks"><a href="../">Website</a><a href="../apply.html#application-form">Apply</a><a href="../courses.html">Courses</a><a href="../teachers.html">Teachers</a><a href="../safeguarding.html">Safeguarding</a></nav>
-</main>
-<nav class="bottomnav"><a href="../"><span>⌂</span>Website</a><a href="../apply.html#application-form"><span>✎</span>Apply</a><a href="../courses.html"><span>☰</span>Courses</a><a href="../teachers.html"><span>◉</span>Teachers</a><a href="../safeguarding.html"><span>♡</span>Safety</a></nav><div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const API='https://script.google.com/macros/s/AKfycbx3nuJ3K-TTWO5spgsbKQ_a6srJGDPeo7wClbFlYVee_HMIg9N2RhduJGrQG6GppajT/exec';
-const $=id=>document.getElementById(id);let toastTimer;
-function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',5200);}
-function call(action,payload={}){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action,payload,token:localStorage.getItem('ctqa-token')||''})}).then(r=>r.json()).catch(()=>({ok:false,error:'Connection problem. Try again.'}));}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ctqa-theme',t);$('themeBtn').textContent=t==='dark'?'Light':'Dark';}
-setTheme(localStorage.getItem('ctqa-theme')||'light');
-$('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-$('loginCodeBtn').onclick=async()=>{const r=await call('loginCode',{email:$('email').value.trim()});toast(r.message||r.error||'Done');};
-$('signupBtn').onclick=async()=>{const r=await call('requestAccess',{email:$('email').value.trim(),name:$('suName').value.trim(),memberCode:$('suMember').value.trim(),studentName:$('suStudent').value.trim(),role:'parent'});toast(r.message||r.error||'Done');};
-$('verifyBtn').onclick=async()=>{const r=await call('verifyCode',{email:$('email').value.trim(),code:[...document.querySelectorAll('#otp input')].map(i=>i.value).join('')});
- if(r.ok){localStorage.setItem('ctqa-token',r.token);localStorage.setItem('ctqa-role',r.role);localStorage.setItem('ctqa-name',r.name||'');document.getElementById('otp').classList.add('success');setTimeout(()=>{toast('Assalamo alaikum, '+(r.name||'')+'.');showDash();},850);}
- else{const o=$('otp');o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake');toast(r.error||'Wrong code. Try again.');}};
-$('logoutBtn').onclick=()=>{localStorage.removeItem('ctqa-token');localStorage.removeItem('ctqa-role');localStorage.removeItem('ctqa-name');location.reload();};
-let DATA=null;
-async function loadData(){try{const r=await fetch(API+'?token='+encodeURIComponent(localStorage.getItem('ctqa-token')||''));DATA=await r.json();}catch(e){DATA=null;}}
-function stat(n,label){return `<div class="stat"><b>${esc(n)}</b><span>${esc(label)}</span></div>`;}
-function list(items,render,empty){return items&&items.length?items.map(render).join(''):`<p class="muted">${esc(empty)}</p>`;}
-async function showDash(){
- const role=localStorage.getItem('ctqa-role'),name=localStorage.getItem('ctqa-name');
- if(!localStorage.getItem('ctqa-token'))return;
- $('authCard').classList.add('hidden');$('dash').classList.remove('hidden');
- $('heroTitle').textContent='Assalamo alaikum'+(name?', '+name:'');
- $('heroText').textContent=role==='main_board'?'Main Board management: approvals, users, classes and students.':role==='teacher'?'Your classes, students, attendance and progress.':'Your child’s class, progress, attendance and homework.';
- await loadData();
- const tabs=role==='main_board'?['Overview','Approvals','Users','Create user','Classes','Students']:['Overview','Classes','Students','Announcements'];
- $('tabs').innerHTML=tabs.map((t,i)=>`<button class="tab${i===0?' on':''}" data-tab="${t}">${t}</button>`).join('');
- document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');panel(b.dataset.tab);});
- panel('Overview');
-}
-async function panel(tab){
- const role=localStorage.getItem('ctqa-role'),p=$('panel');
- const classes=DATA?.classes||[],students=DATA?.students||[],ann=DATA?.announcements||[];
- if(tab==='Overview')p.innerHTML=`<section class="card"><h3>Overview</h3><div class="grid">${stat(classes.length,'Classes')}${stat(students.length,'Students')}${stat(ann.length,'Announcements')}${stat(role.replace('_',' '),'Your role')}</div><p class="muted" style="margin-top:16px">Classes run Monday to Thursday, 25–30 minutes, maximum 10 boys, with 30 minutes of parent-supervised practice at home every day.</p></section>`;
- if(tab==='Classes')p.innerHTML=`<section class="card"><h3>Classes</h3>${list(classes,c=>`<div class="item"><strong>${esc(c.cohort_name||c.class_name||'Class')}</strong><div class="muted">${esc(c.teacher||'')} ${esc(c.days||'')} ${esc(c.time||'')}</div></div>`,'No classes allocated yet.')}</section>`;
- if(tab==='Students')p.innerHTML=`<section class="card"><h3>Students</h3>${list(students,s=>`<div class="item"><strong>${esc(s['Student full name']||s.student_name||'Student')}</strong><div class="muted">${esc(s.Level||s.level||'')} · ${esc(s.Cohort||'')} · ${esc(s['Assigned teacher']||'')}</div></div>`,'No students allocated yet.')}</section>`;
- if(tab==='Announcements')p.innerHTML=`<section class="card"><h3>Announcements</h3>${list(ann,a=>`<div class="item"><strong>${esc(a.title||'Announcement')}</strong><div class="muted">${esc(a.body||'')}</div></div>`,'No announcements yet.')}</section>`;
- if(tab==='Approvals'){
-  p.innerHTML='<section class="card"><h3>Pending approvals</h3><p class="muted">Loading…</p></section>';
-  const r=await call('listSignups');
-  p.innerHTML=`<section class="card"><h3>Pending approvals</h3>${!r.ok?`<p class="muted">${esc(r.error)}</p>`:list(r.signups,s=>`<div class="item"><strong>${esc(s.display_name||s.name)}</strong> (${esc(s.role)})<div class="muted">${esc(s.email)}<br>Member code: ${esc(s.member_code||'')} · Student: ${esc(s.student_name||'')}</div><div class="row"><button class="btn btn-gold" data-approve="${esc(s.request_id||s.email)}">Approve + email code</button><button class="btn btn-ghost" data-reject="${esc(s.request_id||s.email)}">Reject</button></div></div>`,'No pending approvals.')}</section>`;
-  p.querySelectorAll('[data-approve]').forEach(b=>b.onclick=async()=>{const r=await call('approveSignup',{requestId:b.dataset.approve,email:b.dataset.approve});toast(r.message||r.error);panel('Approvals');});
-  p.querySelectorAll('[data-reject]').forEach(b=>b.onclick=async()=>{const r=await call('rejectSignup',{requestId:b.dataset.reject,email:b.dataset.reject});toast(r.message||r.error);panel('Approvals');});
- }
- if(tab==='Users'){
-  p.innerHTML='<section class="card"><h3>Users</h3><p class="muted">Loading…</p></section>';
-  const r=await call('listUsers');
-  p.innerHTML=`<section class="card"><h3>Users</h3>${!r.ok?`<p class="muted">${esc(r.error)}</p>`:`<div class="grid">${stat(r.users.length,'Total users')}${stat(r.users.filter(u=>u.role==='teacher').length,'Teachers')}${stat(r.users.filter(u=>u.role==='parent').length,'Parents')}</div>`+list(r.users,u=>`<div class="item"><strong>${esc(u.name)}</strong><div class="muted">${esc(u.role)} · ${esc(u.email)} · ${esc(u.status)}</div></div>`,'No users.')}</section>`;
- }
- if(tab==='Create user'){
-  p.innerHTML=`<section class="card"><h3>Create user</h3><p class="muted">The user receives a sign-up code by email.</p><label>Name<input id="cuName"></label><label>Email<input id="cuEmail" type="email"></label><label>Role<select id="cuRole"><option value="parent">Parent</option><option value="teacher">Teacher</option><option value="main_board">Main Board</option></select></label><div class="row"><button class="btn btn-gold" id="cuBtn">Create user + email code</button></div></section>`;
-  $('cuBtn').onclick=async()=>{const r=await call('createUser',{name:$('cuName').value.trim(),email:$('cuEmail').value.trim(),role:$('cuRole').value});toast(r.message||r.error);};
- }
-}
-const otpInputs=[...document.querySelectorAll('#otp input')];
-otpInputs.forEach((inp,i)=>{
- inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(-1);inp.classList.toggle('filled',!!inp.value);if(inp.value&&i<5)otpInputs[i+1].focus();if(otpInputs.every(x=>x.value))$('verifyBtn').click();});
- inp.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!inp.value&&i>0){otpInputs[i-1].focus();otpInputs[i-1].value='';otpInputs[i-1].classList.remove('filled');}});
- inp.addEventListener('paste',e=>{e.preventDefault();const t=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);t.split('').forEach((d,j)=>{otpInputs[j].value=d;otpInputs[j].classList.add('filled');});if(t.length===6)$('verifyBtn').click();else if(t.length)otpInputs[t.length].focus();});
-});
-showDash();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+(() => {
+  'use strict';
+
+  /* ========================================================================
+     Backend Configuration (EXACT wiring preserved)
+     ======================================================================== */
+  const API = 'https://script.google.com/macros/s/AKfycbx3nuJ3K-TTWO5spgsbKQ_a6srJGDPeo7wClbFlYVee_HMIg9N2RhduJGrQG6GppajT/exec';
+  const STORAGE = {
+    token: 'ctqa-token',
+    role: 'ctqa-role',
+    name: 'ctqa-name',
+    email: 'ctqa-email',
+    theme: 'ctqa-theme'
+  };
+
+  /* Inline crisp SVG icons */
+  const ICONS = {
+    moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/>',
+    book: '<path d="M12 6.5C10 4.8 6.8 4.4 3.5 5.4v12.8c3.3-1 6.5-.6 8.5 1.1 2-1.7 5.2-2.1 8.5-1.1V5.4c-3.3-1-6.5-.6-8.5 1.1Z"/><path d="M12 6.5v12.8"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    userPlus: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>',
+    bell: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.8"/>',
+    checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5.1"/>',
+    check: '<path d="m5 12.5 4.8 4.8L19 8" stroke-width="2.4"/>',
+    calendar: '<rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18"/>',
+    graduation: '<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.2V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.8"/>',
+    arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    arrowLeft: '<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>'
+  };
+
+  function svg(name, cls = '') {
+    return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+  }
+
+  /* Safe HTML escaping */
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  /* DOM helpers */
+  const $ = sel => document.querySelector(sel);
+  const appEl = $('#app');
+  const bottomNavWrap = $('#bottomNavWrap');
+  const bottomNav = $('#bottomNav');
+  const logoutBtn = $('#logoutBtn');
+  const themeToggle = $('#themeToggle');
+  const themeIcon = $('#themeIcon');
+  const metaTheme = $('#metaThemeColor');
+  const toastEl = $('#toast');
+
+  /* App State */
+  let state = {
+    view: 'email',        // 'email' | 'otp' | 'signup' | 'signup_done' | 'dashboard'
+    email: localStorage.getItem(STORAGE.email) || '',
+    token: localStorage.getItem(STORAGE.token) || '',
+    role: normalizeRole(localStorage.getItem(STORAGE.role) || ''),
+    name: localStorage.getItem(STORAGE.name) || '',
+    tab: 'Overview',
+    busy: false,
+    resendSec: 0,
+    resendTimer: null,
+    statusText: '',
+    statusKind: '',       // '' | 'err' | 'ok' | 'info'
+    signups: null,        // null = not loaded yet
+    signupsLoading: false,
+    signupsError: '',
+    users: null,
+    usersLoading: false,
+    usersError: '',
+    userFilter: '',
+    classes: [],
+    students: [],
+    announcements: []
+  };
+
+  if (state.token && state.role) {
+    state.view = 'dashboard';
+  }
+
+  function normalizeRole(raw) {
+    const r = String(raw || '').trim().toLowerCase();
+    if (!r) return '';
+    if (r === 'main_board' || r === 'main board' || r === 'admin' || r === 'board') return 'main_board';
+    if (r === 'teacher' || r === 'murabbi') return 'teacher';
+    if (r === 'parent' || r === 'student') return 'parent';
+    return r;
+  }
+
+  function roleLabel(r) {
+    if (r === 'main_board') return 'Main Board';
+    if (r === 'teacher') return 'Teacher';
+    if (r === 'parent') return 'Parent';
+    return 'Member';
+  }
+
+  /* ========================================================================
+     Theme Management (Remembered in localStorage)
+     ======================================================================== */
+  function applyTheme(theme) {
+    const t = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem(STORAGE.theme, t);
+    themeIcon.innerHTML = t === 'dark' ? ICONS.sun : ICONS.moon;
+    if (metaTheme) metaTheme.setAttribute('content', t === 'dark' ? '#101114' : '#edf1f7');
+  }
+
+  const savedTheme = localStorage.getItem(STORAGE.theme);
+  const preferredDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(savedTheme || (preferredDark ? 'dark' : 'light'));
+
+  themeToggle.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    themeToggle.classList.add('theme-spin');
+    setTimeout(() => themeToggle.classList.remove('theme-spin'), 380);
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  /* Toast */
+  let toastTimer = null;
+  function showToast(msg, kind = '') {
+    clearTimeout(toastTimer);
+    toastEl.textContent = msg;
+    toastEl.className = `toast show ${kind}`;
+    toastTimer = setTimeout(() => { toastEl.className = 'toast'; }, 3200);
+  }
+
+  /* Backend API Helper (avoids CORS preflight via text/plain) */
+  async function apiCall(action, payload = {}) {
+    const body = JSON.stringify({ action, ...payload });
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body,
+      redirect: 'follow'
+    });
+    const text = await res.text();
+    let data = {};
+    try {
+      data = JSON.parse(text);
+    } catch (_) {
+      throw new Error('Unexpected response from server. Please try again.');
+    }
+    if (!res.ok || data.ok === false) {
+      throw new Error(data.error || data.message || 'Request could not be completed.');
+    }
+    return data;
+  }
+
+  /* Resend countdown */
+  function startResendTimer(seconds = 45) {
+    clearInterval(state.resendTimer);
+    state.resendSec = seconds;
+    state.resendTimer = setInterval(() => {
+      state.resendSec -= 1;
+      const el = $('#resendBtn');
+      if (state.resendSec <= 0) {
+        clearInterval(state.resendTimer);
+        if (el) { el.disabled = false; el.textContent = 'Resend code'; }
+      } else if (el) {
+        el.disabled = true;
+        el.textContent = `Resend in ${state.resendSec}s`;
+      }
+    }, 1000);
+  }
+
+  function clearSession() {
+    clearInterval(state.resendTimer);
+    localStorage.removeItem(STORAGE.token);
+    localStorage.removeItem(STORAGE.role);
+    localStorage.removeItem(STORAGE.name);
+    state.token = '';
+    state.role = '';
+    state.name = '';
+    state.signups = null;
+    state.users = null;
+    state.statusText = '';
+    state.statusKind = '';
+    state.tab = 'Overview';
+    state.view = 'email';
+    render();
+    showToast('Signed out');
+  }
+
+  logoutBtn.addEventListener('click', clearSession);
+
+  /* Wake-up micro-interaction helper */
+  function triggerWake(btn) {
+    const orb = btn.querySelector('.wake-orb');
+    if (!orb) return;
+    orb.classList.remove('is-waking');
+    void orb.offsetWidth;
+    orb.classList.add('is-waking');
+    setTimeout(() => orb.classList.remove('is-waking'), 720);
+  }
+
+  /* ========================================================================
+     Monday to Thursday Day Helper (strictly Mon–Thu only)
+     ======================================================================== */
+  function renderMonThuRow() {
+    const todayIdx = new Date().getDay(); // 1=Mon, 2=Tue, 3=Wed, 4=Thu
+    const days = [
+      { n: 1, short: 'Mon', label: 'Class' },
+      { n: 2, short: 'Tue', label: 'Class' },
+      { n: 3, short: 'Wed', label: 'Class' },
+      { n: 4, short: 'Thu', label: 'Class' }
+    ];
+    return `<div class="days-row">${days.map(d => `
+      <div class="day-chip ${todayIdx === d.n ? 'is-today' : ''}">
+        <b>${d.short}</b>
+        <span>${todayIdx === d.n ? 'Today' : d.label}</span>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  /* ========================================================================
+     Render Switcher
+     ======================================================================== */
+  function render() {
+    const isDash = state.view === 'dashboard' && state.token && state.role;
+    appEl.classList.toggle('auth-mode', !isDash);
+    logoutBtn.style.display = isDash ? 'inline-flex' : 'none';
+    bottomNavWrap.style.display = isDash ? 'flex' : 'none';
+
+    if (!isDash) {
+      if (state.view === 'otp') return renderOtpView();
+      if (state.view === 'signup') return renderSignupView();
+      if (state.view === 'signup_done') return renderSignupDoneView();
+      return renderEmailView();
+    }
+
+    renderBottomNav();
+    renderDashboard();
+  }
+
+  /* ========================================================================
+     AUTH VIEWS
+     ======================================================================== */
+  function authHeaderHtml(iconName, title, desc) {
+    return `
+      <div class="auth-emblem-wrap" aria-hidden="true">${svg(iconName)}</div>
+      <h2 class="auth-title">${title}</h2>
+      <p class="auth-desc">${desc}</p>
+    `;
+  }
+
+  function wakeRowHtml() {
+    return `
+      <div class="wake-row" aria-label="Academy highlights">
+        <button type="button" class="wake-chip" data-wake="bell">
+          <span class="wake-orb wake-bell">${svg('bell')}</span>
+          <span>Updates</span>
+        </button>
+        <button type="button" class="wake-chip" data-wake="pin">
+          <span class="wake-orb wake-pin">${svg('pin')}</span>
+          <span>Mon–Thu</span>
+        </button>
+        <button type="button" class="wake-chip" data-wake="shield">
+          <span class="wake-orb wake-shield">${svg('shield')}</span>
+          <span>Secure</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function bindWakeRow() {
+    document.querySelectorAll('.wake-chip').forEach(btn => {
+      btn.addEventListener('click', () => triggerWake(btn));
+    });
+  }
+
+  function renderEmailView() {
+    appEl.innerHTML = `
+      <section class="auth-wrap rise">
+        <div class="neu-card auth-card">
+          ${authHeaderHtml('book', 'Welcome back', 'Sign in to <strong>CTQA</strong> with a one-time verification code.')}
+          <div class="seg-switch" role="tablist" aria-label="Access options">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" id="segLogin">Sign in</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" id="segSignup">Parent sign-up</button>
+          </div>
+          <form id="emailForm" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email address</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('mail')}</span>
+                <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email"
+                  placeholder="name@example.com" value="${esc(state.email)}" required>
+              </div>
+            </div>
+            <div id="authStatus" class="status-msg ${state.statusKind ? 'is-' + state.statusKind : ''}" role="alert">${esc(state.statusText)}</div>
+            <button type="submit" class="btn btn-primary" id="sendCodeBtn">
+              <span>Send verification code</span>
+              ${svg('arrowRight')}
+            </button>
+          </form>
+          ${wakeRowHtml()}
+        </div>
+      </section>
+    `;
+    bindWakeRow();
+    $('#segSignup').addEventListener('click', () => {
+      state.statusText = ''; state.statusKind = '';
+      state.view = 'signup'; render();
+    });
+    $('#emailForm').addEventListener('submit', handleSendCode);
+  }
+
+  async function handleSendCode(e) {
+    e.preventDefault();
+    const input = $('#loginEmail');
+    const email = (input?.value || '').trim().toLowerCase();
+    const status = $('#authStatus');
+    const btn = $('#sendCodeBtn');
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      state.statusKind = 'err';
+      state.statusText = 'Please enter a valid email address.';
+      status.className = 'status-msg is-err';
+      status.textContent = state.statusText;
+      input.focus();
+      return;
+    }
+
+    state.email = email;
+    localStorage.setItem(STORAGE.email, email);
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Sending code…</span>`;
+    status.className = 'status-msg'; status.textContent = '';
+
+    try {
+      await apiCall('loginCode', { email });
+      state.statusKind = 'info';
+      state.statusText = 'A 6-digit code was sent to your email.';
+      state.view = 'otp';
+      render();
+      startResendTimer(45);
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = `<span>Send verification code</span>${svg('arrowRight')}`;
+      state.statusKind = 'err';
+      state.statusText = err.message || 'Could not send verification code.';
+      status.className = 'status-msg is-err';
+      status.textContent = state.statusText;
+    }
+  }
+
+  function renderOtpView() {
+    const boxes = Array.from({ length: 6 }, (_, i) => `
+      <input
+        type="text"
+        class="otp-box"
+        data-idx="${i}"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        maxlength="1"
+        autocomplete="${i === 0 ? 'one-time-code' : 'off'}"
+        aria-label="Digit ${i + 1} of 6"
+      >`).join('');
+
+    appEl.innerHTML = `
+      <section class="auth-wrap rise">
+        <div class="neu-card auth-card">
+          ${authHeaderHtml('key', 'Enter code', `We sent a 6-digit code to <strong>${esc(state.email)}</strong>.`)}
+          <div class="otp-stage">
+            <div class="otp-row" id="otpRow" role="group" aria-label="Six-digit verification code">
+              ${boxes}
+            </div>
+            <div class="otp-success-mark" id="otpSuccessMark" aria-hidden="true">
+              <div class="otp-success-circle">${svg('check')}</div>
+            </div>
+          </div>
+          <div id="otpStatus" class="status-msg ${state.statusKind ? 'is-' + state.statusKind : ''}" role="alert">${esc(state.statusText)}</div>
+          <button type="button" class="btn btn-primary" id="verifyBtn">
+            <span>Verify &amp; continue</span>
+            ${svg('arrowRight')}
+          </button>
+          <div class="otp-meta">
+            <button type="button" class="btn-link" id="backEmailBtn">${svg('arrowLeft')}<span>Change email</span></button>
+            <button type="button" class="btn-link" id="resendBtn" ${state.resendSec > 0 ? 'disabled' : ''}>
+              ${state.resendSec > 0 ? `Resend in ${state.resendSec}s` : 'Resend code'}
+            </button>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const row = $('#otpRow');
+    const inputs = Array.from(row.querySelectorAll('.otp-box'));
+    const verifyBtn = $('#verifyBtn');
+
+    function getCode() {
+      return inputs.map(x => x.value).join('');
+    }
+    function syncFilled() {
+      inputs.forEach(x => x.classList.toggle('filled', Boolean(x.value)));
+    }
+
+    inputs.forEach((inp, idx) => {
+      inp.addEventListener('input', () => {
+        const clean = inp.value.replace(/\D/g, '');
+        if (clean.length > 1) {
+          // Handle pasted or autofilled multi-digit input
+          clean.slice(0, 6).split('').forEach((ch, k) => {
+            if (inputs[k]) inputs[k].value = ch;
+          });
+          syncFilled();
+          const lastIdx = Math.min(clean.length - 1, 5);
+          inputs[lastIdx].focus();
+          if (getCode().length === 6) submitOtp();
+          return;
+        }
+        inp.value = clean;
+        syncFilled();
+        if (clean && idx < 5) inputs[idx + 1].focus();
+        if (getCode().length === 6) submitOtp();
+      });
+
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !inp.value && idx > 0) {
+          inputs[idx - 1].value = '';
+          syncFilled();
+          inputs[idx - 1].focus();
+          e.preventDefault();
+        } else if (e.key === 'ArrowLeft' && idx > 0) {
+          inputs[idx - 1].focus();
+        } else if (e.key === 'ArrowRight' && idx < 5) {
+          inputs[idx + 1].focus();
+        } else if (e.key === 'Enter' && getCode().length === 6) {
+          submitOtp();
+        }
+      });
+
+      inp.addEventListener('paste', (e) => {
+        const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+        if (!text) return;
+        e.preventDefault();
+        text.slice(0, 6).split('').forEach((ch, k) => {
+          if (inputs[k]) inputs[k].value = ch;
+        });
+        syncFilled();
+        const focusIdx = Math.min(text.length, 5);
+        inputs[focusIdx].focus();
+        if (getCode().length === 6) submitOtp();
+      });
+    });
+
+    verifyBtn.addEventListener('click', submitOtp);
+    $('#backEmailBtn').addEventListener('click', () => {
+      clearInterval(state.resendTimer);
+      state.statusText = ''; state.statusKind = '';
+      state.view = 'email'; render();
+    });
+    $('#resendBtn').addEventListener('click', async () => {
+      const btn = $('#resendBtn');
+      btn.disabled = true;
+      try {
+        await apiCall('loginCode', { email: state.email });
+        const st = $('#otpStatus');
+        st.className = 'status-msg is-info';
+        st.textContent = 'A fresh 6-digit code has been sent.';
+        startResendTimer(45);
+      } catch (err) {
+        btn.disabled = false;
+        const st = $('#otpStatus');
+        st.className = 'status-msg is-err';
+        st.textContent = err.message || 'Could not resend code.';
+      }
+    });
+
+    // Focus first box cleanly
+    setTimeout(() => inputs[0]?.focus(), 140);
+
+    async function submitOtp() {
+      if (state.busy) return;
+      const code = getCode();
+      const status = $('#otpStatus');
+      if (code.length < 6) {
+        triggerShake('Please enter all 6 digits.');
+        return;
+      }
+
+      state.busy = true;
+      verifyBtn.disabled = true;
+      verifyBtn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Verifying…</span>`;
+      status.className = 'status-msg'; status.textContent = '';
+
+      try {
+        const res = await apiCall('verifyCode', { email: state.email, code });
+        const token = res.token || res.sessionToken || '';
+        const role = normalizeRole(res.role || 'parent');
+        const name = res.name || res.fullName || state.email.split('@')[0];
+
+        if (!token) throw new Error('Invalid or expired verification code.');
+
+        localStorage.setItem(STORAGE.token, token);
+        localStorage.setItem(STORAGE.role, role);
+        localStorage.setItem(STORAGE.name, name);
+        state.token = token;
+        state.role = role;
+        state.name = name;
+        state.tab = 'Overview';
+
+        // Trigger staggered digit flow-away cascade + check morph!
+        row.classList.remove('is-shaking');
+        row.classList.add('is-flowing');
+        status.className = 'status-msg is-ok';
+        status.textContent = 'Verified — opening your dashboard…';
+        setTimeout(() => { $('#otpSuccessMark')?.classList.add('show'); }, 560);
+
+        setTimeout(() => {
+          state.busy = false;
+          state.statusText = ''; state.statusKind = '';
+          state.view = 'dashboard';
+          render();
+          if (state.role === 'main_board') loadAdminData();
+        }, 1180);
+      } catch (err) {
+        state.busy = false;
+        verifyBtn.disabled = false;
+        verifyBtn.innerHTML = `<span>Verify &amp; continue</span>${svg('arrowRight')}`;
+        triggerShake(err.message || 'Incorrect code. Please try again.');
+      }
+    }
+
+    function triggerShake(msg) {
+      const status = $('#otpStatus');
+      status.className = 'status-msg is-err';
+      status.textContent = msg;
+      row.classList.remove('is-shaking');
+      void row.offsetWidth;
+      row.classList.add('is-shaking');
+      inputs.forEach(x => x.setAttribute('aria-invalid', 'true'));
+      setTimeout(() => {
+        row.classList.remove('is-shaking');
+        inputs.forEach(x => {
+          x.value = '';
+          x.classList.remove('filled');
+          x.removeAttribute('aria-invalid');
+        });
+        inputs[0]?.focus();
+      }, 580);
+    }
+  }
+
+  function renderSignupView() {
+    appEl.innerHTML = `
+      <section class="auth-wrap rise">
+        <div class="neu-card auth-card">
+          ${authHeaderHtml('userPlus', 'Parent sign-up', 'Request portal access. The Main Board reviews every request before activation.')}
+          <div class="seg-switch" role="tablist" aria-label="Access options">
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" id="segLogin">Sign in</button>
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" id="segSignup">Parent sign-up</button>
+          </div>
+          <form id="signupForm" novalidate>
+            <div class="field">
+              <label for="suName">Parent full name</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('user')}</span>
+                <input id="suName" type="text" autocomplete="name" placeholder="Full name" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="suCode">Jama'at member code</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('pin')}</span>
+                <input id="suCode" type="text" placeholder="e.g. CA-0000" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="suStudent">Student name</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('graduation')}</span>
+                <input id="suStudent" type="text" placeholder="Student's full name" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="suEmail">Email address</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('mail')}</span>
+                <input id="suEmail" type="email" autocomplete="email" inputmode="email" placeholder="parent@example.com" required>
+              </div>
+            </div>
+            <div id="suStatus" class="status-msg" role="alert"></div>
+            <button type="submit" class="btn btn-primary" id="suBtn">
+              <span>Submit access request</span>
+              ${svg('arrowRight')}
+            </button>
+          </form>
+        </div>
+      </section>
+    `;
+
+    $('#segLogin').addEventListener('click', () => {
+      state.statusText = ''; state.statusKind = '';
+      state.view = 'email'; render();
+    });
+
+    $('#signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = $('#suName').value.trim();
+      const memberCode = $('#suCode').value.trim();
+      const studentName = $('#suStudent').value.trim();
+      const email = $('#suEmail').value.trim().toLowerCase();
+      const status = $('#suStatus');
+      const btn = $('#suBtn');
+
+      if (!name || !memberCode || !studentName || !email) {
+        status.className = 'status-msg is-err';
+        status.textContent = 'Please complete all fields to submit your request.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.className = 'status-msg is-err';
+        status.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Submitting…</span>`;
+      status.className = 'status-msg'; status.textContent = '';
+
+      try {
+        await apiCall('requestAccess', { name, memberCode, studentName, email });
+        state.email = email;
+        state.view = 'signup_done';
+        render();
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Submit access request</span>${svg('arrowRight')}`;
+        status.className = 'status-msg is-err';
+        status.textContent = err.message || 'Could not submit request. Please try again.';
+      }
+    });
+  }
+
+  function renderSignupDoneView() {
+    appEl.innerHTML = `
+      <section class="auth-wrap rise">
+        <div class="neu-card auth-card">
+          <div class="auth-emblem-wrap wake-bell is-waking" style="color:var(--ok)" aria-hidden="true">${svg('bell')}</div>
+          <h2 class="auth-title">Request received</h2>
+          <p class="auth-desc">
+            Your sign-up request for <strong>${esc(state.email)}</strong> has been sent to the Main Board for verification. You will be able to sign in once approved.
+          </p>
+          <button type="button" class="btn btn-soft" id="backToLoginBtn">
+            ${svg('arrowLeft')}
+            <span>Back to sign in</span>
+          </button>
+        </div>
+      </section>
+    `;
+    $('#backToLoginBtn').addEventListener('click', () => {
+      state.view = 'email'; state.statusText = ''; state.statusKind = ''; render();
+    });
+  }
+
+  /* ========================================================================
+     Admin Data Loaders (live API only — zero demo fallback)
+     ======================================================================== */
+  async function loadAdminData() {
+    loadSignups();
+    loadUsers();
+  }
+
+  async function loadSignups() {
+    if (state.signupsLoading) return;
+    state.signupsLoading = true;
+    state.signupsError = '';
+    if (state.view === 'dashboard' && (state.tab === 'Approvals' || state.tab === 'Overview')) renderDashboard();
+    try {
+      const res = await apiCall('listSignups', { token: state.token });
+      state.signups = Array.isArray(res.signups || res.items || res.rows) ? (res.signups || res.items || res.rows) : [];
+    } catch (err) {
+      state.signups = [];
+      state.signupsError = err.message || 'Could not load sign-up requests.';
+    } finally {
+      state.signupsLoading = false;
+      if (state.view === 'dashboard') renderDashboard();
+    }
+  }
+
+  async function loadUsers() {
+    if (state.usersLoading) return;
+    state.usersLoading = true;
+    state.usersError = '';
+    if (state.view === 'dashboard' && (state.tab === 'Users' || state.tab === 'Overview')) renderDashboard();
+    try {
+      const res = await apiCall('listUsers', { token: state.token });
+      state.users = Array.isArray(res.users || res.items || res.rows) ? (res.users || res.items || res.rows) : [];
+    } catch (err) {
+      state.users = [];
+      state.usersError = err.message || 'Could not load users.';
+    } finally {
+      state.usersLoading = false;
+      if (state.view === 'dashboard') renderDashboard();
+    }
+  }
+
+  /* ========================================================================
+     Bottom Navigation by Role
+     ======================================================================== */
+  function getTabsForRole() {
+    if (state.role === 'main_board') {
+      return [
+        { id: 'Overview', icon: 'home', label: 'Overview' },
+        { id: 'Approvals', icon: 'checkCircle', label: 'Approvals' },
+        { id: 'Users', icon: 'users', label: 'Users' },
+        { id: 'Create user', icon: 'userPlus', label: 'Create' },
+        { id: 'Classes', icon: 'calendar', label: 'Classes' },
+        { id: 'Students', icon: 'graduation', label: 'Students' }
+      ];
+    }
+    return [
+      { id: 'Overview', icon: 'home', label: 'Overview' },
+      { id: 'Classes', icon: 'calendar', label: 'Classes' },
+      { id: 'Students', icon: 'graduation', label: 'Students' },
+      { id: 'Announcements', icon: 'bell', label: 'Updates' }
+    ];
+  }
+
+  function renderBottomNav() {
+    const tabs = getTabsForRole();
+    if (!tabs.some(t => t.id === state.tab)) state.tab = 'Overview';
+    bottomNav.innerHTML = tabs.map(t => `
+      <button type="button" class="nav-item ${state.tab === t.id ? 'active' : ''}" data-tab="${esc(t.id)}" aria-current="${state.tab === t.id ? 'page' : 'false'}">
+        ${svg(t.icon)}
+        <span>${esc(t.label)}</span>
+      </button>`).join('');
+
+    bottomNav.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('data-tab');
+        if (next === state.tab) return;
+        state.tab = next;
+        renderBottomNav();
+        renderDashboard();
+        if (state.role === 'main_board') {
+          if (next === 'Approvals' && state.signups === null) loadSignups();
+          if (next === 'Users' && state.users === null) loadUsers();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  /* ========================================================================
+     Dashboard Views
+     ======================================================================== */
+  function dashHeader(title, subtitle) {
+    return `
+      <div class="dash-head rise">
+        <div>
+          <div class="greet-eyebrow">${svg('shield')}<span>${esc(roleLabel(state.role))}</span></div>
+          <h2 class="dash-title">${esc(title)}</h2>
+          <p class="dash-sub">${esc(subtitle)}</p>
+        </div>
+        <span class="pill gold">${svg('calendar')}<span>Classes: Mon–Thu</span></span>
+      </div>
+    `;
+  }
+
+  function renderDashboard() {
+    const t = state.tab;
+    if (state.role === 'main_board') {
+      if (t === 'Approvals') return renderApprovalsTab();
+      if (t === 'Users') return renderUsersTab();
+      if (t === 'Create user') return renderCreateUserTab();
+      if (t === 'Classes') return renderClassesTab();
+      if (t === 'Students') return renderStudentsTab();
+      return renderAdminOverview();
+    }
+    if (t === 'Classes') return renderClassesTab();
+    if (t === 'Students') return renderStudentsTab();
+    if (t === 'Announcements') return renderAnnouncementsTab();
+    return renderMemberOverview();
+  }
+
+  function renderAdminOverview() {
+    const pendingCount = Array.isArray(state.signups) ? state.signups.length : '—';
+    const usersCount = Array.isArray(state.users) ? state.users.length : '—';
+    const classCount = state.classes.length;
+    const studentCount = state.students.length;
+
+    appEl.innerHTML = `
+      ${dashHeader(`Assalamo alaikum, ${state.name || 'Main Board'}`, 'Academy overview, pending parent approvals, and user access.')}
+      <div class="kpi-grid">
+        <div class="neu-card-sm interactive rise rise-d1" data-jump="Approvals" role="button" tabindex="0">
+          <div class="kpi-top"><div class="kpi-icon">${svg('checkCircle')}</div><span class="pill warn">Queue</span></div>
+          <div class="kpi-val">${pendingCount}</div>
+          <div class="kpi-label">Pending approvals</div>
+        </div>
+        <div class="neu-card-sm interactive rise rise-d2" data-jump="Users" role="button" tabindex="0">
+          <div class="kpi-top"><div class="kpi-icon">${svg('users')}</div><span class="pill">Active</span></div>
+          <div class="kpi-val">${usersCount}</div>
+          <div class="kpi-label">Registered users</div>
+        </div>
+        <div class="neu-card-sm interactive rise rise-d3" data-jump="Classes" role="button" tabindex="0">
+          <div class="kpi-top"><div class="kpi-icon">${svg('calendar')}</div><span class="pill gold">Mon–Thu</span></div>
+          <div class="kpi-val">${classCount}</div>
+          <div class="kpi-label">Active classes</div>
+        </div>
+        <div class="neu-card-sm interactive rise rise-d4" data-jump="Students" role="button" tabindex="0">
+          <div class="kpi-top"><div class="kpi-icon">${svg('graduation')}</div><span class="pill ok">Live</span></div>
+          <div class="kpi-val">${studentCount}</div>
+          <div class="kpi-label">Enrolled students</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="neu-card rise rise-d2">
+          <div class="sec-head">
+            <div>
+              <h3 class="sec-title">Weekly class days</h3>
+              <p class="sec-sub">Classes run Monday to Thursday, 25–30 minutes per session.</p>
+            </div>
+          </div>
+          ${renderMonThuRow()}
+        </div>
+
+        <div class="neu-card rise rise-d3">
+          <div class="sec-head">
+            <div>
+              <h3 class="sec-title">Quick actions</h3>
+              <p class="sec-sub">Manage sign-ups and academy accounts.</p>
+            </div>
+          </div>
+          <div style="display:grid;gap:10px">
+            <button type="button" class="btn btn-primary" data-jump="Approvals">${svg('checkCircle')}<span>Review parent approvals</span></button>
+            <button type="button" class="btn btn-soft" data-jump="Create user">${svg('userPlus')}<span>Create new user</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-strip rise rise-d4">
+        ${svg('shield')}
+        <div><strong>Safeguarding:</strong> Parents hold student accounts. All academy communication stays visible to the Main Board, with no private teacher–student messaging.</div>
+      </div>
+    `;
+
+    appEl.querySelectorAll('[data-jump]').forEach(el => {
+      const go = () => {
+        state.tab = el.getAttribute('data-jump');
+        renderBottomNav();
+        renderDashboard();
+      };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+  }
+
+  function renderMemberOverview() {
+    const isTeacher = state.role === 'teacher';
+    appEl.innerHTML = `
+      ${dashHeader(`Assalamo alaikum, ${state.name || roleLabel(state.role)}`, isTeacher ? 'Your classes, students, and academy updates.' : 'Your class schedule, student progress, and academy updates.')}
+      <div class="two-col">
+        <div class="neu-card rise rise-d1">
+          <div class="sec-head">
+            <div>
+              <h3 class="sec-title">Weekly class schedule</h3>
+              <p class="sec-sub">All CTQA classes run Monday to Thursday.</p>
+            </div>
+            <span class="pill gold">Mon–Thu</span>
+          </div>
+          ${renderMonThuRow()}
+        </div>
+
+        <div class="neu-card rise rise-d2">
+          <div class="sec-head">
+            <div>
+              <h3 class="sec-title">Daily home practice</h3>
+              <p class="sec-sub">30 minutes daily with parent supervision.</p>
+            </div>
+            <div class="kpi-icon">${svg('book')}</div>
+          </div>
+          <p style="margin:0;color:var(--ink-2);font-size:0.9rem;line-height:1.58">
+            Consistent Monday–Thursday lessons combined with daily home revision help every student progress smoothly through Qaida and Basic Tajweed.
+          </p>
+        </div>
+      </div>
+
+      <div class="neu-card rise rise-d3">
+        <div class="sec-head">
+          <div>
+            <h3 class="sec-title">Announcements</h3>
+            <p class="sec-sub">Official notices from the Main Board.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" data-jump="Announcements">View all</button>
+        </div>
+        ${state.announcements.length ? state.announcements.map(a => `
+          <div class="neu-card-sm" style="margin-bottom:10px">
+            <strong>${esc(a.title)}</strong>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:var(--ink-muted)">${esc(a.body)}</p>
+          </div>`).join('') : emptyStateHtml('bell', 'No announcements yet', 'New updates from the Main Board will appear here.')}
+      </div>
+    `;
+    appEl.querySelectorAll('[data-jump]').forEach(el => {
+      el.addEventListener('click', () => { state.tab = el.getAttribute('data-jump'); renderBottomNav(); renderDashboard(); });
+    });
+  }
+
+  function renderApprovalsTab() {
+    let body = '';
+    if (state.signupsLoading) {
+      body = `<div class="skel"></div><div class="skel"></div><div class="skel"></div>`;
+    } else if (state.signupsError) {
+      body = `<div class="status-msg is-err">${esc(state.signupsError)}</div>`;
+    } else if (!state.signups || !state.signups.length) {
+      body = emptyStateHtml('checkCircle', 'No pending approvals', 'New parent sign-up requests will appear here once submitted.');
+    } else {
+      body = `<div class="req-list">${state.signups.map((s, idx) => {
+        const sid = s.id || s.signupId || s.email || String(idx);
+        return `
+        <div class="neu-card-sm req-card">
+          <div class="req-info">
+            <div class="req-name">${esc(s.name || s.parentName || 'Parent Request')}</div>
+            <div class="req-meta">
+              ${s.email ? `${esc(s.email)} · ` : ''}
+              ${s.memberCode ? `Code: <strong>${esc(s.memberCode)}</strong> · ` : ''}
+              ${s.studentName ? `Student: <strong>${esc(s.studentName)}</strong>` : ''}
+            </div>
+          </div>
+          <div class="req-actions">
+            <button type="button" class="btn btn-ok btn-sm" data-approve="${esc(sid)}" data-email="${esc(s.email || '')}">Approve</button>
+            <button type="button" class="btn btn-bad btn-sm" data-reject="${esc(sid)}" data-email="${esc(s.email || '')}">Reject</button>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+
+    appEl.innerHTML = `
+      ${dashHeader('Approvals', 'Review and approve pending parent access requests.')}
+      <div class="neu-card rise">
+        <div class="sec-head">
+          <h3 class="sec-title">Pending requests</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="refreshSignups">Refresh</button>
+        </div>
+        ${body}
+      </div>
+    `;
+
+    $('#refreshSignups').addEventListener('click', loadSignups);
+    appEl.querySelectorAll('[data-approve]').forEach(btn => {
+      btn.addEventListener('click', () => handleSignupDecision('approveSignup', btn));
+    });
+    appEl.querySelectorAll('[data-reject]').forEach(btn => {
+      btn.addEventListener('click', () => handleSignupDecision('rejectSignup', btn));
+    });
+  }
+
+  async function handleSignupDecision(action, btn) {
+    const id = btn.getAttribute(action === 'approveSignup' ? 'data-approve' : 'data-reject');
+    const email = btn.getAttribute('data-email');
+    btn.disabled = true;
+    const orig = btn.textContent;
+    btn.innerHTML = `<span class="spinner" aria-hidden="true"></span>`;
+    try {
+      await apiCall(action, { token: state.token, id, email });
+      showToast(action === 'approveSignup' ? 'Request approved' : 'Request rejected', 'ok');
+      loadSignups();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = orig;
+      showToast(err.message || 'Action failed', 'err');
+    }
+  }
+
+  function renderUsersTab() {
+    const q = state.userFilter.trim().toLowerCase();
+    const list = (state.users || []).filter(u => {
+      if (!q) return true;
+      return `${u.name || ''} ${u.email || ''} ${u.role || ''}`.toLowerCase().includes(q);
+    });
+
+    let body = '';
+    if (state.usersLoading) {
+      body = `<div class="skel"></div><div class="skel"></div><div class="skel"></div>`;
+    } else if (state.usersError) {
+      body = `<div class="status-msg is-err">${esc(state.usersError)}</div>`;
+    } else if (!list.length) {
+      body = emptyStateHtml('users', 'No users found', q ? 'Try a different search term.' : 'Registered academy users will appear here.');
+    } else {
+      body = `<div class="table-wrap"><table>
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>${list.map(u => `
+          <tr>
+            <td><strong>${esc(u.name || '—')}</strong></td>
+            <td style="color:var(--ink-muted)">${esc(u.email || '—')}</td>
+            <td><span class="pill">${esc(roleLabel(normalizeRole(u.role)))}</span></td>
+            <td><span class="pill ${String(u.status || 'active').toLowerCase() === 'active' ? 'ok' : 'warn'}">${esc(u.status || 'Active')}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table></div>`;
+    }
+
+    appEl.innerHTML = `
+      ${dashHeader('Users', 'Directory of Main Board, Teacher, and Parent accounts.')}
+      <div class="neu-card rise">
+        <div class="sec-head">
+          <div class="input-well" style="flex:1;max-width:340px">
+            <span class="input-icon">${svg('search')}</span>
+            <input id="userSearch" type="search" placeholder="Search users…" value="${esc(state.userFilter)}" aria-label="Search users">
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="refreshUsers">Refresh</button>
+        </div>
+        ${body}
+      </div>
+    `;
+
+    $('#refreshUsers').addEventListener('click', loadUsers);
+    $('#userSearch').addEventListener('input', (e) => {
+      state.userFilter = e.target.value;
+      renderUsersTab();
+      const s = $('#userSearch');
+      if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+    });
+  }
+
+  function renderCreateUserTab() {
+    appEl.innerHTML = `
+      ${dashHeader('Create user', 'Add a new Main Board, Teacher, or Parent account directly.')}
+      <div class="neu-card rise" style="max-width:640px">
+        <form id="createUserForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cuName">Full name</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('user')}</span>
+                <input id="cuName" type="text" placeholder="Full name" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cuEmail">Email address</label>
+              <div class="input-well">
+                <span class="input-icon">${svg('mail')}</span>
+                <input id="cuEmail" type="email" inputmode="email" placeholder="user@example.com" required>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cuRole">Role</label>
+            <select id="cuRole">
+              <option value="parent">Parent</option>
+              <option value="teacher">Teacher</option>
+              <option value="main_board">Main Board</option>
+            </select>
+          </div>
+          <div id="cuStatus" class="status-msg" role="alert"></div>
+          <button type="submit" class="btn btn-primary" id="cuBtn" style="max-width:260px">
+            ${svg('userPlus')}
+            <span>Create user</span>
+          </button>
+        </form>
+      </div>
+    `;
+
+    $('#createUserForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = $('#cuName').value.trim();
+      const email = $('#cuEmail').value.trim().toLowerCase();
+      const role = $('#cuRole').value;
+      const status = $('#cuStatus');
+      const btn = $('#cuBtn');
+
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.className = 'status-msg is-err';
+        status.textContent = 'Please enter a valid name and email address.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>Creating…</span>`;
+      status.className = 'status-msg'; status.textContent = '';
+
+      try {
+        await apiCall('createUser', { token: state.token, name, email, role });
+        status.className = 'status-msg is-ok';
+        status.textContent = `Account created for ${name} (${roleLabel(role)}).`;
+        $('#createUserForm').reset();
+        state.users = null;
+        showToast('User created', 'ok');
+      } catch (err) {
+        status.className = 'status-msg is-err';
+        status.textContent = err.message || 'Could not create user.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `${svg('userPlus')}<span>Create user</span>`;
+      }
+    });
+  }
+
+  function renderClassesTab() {
+    appEl.innerHTML = `
+      ${dashHeader('Classes', 'Monday to Thursday teaching schedule across CTQA cohorts.')}
+      <div class="neu-card rise" style="margin-bottom:16px">
+        <div class="sec-head">
+          <div>
+            <h3 class="sec-title">Teaching days</h3>
+            <p class="sec-sub">No Friday, Saturday, or Sunday classes are scheduled.</p>
+          </div>
+          <span class="pill gold">Mon–Thu only</span>
+        </div>
+        ${renderMonThuRow()}
+      </div>
+      <div class="neu-card rise rise-d1">
+        ${state.classes.length ? '' : emptyStateHtml('calendar', 'No classes scheduled yet', 'Assigned Monday to Thursday classes will appear here once published by the Main Board.')}
+      </div>
+    `;
+  }
+
+  function renderStudentsTab() {
+    appEl.innerHTML = `
+      ${dashHeader('Students', state.role === 'parent' ? 'Your linked student records and progress.' : 'Active student roster and placement status.')}
+      <div class="neu-card rise">
+        ${state.students.length ? '' : emptyStateHtml('graduation', 'No student records yet', 'Live student records will appear here once connected and assigned.')}
+      </div>
+    `;
+  }
+
+  function renderAnnouncementsTab() {
+    appEl.innerHTML = `
+      ${dashHeader('Announcements', 'Official updates and reminders from the Main Board.')}
+      <div class="neu-card rise">
+        ${state.announcements.length ? '' : emptyStateHtml('bell', 'No announcements yet', 'Academy notices and important dates will appear here.')}
+      </div>
+    `;
+  }
+
+  function emptyStateHtml(icon, title, text) {
+    return `
+      <div class="empty-state">
+        <div class="empty-orb">${svg(icon)}</div>
+        <h3>${esc(title)}</h3>
+        <p>${esc(text)}</p>
+      </div>
+    `;
+  }
+
+  /* Boot */
+  render();
+})();
 </script>
-</body></html>
+</body>
+</html>
