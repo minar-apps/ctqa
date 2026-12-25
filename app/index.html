@@ -58,6 +58,24 @@ html[data-theme=dark] .otp input{box-shadow:inset 4px 4px 10px rgba(0,0,0,.55),i
 .otp.success input:nth-child(2){animation-delay:.07s}.otp.success input:nth-child(3){animation-delay:.14s}.otp.success input:nth-child(4){animation-delay:.21s}.otp.success input:nth-child(5){animation-delay:.28s}.otp.success input:nth-child(6){animation-delay:.35s}
 @keyframes flow{0%{transform:none;opacity:1}45%{transform:translateY(-18px) scale(1.08);opacity:1}100%{transform:translateY(-34px) scale(.92);opacity:0}}
 @media(max-width:420px){.otp{gap:7px}.otp input{width:46px;height:58px;font-size:24px}}
+
+/* Soft UI overall */
+.card,.stat,.item{box-shadow:10px 10px 26px rgba(10,31,68,.10),-10px -10px 26px rgba(255,255,255,.9);border-color:transparent}
+html[data-theme=dark] .card,html[data-theme=dark] .stat,html[data-theme=dark] .item{box-shadow:10px 10px 26px rgba(0,0,0,.55),-8px -8px 22px rgba(255,255,255,.045);border-color:#2c2d34}
+input,select{box-shadow:inset 5px 5px 12px rgba(10,31,68,.10),inset -5px -5px 12px rgba(255,255,255,.95);border-color:transparent}
+html[data-theme=dark] input,html[data-theme=dark] select{box-shadow:inset 5px 5px 12px rgba(0,0,0,.6),inset -5px -5px 12px rgba(255,255,255,.05)}
+.btn,.tab{box-shadow:7px 7px 18px rgba(10,31,68,.16),-6px -6px 16px rgba(255,255,255,.9)}
+html[data-theme=dark] .btn,html[data-theme=dark] .tab{box-shadow:7px 7px 18px rgba(0,0,0,.55),-6px -6px 16px rgba(255,255,255,.045)}
+.btn:active,.tab:active{transform:scale(.96);box-shadow:inset 5px 5px 12px rgba(0,0,0,.22)}
+.tab{border-color:transparent}
+.bottomnav{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--surface);border-radius:28px;padding:10px;display:flex;justify-content:space-around;box-shadow:12px 12px 30px rgba(10,31,68,.18),-8px -8px 24px rgba(255,255,255,.9);z-index:50}
+html[data-theme=dark] .bottomnav{box-shadow:12px 12px 30px rgba(0,0,0,.6),-8px -8px 24px rgba(255,255,255,.04)}
+.bottomnav a{text-decoration:none;color:var(--muted);font-weight:800;font-size:12px;text-align:center;padding:8px 10px;border-radius:18px;transition:transform .35s cubic-bezier(.22,1,.36,1),color .3s,background .3s}
+.bottomnav a span{display:block;font-size:20px;line-height:1.2}
+.bottomnav a:hover,.bottomnav a:active{transform:translateY(-4px) scale(1.06);color:var(--ink);background:var(--surface2)}
+html[data-theme=dark] .bottomnav a:hover{color:var(--gold2)}
+.wake{animation:wake .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes wake{0%{transform:scale(.8) rotate(-6deg)}55%{transform:scale(1.14) rotate(5deg)}100%{transform:none}}
 </style></head>
 <body>
 <header class="top"><img src="mushaf.webp" alt=""><div><h1>CTQA</h1><p>Canada Talimul Quran Academy</p></div><div class="spacer"></div><button class="iconbtn" id="themeBtn">Dark</button></header>
@@ -84,7 +102,7 @@ html[data-theme=dark] .otp input{box-shadow:inset 4px 4px 10px rgba(0,0,0,.55),i
 
 <nav class="navlinks"><a href="../">Website</a><a href="../apply.html#application-form">Apply</a><a href="../courses.html">Courses</a><a href="../teachers.html">Teachers</a><a href="../safeguarding.html">Safeguarding</a></nav>
 </main>
-<div class="toast" id="toast" role="status"></div>
+<nav class="bottomnav"><a href="../"><span>⌂</span>Website</a><a href="../apply.html#application-form"><span>✎</span>Apply</a><a href="../courses.html"><span>☰</span>Courses</a><a href="../teachers.html"><span>◉</span>Teachers</a><a href="../safeguarding.html"><span>♡</span>Safety</a></nav><div class="toast" id="toast" role="status"></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbx3nuJ3K-TTWO5spgsbKQ_a6srJGDPeo7wClbFlYVee_HMIg9N2RhduJGrQG6GppajT/exec';
 const $=id=>document.getElementById(id);let toastTimer;
