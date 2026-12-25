@@ -2473,17 +2473,19 @@ renderGatewayDesktop();
   }
 })();
 </script>
-<div id="cursorGlow" aria-hidden="true" style="position:fixed;left:0;top:0;width:440px;height:440px;border-radius:50%;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,244,214,.38) 0%,rgba(229,202,142,.24) 30%,rgba(201,164,92,.10) 55%,rgba(201,164,92,0) 72%);mix-blend-mode:screen;transition:opacity .35s ease;will-change:transform"></div>
+
+<div id="flashlight" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:55;opacity:0;transition:opacity .4s ease;background:radial-gradient(circle 240px at var(--mx,50%) var(--my,50%),rgba(255,244,214,.20) 0%,rgba(255,240,200,.10) 34%,rgba(8,18,38,0) 58%,rgba(5,11,23,.42) 100%)"></div>
 <script>
 (function(){
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var glow=document.getElementById('cursorGlow'), tx=innerWidth/2, ty=innerHeight/2, x=tx, y=ty, raf=0;
-  function loop(){ x+=(tx-x)*0.12; y+=(ty-y)*0.12; glow.style.transform='translate3d('+(x-220)+'px,'+(y-220)+'px,0)';
-    if(Math.abs(tx-x)>0.5||Math.abs(ty-y)>0.5){ raf=requestAnimationFrame(loop); } else { raf=0; } }
-  function move(e){ var t=e.touches?e.touches[0]:e; if(!t) return; tx=t.clientX; ty=t.clientY; glow.style.opacity='1'; if(!raf) raf=requestAnimationFrame(loop); }
-  addEventListener('pointermove',move,{passive:true});
-  addEventListener('touchmove',move,{passive:true});
-  document.addEventListener('mouseleave',function(){ glow.style.opacity='0'; });
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var el=document.getElementById('flashlight'),tx=innerWidth/2,ty=innerHeight/2,x=tx,y=ty,raf=0;
+ function loop(){x+=(tx-x)*.22;y+=(ty-y)*.22;
+  el.style.setProperty('--mx',x+'px');el.style.setProperty('--my',y+'px');
+  if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)raf=requestAnimationFrame(loop);else raf=0;}
+ function move(e){var t=e.touches?e.touches[0]:e;if(!t)return;tx=t.clientX;ty=t.clientY;el.style.opacity='1';if(!raf)raf=requestAnimationFrame(loop);}
+ addEventListener('pointermove',move,{passive:true});
+ addEventListener('touchmove',move,{passive:true});
+ document.addEventListener('mouseleave',function(){el.style.opacity='0';});
 })();
 </script>
 
